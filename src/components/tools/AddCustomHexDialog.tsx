@@ -215,7 +215,7 @@ export function AddCustomHexDialog({ open, primaryId, onClose }: Props) {
 
   const handleGenerate = async () => {
     if (!primaryId || !name.trim() || !purpose.trim()) {
-      toast.error("Give it a name and describe what it should do.");
+      toast.error("Dê um nome e descreva o que deve fazer.");
       return;
     }
     setLoading(true);
@@ -245,7 +245,7 @@ export function AddCustomHexDialog({ open, primaryId, onClose }: Props) {
   const addField = () => {
     const next = [
       ...(fields ?? []),
-      { label: "New field", type: "text", required: false } satisfies HexField,
+      { label: "Novo campo", type: "text", required: false } satisfies HexField,
     ];
     setFields(next);
     setPrompt((draft) => syncPromptWithCurrentState(draft, next));
@@ -259,13 +259,13 @@ export function AddCustomHexDialog({ open, primaryId, onClose }: Props) {
     setPrompt(finalPrompt);
 
     if (await copyText(finalPrompt)) {
-      toast.success("Prompt copied — paste it back into Lovable chat");
+      toast.success("Instruções copiadas — cole no chat do Lovable");
       return;
     }
 
     promptTextareaRef.current?.focus();
     promptTextareaRef.current?.select();
-    toast.error("Copy blocked by the browser — the prompt is selected now.");
+    toast.error("Cópia bloqueada pelo navegador — o texto foi selecionado.");
   };
 
   const reset = () => {
@@ -310,7 +310,7 @@ export function AddCustomHexDialog({ open, primaryId, onClose }: Props) {
             className="min-h-0 flex-1 overflow-y-scroll overscroll-contain px-6 py-5 space-y-5"
           >
             <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground">Name it</Label>
+              <Label className="text-xs text-muted-foreground">Dê um nome</Label>
               <Input
                 value={name}
                 onChange={(e) => {
@@ -321,12 +321,12 @@ export function AddCustomHexDialog({ open, primaryId, onClose }: Props) {
                       syncPromptWithCurrentState(draft, fields, nextName, purpose),
                     );
                 }}
-                placeholder="e.g. Webinar request, Booth scan upload, Partner MDF…"
+                placeholder="Ex.: solicitação de webinar, envio de contatos, verba de parceiros…"
                 className="glass border-glass-border"
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground">What should it do?</Label>
+              <Label className="text-xs text-muted-foreground">O que deve fazer?</Label>
               <Textarea
                 rows={3}
                 value={purpose}
@@ -338,7 +338,7 @@ export function AddCustomHexDialog({ open, primaryId, onClose }: Props) {
                       syncPromptWithCurrentState(draft, fields, name, nextPurpose),
                     );
                 }}
-                placeholder="In plain English: who fills it out, what info matters (uploads, photos, business cards, CSVs all OK), what happens on submit. Lovable AI takes it from there."
+                placeholder="Descreva em português quem preenche, quais informações são necessárias (arquivos, fotos, cartões ou CSV) e o que acontece no envio. A IA do Lovable cuidará das próximas etapas."
                 className="glass border-glass-border"
               />
             </div>
@@ -403,7 +403,7 @@ export function AddCustomHexDialog({ open, primaryId, onClose }: Props) {
                       <button
                         type="button"
                         onClick={() => removeField(i)}
-                        aria-label="Remove field"
+                        aria-label="Remover campo"
                         className="inline-flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-glass-strong hover:text-foreground"
                       >
                         <IconClose size={12} />
@@ -414,7 +414,7 @@ export function AddCustomHexDialog({ open, primaryId, onClose }: Props) {
 
                 <div className="space-y-1.5">
                   <Label className="text-xs text-muted-foreground">
-                    Generated prompt <span className="opacity-60">· editable</span>
+                    Generated prompt <span className="opacity-60">· editável</span>
                   </Label>
                   <Textarea
                     ref={promptTextareaRef}
@@ -430,7 +430,7 @@ export function AddCustomHexDialog({ open, primaryId, onClose }: Props) {
 
           <div className="shrink-0 flex items-center justify-end gap-2 border-t border-glass-border/60 p-4">
             <Button variant="ghost" onClick={onClose}>
-              Cancel
+              Cancelar
             </Button>
             <Button onClick={copy} disabled={!fields} className="gap-1.5">
               Copy prompt <IconArrowRight size={14} />

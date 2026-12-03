@@ -80,7 +80,7 @@ function UnsubscribePage() {
             <h1 className="font-display text-2xl tracking-tight mb-2">
               Checking your link…
             </h1>
-            <p className="text-muted-foreground text-sm">One moment.</p>
+            <p className="text-muted-foreground text-sm">Um momento.</p>
           </>
         )}
 

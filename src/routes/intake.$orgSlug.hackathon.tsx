@@ -13,8 +13,8 @@ export const Route = createFileRoute("/intake/$orgSlug/hackathon")({
   component: HackathonIntake,
   head: () => ({
     meta: [
-      { title: "Submit an event project" },
-      { name: "description", content: "Pitch your event project for marketing support." },
+      { title: "Enviar projeto de evento" },
+      { name: "description", content: "Apresente seu projeto de evento para receber apoio de marketing." },
     ],
   }),
 });
@@ -44,10 +44,10 @@ function HackathonIntake() {
   }, [orgSlug]);
 
   const submit = async () => {
-    if (!orgId) return toast.error("Org not found");
-    if (!form.project.trim()) return toast.error("Add the project name");
-    if (!form.email.includes("@")) return toast.error("Email looks off");
-    if (form.pitch.trim().length < 10) return toast.error("Tell us a bit more");
+    if (!orgId) return toast.error("Organização não encontrada");
+    if (!form.project.trim()) return toast.error("Informe o nome do projeto");
+    if (!form.email.includes("@")) return toast.error("Verifique o e-mail");
+    if (form.pitch.trim().length < 10) return toast.error("Conte um pouco mais");
     setBusy(true);
     const brief = [
       `[Event] ${form.project}`,
@@ -91,8 +91,8 @@ function HackathonIntake() {
       <div className="relative min-h-screen overflow-hidden">
         <GradientMesh />
         <div className="relative mx-auto max-w-xl px-6 py-24 text-center">
-          <h1 className="font-display text-3xl">Org not found</h1>
-          <p className="mt-2 text-muted-foreground">Double-check the link you were given.</p>
+          <h1 className="font-display text-3xl">Organização não encontrada</h1>
+          <p className="mt-2 text-muted-foreground">Confira o link recebido.</p>
         </div>
       </div>
     );
@@ -105,7 +105,7 @@ function HackathonIntake() {
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <IconLogo size={20} /> {BRAND.name}
         </Link>
-        <h1 className="mt-8 font-display text-4xl">Pitch your event project</h1>
+        <h1 className="mt-8 font-display text-4xl">Apresente seu projeto de evento</h1>
         <p className="mt-2 text-muted-foreground">
           Get a fast track for marketing support — naming, landing page, distribution.
         </p>
@@ -115,7 +115,7 @@ function HackathonIntake() {
             <span className="inline-flex size-12 items-center justify-center rounded-full bg-primary/15 text-primary">
               <IconCheck size={22} />
             </span>
-            <div className="mt-3 font-display text-2xl">Submitted!</div>
+            <div className="mt-3 font-display text-2xl">Enviado!</div>
             <p className="mt-1 text-sm text-muted-foreground">
               Track status:{" "}
               <Link to="/request/status/$token" params={{ token: doneId }} className="text-primary underline">
@@ -125,11 +125,11 @@ function HackathonIntake() {
           </GlassPanel>
         ) : (
           <GlassPanel className="mt-8 space-y-4 p-6 md:p-8">
-            <Field label="Project name" value={form.project} onChange={(v) => setForm({ ...form, project: v })} placeholder="HoloPager" />
-            <Field label="Your name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} placeholder="Alex Builder" />
-            <Field label="Email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} placeholder="alex@acme.com" />
+            <Field label="Nome do projeto" value={form.project} onChange={(v) => setForm({ ...form, project: v })} placeholder="HoloPager" />
+            <Field label="Seu nome" value={form.name} onChange={(v) => setForm({ ...form, name: v })} placeholder="Alex Builder" />
+            <Field label="E-mail" value={form.email} onChange={(v) => setForm({ ...form, email: v })} placeholder="alex@acme.com" />
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">The pitch</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Apresentação</div>
               <textarea
                 value={form.pitch}
                 onChange={(e) => setForm({ ...form, pitch: e.target.value })}
@@ -138,19 +138,19 @@ function HackathonIntake() {
                 className="mt-2 w-full rounded-xl border border-glass-border bg-glass/30 px-4 py-2.5 outline-none focus:border-primary/60"
               />
             </div>
-            <Field label="Demo URL (optional)" value={form.demo_url} onChange={(v) => setForm({ ...form, demo_url: v })} placeholder="https://…" />
+            <Field label="URL da demonstração (opcional)" value={form.demo_url} onChange={(v) => setForm({ ...form, demo_url: v })} placeholder="https://…" />
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">What you need</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">O que você precisa</div>
               <textarea
                 value={form.needs}
                 onChange={(e) => setForm({ ...form, needs: e.target.value })}
                 rows={3}
-                placeholder="Landing page, X/LinkedIn launch, demo video…"
+                placeholder="Página de destino, lançamento no X/LinkedIn, vídeo de demonstração…"
                 className="mt-2 w-full rounded-xl border border-glass-border bg-glass/30 px-4 py-2.5 outline-none focus:border-primary/60"
               />
             </div>
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Desired ship date</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Data desejada de lançamento</div>
               <input
                 type="date"
                 value={form.desired_due_date}

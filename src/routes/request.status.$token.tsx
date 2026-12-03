@@ -11,9 +11,9 @@ export const Route = createFileRoute("/request/status/$token")({
   head: () => ({
     meta: [
       { title: `Request status | ${BRAND.name}` },
-      { name: "description", content: "Track the status of a campaign request you submitted." },
+      { name: "description", content: "Acompanhe o status da solicitação de campanha enviada." },
       { property: "og:title", content: `Request status | ${BRAND.name}` },
-      { property: "og:description", content: "Track the status of a campaign request you submitted." },
+      { property: "og:description", content: "Acompanhe o status da solicitação de campanha enviada." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -55,10 +55,10 @@ function StatusPage() {
 
         <GlassPanel tier="strong" className="mt-8 p-8">
           {loading ? (
-            <div className="text-muted-foreground">Loading…</div>
+            <div className="text-muted-foreground">Carregando…</div>
           ) : !s ? (
             <div>
-              <h1 className="font-display text-2xl">Request not found</h1>
+              <h1 className="font-display text-2xl">Solicitação não encontrada</h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 This status link is invalid or has expired. Status links stay live for 30 days.
               </p>
@@ -82,11 +82,11 @@ function StatusPage() {
                 </h1>
               </div>
               <div>
-                <div className="text-xs uppercase tracking-wider text-muted-foreground">Submitted</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">Enviado</div>
                 <div className="text-sm">{new Date(s.created_at).toLocaleString()}</div>
               </div>
               <div>
-                <div className="text-xs uppercase tracking-wider text-muted-foreground">Brief</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">Briefing</div>
                 <div className="mt-1 text-sm">{s.brief}</div>
               </div>
               {s.status === "converted" && (

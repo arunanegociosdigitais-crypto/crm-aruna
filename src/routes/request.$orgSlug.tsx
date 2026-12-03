@@ -11,8 +11,8 @@ export const Route = createFileRoute("/request/$orgSlug")({
   component: RequestPage,
   head: () => ({
     meta: [
-      { title: "Request a campaign" },
-      { name: "description", content: "Submit a campaign brief — get a status link back." },
+      { title: "Solicitar campanha" },
+      { name: "description", content: "Envie um briefing e receba um link para acompanhar o status." },
     ],
   }),
 });
@@ -33,7 +33,7 @@ function RequestPage() {
     return (
       <div className="relative flex min-h-screen items-center justify-center">
         <GradientMesh />
-        <div className="relative z-10 text-muted-foreground">Loading…</div>
+        <div className="relative z-10 text-muted-foreground">Carregando…</div>
       </div>
     );
   }
@@ -43,8 +43,8 @@ function RequestPage() {
       <div className="relative flex min-h-screen items-center justify-center p-6">
         <GradientMesh />
         <GlassPanel tier="strong" className="relative z-10 max-w-md p-8 text-center">
-          <h1 className="font-display text-2xl">Workspace not found</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Double-check the link with the team that sent it.</p>
+          <h1 className="font-display text-2xl">Espaço de trabalho não encontrado</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Confira o link com a equipe que o enviou.</p>
         </GlassPanel>
       </div>
     );
@@ -59,7 +59,7 @@ function RequestPage() {
             <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <IconCheck size={24} />
             </span>
-            <h1 className="mt-4 font-display text-3xl">Request received</h1>
+            <h1 className="mt-4 font-display text-3xl">Solicitação recebida</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               We saved your brief and pinged the team. Bookmark the status link below.
             </p>
@@ -84,7 +84,7 @@ function RequestPage() {
           <IconLogo size={26} className="text-primary" />
           <span className="font-display text-lg">{BRAND.name}</span>
         </Link>
-        <h1 className="mt-8 font-display text-4xl">Request a campaign</h1>
+        <h1 className="mt-8 font-display text-4xl">Solicitar campanha</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           One sentence in, working campaign out. The team takes it from here.
         </p>

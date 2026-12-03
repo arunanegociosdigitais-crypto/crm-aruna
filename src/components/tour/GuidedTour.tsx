@@ -469,20 +469,20 @@ export function GuidedTour() {
                     onClick={back}
                     className="rounded-full px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground"
                   >
-                    Back
+                    Voltar
                   </button>
                 )}
                 <button
                   onClick={() => void finish("skipped")}
                   className="rounded-full px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  Skip
+                  Pular
                 </button>
                 <button
                   onClick={next}
                   className="rounded-full bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-90"
                 >
-                  {isLast ? "Finish" : "Next"}
+                  {isLast ? "Concluir" : "Próximo"}
                 </button>
               </div>
             </div>

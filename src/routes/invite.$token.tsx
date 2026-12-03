@@ -80,7 +80,7 @@ function AcceptInvite() {
 
           {state === "invalid" && (
             <GlassPanel tier="strong" className="p-8 text-center">
-              <h1 className="font-display text-2xl">Invite not found</h1>
+              <h1 className="font-display text-2xl">Convite não encontrado</h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 This link is invalid or has been revoked. Ask your teammate for a new one.
               </p>
@@ -89,7 +89,7 @@ function AcceptInvite() {
 
           {state === "expired" && invite && (
             <GlassPanel tier="strong" className="p-8 text-center">
-              <h1 className="font-display text-2xl">Invite expired</h1>
+              <h1 className="font-display text-2xl">Convite expirado</h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 The invite to <span className="text-foreground">{invite.org_name}</span> has expired.
                 Ask for a fresh link.
@@ -99,7 +99,7 @@ function AcceptInvite() {
 
           {state === "used" && invite && (
             <GlassPanel tier="strong" className="p-8 text-center">
-              <h1 className="font-display text-2xl">Already accepted</h1>
+              <h1 className="font-display text-2xl">Já aceito</h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 This invite has already been used.
               </p>
