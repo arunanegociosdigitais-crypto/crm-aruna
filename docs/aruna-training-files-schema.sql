@@ -1,0 +1,9 @@
+begin;
+insert into storage.buckets(id,name,public,file_size_limit) values('aruna-bot-training','aruna-bot-training',false,52428800) on conflict(id) do nothing;
+drop policy if exists aruna_training_files_read on storage.objects;
+create policy aruna_training_files_read on storage.objects for select to authenticated using (bucket_id='aruna-bot-training' and (public.has_org_role((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (storage.foldername(name))[1]::uuid else null end),'owner') or public.has_org_role((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (storage.foldername(name))[1]::uuid else null end),'admin')));
+drop policy if exists aruna_training_files_insert on storage.objects;
+create policy aruna_training_files_insert on storage.objects for insert to authenticated with check (bucket_id='aruna-bot-training' and (public.has_org_role((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (storage.foldername(name))[1]::uuid else null end),'owner') or public.has_org_role((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (storage.foldername(name))[1]::uuid else null end),'admin')));
+drop policy if exists aruna_training_files_delete on storage.objects;
+create policy aruna_training_files_delete on storage.objects for delete to authenticated using (bucket_id='aruna-bot-training' and (public.has_org_role((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (storage.foldername(name))[1]::uuid else null end),'owner') or public.has_org_role((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (storage.foldername(name))[1]::uuid else null end),'admin')));
+commit;

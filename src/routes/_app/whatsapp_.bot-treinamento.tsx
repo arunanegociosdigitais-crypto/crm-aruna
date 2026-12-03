@@ -6,6 +6,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrgId } from "@/hooks/use-org";
 import { useAuth } from "@/contexts/AuthContext";
+import { ArunaWhatsAppPairing } from "@/components/app/ArunaWhatsAppPairing";
+import { ArunaAttendanceQueue } from "@/components/app/ArunaAttendanceQueue";
+import { ArunaTrainingFiles } from "@/components/app/ArunaTrainingFiles";
+import { ArunaSiteLearning } from "@/components/app/ArunaSiteLearning";
 import { ArunaBotPreferences } from "@/components/app/ArunaBotPreferences";
 import { loadPreferences, type Preferences } from "@/lib/aruna-attendance";
 import { PageHexBadge } from "@/components/app/PageHexBadge";
@@ -70,6 +74,7 @@ function BotTrainingPage() {
 function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: string; initial: StoredTraining | null }) {
   const [draft, setDraft] = useState<Training>(() => initial ? { instructions: initial.instructions, knowledge: initial.knowledge, rules: initial.rules, examples: initial.examples } : { ...blank });
   const [saved, setSaved] = useState<Training>(draft);
+  const [newInformation, setNewInformation] = useState("");
   const [preferences, setPreferences] = useState(() => loadPreferences(initial?.preferences));
   const [savedPreferences, setSavedPreferences] = useState(preferences);
   const [updatedAt, setUpdatedAt] = useState(initial?.updated_at ?? null);
@@ -95,6 +100,8 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: str
     finally { setBusy(false); }
   }
   return <>
+    <ArunaWhatsAppPairing/>
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-glass-border bg-glass/40 p-4"><p className="text-sm text-muted-foreground">Configure o assistente aqui. O mapa de fluxo apenas apresenta a lógica.</p><Link to="/whatsapp/fluxo-atendimento" className="rounded-xl border border-glass-border px-3 py-2 text-sm text-primary">Ver mapa de atendimento</Link></div>
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="rounded-2xl border border-glass-border bg-glass/40 p-5">
         <div className="flex items-center gap-2 text-sm text-muted-foreground"><FileText size={17} className="text-primary"/> Seções preenchidas</div>
@@ -107,6 +114,7 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: str
         <p className="mt-2 text-xs text-muted-foreground">{dirty ? "Existem alterações não salvas." : "Base de treinamento da organização."}</p>
       </div>
     </div>
+    <section className="space-y-3 rounded-2xl border border-glass-border bg-glass/30 p-4 sm:p-5"><h2 className="flex items-center gap-2 font-display font-semibold"><Sparkles size={20} className="text-primary"/> Treinar IA</h2><p className="text-sm text-muted-foreground">Adicione novas informações sem substituir a base existente. Salve o treinamento para aplicar ao banco de conhecimento.</p><textarea aria-label="Escreva nova informação" value={newInformation} onChange={e=>setNewInformation(e.target.value)} maxLength={30000} rows={4} placeholder="Escreva nova informação sobre produtos, atendimento, frete..." className="w-full rounded-xl border border-glass-border bg-background/40 p-3 text-sm outline-none focus:border-primary/60"/><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-muted-foreground">{(50000-draft.knowledge.length).toLocaleString("pt-BR")} caracteres disponíveis na base</span><button type="button" disabled={!newInformation.trim()||draft.knowledge.length+newInformation.trim().length+2>50000} onClick={()=>{setDraft(prev=>({...prev,knowledge:[prev.knowledge,newInformation.trim()].filter(Boolean).join("\n\n")}));setNewInformation("");setNotice(null)}} className="rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50">+ Adicionar informação</button></div></section>
     <div className="grid gap-4 lg:grid-cols-2">
       {sections.map(({key,label,subtitle,placeholder,icon:Icon}) => <div key={key} className="min-w-0 space-y-3 rounded-2xl border border-glass-border bg-glass/30 p-4 sm:p-5">
         <div className="flex items-start gap-3">
@@ -117,11 +125,14 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: str
         <p className="text-right text-xs text-muted-foreground">{draft[key].length.toLocaleString("pt-BR")} / 50.000 caracteres</p>
       </div>)}
     </div>
+    <ArunaSiteLearning orgId={orgId} website={preferences.website} scope={preferences.websiteScope} onWebsite={website=>setPreferences(p=>({...p,website}))} onScope={websiteScope=>setPreferences(p=>({...p,websiteScope}))} onAdd={content=>{if(draft.knowledge.length+content.length+2>50000)return false;setDraft(prev=>({...prev,knowledge:[prev.knowledge,content].filter(Boolean).join("\n\n")}));return true;}}/>
+    <ArunaTrainingFiles orgId={orgId}/>
     <ArunaBotPreferences value={preferences} onChange={setPreferences}/>
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-glass-border bg-glass/40 p-4">
       <p className="max-w-xl text-xs text-muted-foreground">O conteúdo é salvo na Central. Nenhuma mensagem é enviada e o bot não é ativado por esta tela.</p>
       <button type="button" disabled={!dirty || busy} onClick={() => void save()} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-50"><Save size={16}/>{busy ? "Salvando…" : "Salvar treinamento"}</button>
       {notice && <p role={failed ? "alert" : "status"} className={"w-full text-sm " + (failed ? "text-red-400" : "text-emerald-400")}>{notice}</p>}
     </div>
+    <ArunaAttendanceQueue/>
   </>;
 }
