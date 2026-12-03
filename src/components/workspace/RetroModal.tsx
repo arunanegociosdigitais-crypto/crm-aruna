@@ -62,7 +62,7 @@ export function RetroModal({
       setWorked(result.what_worked);
       setDidnt(result.what_didnt);
       setNext(result.next_time);
-      toast.success("Draft ready — edit before saving");
+      toast.success("Rascunho pronto — edite antes de salvar");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "AI draft failed");
     } finally {
@@ -88,7 +88,7 @@ export function RetroModal({
     setSaving(false);
     if (error) toast.error(error.message);
     else {
-      toast.success("Retro saved");
+      toast.success("Retrospectiva salva");
       onClose();
     }
   };
@@ -99,7 +99,7 @@ export function RetroModal({
         <button onClick={onClose} className="absolute right-3 top-3 text-muted-foreground hover:text-foreground">
           <IconClose size={16} />
         </button>
-        <h2 className="font-display text-xl">Campaign retro</h2>
+        <h2 className="font-display text-xl">Retrospectiva da campanha</h2>
         <p className="mt-1 text-xs text-muted-foreground">
           3 questions. Each retro feeds the playbook for next time.
         </p>
@@ -114,9 +114,9 @@ export function RetroModal({
         </div>
         <div className="mt-4 space-y-3">
           {[
-            { label: "What worked?", v: worked, set: setWorked },
+            { label: "O que funcionou?", v: worked, set: setWorked },
             { label: "What didn't?", v: didnt, set: setDidnt },
-            { label: "Next time, what changes?", v: next, set: setNext },
+            { label: "O que mudar na próxima vez?", v: next, set: setNext },
           ].map((q) => (
             <div key={q.label}>
               <div className="text-xs uppercase tracking-wider text-muted-foreground">{q.label}</div>
@@ -131,7 +131,7 @@ export function RetroModal({
         </div>
         <div className="mt-5 flex justify-end gap-2">
           <button onClick={onClose} className="rounded-full px-4 py-1.5 text-xs text-muted-foreground hover:text-foreground">
-            Cancel
+            Cancelar
           </button>
           <button
             onClick={save}

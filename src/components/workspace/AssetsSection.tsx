@@ -261,7 +261,7 @@ export function AssetsSection({ workspaceId, orgId }: { workspaceId: string; org
                       {pinCount > 0 && <><span>·</span><span>{pinCount} pin{pinCount === 1 ? "" : "s"}</span></>}
                     </div>
                   </div>
-                  <button onClick={() => remove(a)} className="text-muted-foreground/50 hover:text-destructive" aria-label="Delete">
+                  <button onClick={() => remove(a)} className="text-muted-foreground/50 hover:text-destructive" aria-label="Excluir">
                     <IconClose size={14} />
                   </button>
                 </div>
@@ -404,7 +404,7 @@ function AssetDetail({
               className="flex h-full w-full items-center justify-center text-xs text-muted-foreground"
               onClick={(e) => e.stopPropagation()}
             >
-              Open {asset.mime_type ?? "file"}
+              Abrir {asset.mime_type ?? "file"}
             </a>
           ) : (
             <div className="flex h-full w-full items-center justify-center text-xs text-muted-foreground">
@@ -444,13 +444,13 @@ function AssetDetail({
 
         {draftPin && (
           <div className="mt-3 rounded-lg border border-glass-border bg-background/40 p-3">
-            <div className="mb-2 text-xs text-muted-foreground">New pin comment</div>
+            <div className="mb-2 text-xs text-muted-foreground">Novo comentário fixado</div>
             <textarea
               value={draftBody}
               onChange={(e) => setDraftBody(e.target.value)}
               autoFocus
               rows={2}
-              placeholder="Describe the issue or suggestion…"
+              placeholder="Descreva o problema ou a sugestão…"
               className="w-full rounded-md border border-glass-border bg-background/40 p-2 text-sm outline-none focus:border-primary/50"
             />
             <div className="mt-2 flex justify-end gap-2">
@@ -458,7 +458,7 @@ function AssetDetail({
                 onClick={() => { setDraftPin(null); setDraftBody(""); }}
                 className="rounded-md px-3 py-1 text-xs text-muted-foreground hover:text-foreground"
               >
-                Cancel
+                Cancelar
               </button>
               <button
                 onClick={savePin}
@@ -474,10 +474,10 @@ function AssetDetail({
 
       <div className="space-y-4">
         <div>
-          <div className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">Reviewers</div>
+          <div className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">Revisores</div>
           <div className="max-h-44 overflow-y-auto rounded-lg border border-glass-border bg-background/40 p-2">
             {members.length === 0 ? (
-              <div className="p-2 text-xs text-muted-foreground">No org members.</div>
+              <div className="p-2 text-xs text-muted-foreground">Nenhum membro na organização.</div>
             ) : (
               members.map((m) => {
                 const assigned = assignments.some((a) => a.reviewer_id === m.user_id);
@@ -507,7 +507,7 @@ function AssetDetail({
         </div>
 
         <div>
-          <div className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">Your decision</div>
+          <div className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">Sua decisão</div>
           <div className="flex gap-2">
             <button
               onClick={() => onReview("approved")}
@@ -562,7 +562,7 @@ function AssetDetail({
                           onClick={() => deletePin(p.id)}
                           className="rounded px-1.5 py-0.5 text-[10px] text-muted-foreground hover:text-destructive"
                         >
-                          Delete
+                          Excluir
                         </button>
                       )}
                     </div>

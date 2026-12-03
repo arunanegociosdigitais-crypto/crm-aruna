@@ -100,7 +100,7 @@ export function CommentsSection({ workspaceId, orgId }: { workspaceId: string; o
   return (
     <GlassPanel className="space-y-4 p-5">
       <div>
-        <div className="font-display text-lg">Comments</div>
+        <div className="font-display text-lg">Comentários</div>
         <div className="mt-1 text-xs text-muted-foreground">
           Use @first-last to mention teammates. Updates in realtime.
         </div>
@@ -122,7 +122,7 @@ export function CommentsSection({ workspaceId, orgId }: { workspaceId: string; o
                 <button
                   onClick={() => remove(c.id)}
                   className="ml-auto opacity-0 transition group-hover:opacity-100"
-                  title="Delete"
+                  title="Excluir"
                 >
                   <IconClose size={12} />
                 </button>
@@ -147,7 +147,7 @@ export function CommentsSection({ workspaceId, orgId }: { workspaceId: string; o
           value={body}
           onChange={(e) => setBody(e.target.value)}
           rows={3}
-          placeholder="Write a comment… use @name to mention"
+          placeholder="Escreva um comentário… use @nome para mencionar"
           className="w-full resize-none rounded-lg border border-glass-border bg-background/40 px-3 py-2 text-sm outline-none focus:border-primary/50"
         />
         <div className="flex justify-end">

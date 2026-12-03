@@ -138,7 +138,7 @@ export function TimelineGantt({ items }: { items: Item[] }) {
           return next;
         });
       } else {
-        toast.success("Rescheduled");
+        toast.success("Reagendado");
       }
     };
     window.addEventListener("mousemove", onMove);

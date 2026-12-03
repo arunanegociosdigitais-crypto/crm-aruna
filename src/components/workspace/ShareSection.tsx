@@ -53,7 +53,7 @@ export function ShareSection({ workspaceId, orgId }: { workspaceId: string; orgI
       return;
     }
     setLabel("");
-    toast.success("Share link created");
+    toast.success("Link de compartilhamento criado");
     load();
   };
 
@@ -61,7 +61,7 @@ export function ShareSection({ workspaceId, orgId }: { workspaceId: string; orgI
     const { error } = await supabase.from("workspace_share_links").delete().eq("id", id);
     if (error) toast.error(error.message);
     else {
-      toast.success("Revoked");
+      toast.success("Revogado");
       load();
     }
   };
@@ -69,13 +69,13 @@ export function ShareSection({ workspaceId, orgId }: { workspaceId: string; orgI
   const copy = (token: string) => {
     const url = `${window.location.origin}/w/${token}`;
     copyToClipboard(url);
-    toast.success("Link copied");
+    toast.success("Link copiado");
   };
 
   return (
     <GlassPanel className="space-y-4 p-5">
       <div>
-        <div className="font-display text-lg">Share read-only</div>
+        <div className="font-display text-lg">Compartilhar somente leitura</div>
         <div className="mt-1 text-xs text-muted-foreground">
           Generate a link anyone can open without signing in. Shows goal, status, KPIs — no internal data.
         </div>
@@ -84,7 +84,7 @@ export function ShareSection({ workspaceId, orgId }: { workspaceId: string; orgI
         <input
           value={label}
           onChange={(e) => setLabel(e.target.value)}
-          placeholder="Label (e.g. exec readout)"
+          placeholder="Nome (ex.: relatório executivo)"
           className="flex-1 rounded-full border border-glass-border bg-glass/30 px-4 py-1.5 text-sm outline-none focus:border-primary/60"
         />
         <button
@@ -112,12 +112,12 @@ export function ShareSection({ workspaceId, orgId }: { workspaceId: string; orgI
                 onClick={() => copy(l.token)}
                 className="inline-flex items-center gap-1 rounded-full border border-glass-border px-2 py-1 text-[11px] hover:bg-glass-strong"
               >
-                <IconCopy size={11} /> Copy
+                <IconCopy size={11} /> Copiar
               </button>
               <button
                 onClick={() => revoke(l.id)}
                 className="rounded-full border border-glass-border p-1.5 text-muted-foreground hover:text-foreground"
-                title="Revoke"
+                title="Revogar"
               >
                 <IconClose size={12} />
               </button>

@@ -18,14 +18,14 @@ function SendStubGroup() {
   const notify = () =>
     toast.message("Connect an email provider to enable sending", {
       description: "Lovable doesn't ship an outbound mail integration by default.",
-      action: { label: "Integrations", onClick: () => window.location.assign("/integrations") },
+      action: { label: "Integrações", onClick: () => window.location.assign("/integrations") },
     });
   return (
     <div className="hidden items-center gap-1.5 rounded-full border border-glass-border bg-glass/30 p-0.5 sm:inline-flex">
       <button
         onClick={notify}
         className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs text-muted-foreground transition hover:bg-glass-strong hover:text-foreground"
-        title="Send now (requires email provider)"
+        title="Enviar agora (requer provedor de e-mail)"
       >
         <IconArrowRight size={12} /> Send
       </button>
@@ -33,7 +33,7 @@ function SendStubGroup() {
       <button
         onClick={notify}
         className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs text-muted-foreground transition hover:bg-glass-strong hover:text-foreground"
-        title="Schedule (requires email provider)"
+        title="Agendar (requer provedor de e-mail)"
       >
         <IconClock size={12} /> Schedule
       </button>
@@ -122,7 +122,7 @@ export function ResultsSection({ workspaceId, orgId, currency, plan }: { workspa
     try {
       const { rows: parsed } = await parse({ data: { paste } });
       if (parsed.length === 0) {
-        toast.error("Could not parse any rows");
+        toast.error("Não foi possível interpretar as linhas");
       } else {
         await supabase.from("workspace_kpis").insert(
           parsed.map((p) => ({
@@ -178,8 +178,8 @@ export function ResultsSection({ workspaceId, orgId, currency, plan }: { workspa
     <div>
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl">Results</h2>
-          <div className="mt-1 text-xs text-muted-foreground">Per-channel performance. Paste a report to auto-fill.</div>
+          <h2 className="font-display text-xl">Resultados</h2>
+          <div className="mt-1 text-xs text-muted-foreground">Desempenho por canal. Cole um relatório para preencher automaticamente.</div>
         </div>
         <div className="flex items-center gap-2">
           <SendStubGroup />
@@ -199,14 +199,14 @@ export function ResultsSection({ workspaceId, orgId, currency, plan }: { workspa
             tone="primary"
           />
           <PlanVsActualCard
-            label="Spend"
+            label="Investimento"
             actual={money(total.spend, currency)}
             target={plannedBudget > 0 ? money(plannedBudget, currency) : "—"}
             pct={spendPct}
             tone={spendPct !== null && elapsedPct !== null && spendPct > elapsedPct + 10 ? "warn" : "primary"}
           />
           <PlanVsActualCard
-            label="Timeline"
+            label="Linha do tempo"
             actual={elapsedPct !== null ? `${elapsedPct.toFixed(0)}% elapsed` : "—"}
             target={plan?.startDate && plan?.endDate ? `${plan.startDate} → ${plan.endDate}` : "no dates"}
             pct={elapsedPct}
@@ -220,13 +220,13 @@ export function ResultsSection({ workspaceId, orgId, currency, plan }: { workspa
           <table className="w-full min-w-[700px] text-xs">
             <thead className="border-b border-glass-border bg-background/30 text-[10px] uppercase tracking-wider text-muted-foreground">
               <tr>
-                <th className="px-3 py-2 text-left">Channel</th>
-                <th className="px-2 py-2 text-right">Sent</th>
-                <th className="px-2 py-2 text-right">Opens</th>
-                <th className="px-2 py-2 text-right">Clicks</th>
+                <th className="px-3 py-2 text-left">Canal</th>
+                <th className="px-2 py-2 text-right">Enviados</th>
+                <th className="px-2 py-2 text-right">Aberturas</th>
+                <th className="px-2 py-2 text-right">Cliques</th>
                 <th className="px-2 py-2 text-right">Conv</th>
-                <th className="px-2 py-2 text-right">Spend</th>
-                <th className="px-2 py-2 text-right">Revenue</th>
+                <th className="px-2 py-2 text-right">Investimento</th>
+                <th className="px-2 py-2 text-right">Receita</th>
                 <th className="px-2 py-2 text-right">CTR</th>
                 <th className="px-2 py-2 text-right">CPA</th>
                 <th className="px-2 py-2 text-right">ROAS</th>
@@ -309,7 +309,7 @@ export function ResultsSection({ workspaceId, orgId, currency, plan }: { workspa
         <textarea
           value={paste}
           onChange={(e) => setPaste(e.target.value)}
-          placeholder="Paste rows from your ESP, GA4, Meta, Google Ads…"
+          placeholder="Cole linhas do seu provedor de e-mail, GA4, Meta ou Google Ads…"
           rows={4}
           className="w-full rounded-md border border-glass-border bg-background/40 px-3 py-2 text-xs outline-none focus:border-primary/50"
         />

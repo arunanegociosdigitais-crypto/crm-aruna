@@ -100,7 +100,7 @@ export function DemoDataBanner({
       )}
       <button
         onClick={dismiss}
-        aria-label="Dismiss"
+        aria-label="Dispensar"
         className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-amber-200/70 transition hover:bg-amber-400/15 hover:text-amber-100"
       >
         <IconClose size={12} />

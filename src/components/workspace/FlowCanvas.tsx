@@ -57,11 +57,11 @@ type NodeData = { label: string; kind: NodeKind; config?: NodeConfig };
 type FlowState = { nodes: Node<NodeData>[]; edges: Edge[] };
 
 const NODE_PRESETS: { kind: NodeKind; label: string; color: string }[] = [
-  { kind: "trigger", label: "Trigger", color: "oklch(0.84 0.18 158)" },
-  { kind: "email", label: "Email", color: "#60a5fa" },
-  { kind: "wait", label: "Wait", color: "#f59e0b" },
-  { kind: "condition", label: "Condition", color: "#a78bfa" },
-  { kind: "action", label: "Action", color: "#34d399" },
+  { kind: "trigger", label: "Gatilho", color: "oklch(0.84 0.18 158)" },
+  { kind: "email", label: "E-mail", color: "#60a5fa" },
+  { kind: "wait", label: "Espera", color: "#f59e0b" },
+  { kind: "condition", label: "Condição", color: "#a78bfa" },
+  { kind: "action", label: "Ação", color: "#34d399" },
 ];
 
 type Audience = { id: string; name: string };
@@ -171,20 +171,20 @@ export function FlowCanvas({ workspaceId, orgId }: { workspaceId: string; orgId:
     if (error) toast.error(error.message);
     else {
       setDirty(false);
-      toast.success("Flow saved");
+      toast.success("Fluxo salvo");
     }
   }
 
   const selected = useMemo(() => nodes.find((n) => n.id === selectedId) ?? null, [nodes, selectedId]);
 
   if (loading) {
-    return <GlassPanel className="p-6 text-sm text-muted-foreground">Loading flow…</GlassPanel>;
+    return <GlassPanel className="p-6 text-sm text-muted-foreground">Carregando fluxo…</GlassPanel>;
   }
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs text-muted-foreground mr-2">Add node:</span>
+        <span className="text-xs text-muted-foreground mr-2">Adicionar etapa:</span>
         {NODE_PRESETS.map((p) => (
           <button
             key={p.kind}
@@ -196,7 +196,7 @@ export function FlowCanvas({ workspaceId, orgId }: { workspaceId: string; orgId:
           </button>
         ))}
         <div className="ml-auto flex items-center gap-2">
-          {dirty && <span className="text-[11px] text-muted-foreground">Unsaved changes</span>}
+          {dirty && <span className="text-[11px] text-muted-foreground">Alterações não salvas</span>}
           <button
             onClick={() => setShowTutorial(true)}
             className="inline-flex items-center gap-1.5 rounded-full border border-glass-border bg-background/40 px-3 py-1.5 text-xs text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -240,11 +240,11 @@ export function FlowCanvas({ workspaceId, orgId }: { workspaceId: string; orgId:
             <>
               <SheetHeader>
                 <SheetTitle className="capitalize">{selected.data.kind} node</SheetTitle>
-                <SheetDescription>Configure how this step behaves at runtime.</SheetDescription>
+                <SheetDescription>Configure o comportamento desta etapa durante a execução.</SheetDescription>
               </SheetHeader>
               <div className="mt-6 space-y-4">
                 <div className="space-y-1.5">
-                  <Label>Label</Label>
+                  <Label>Nome</Label>
                   <Input
                     value={selected.data.label}
                     onChange={(e) => updateSelectedConfig({}, e.target.value)}
@@ -258,17 +258,17 @@ export function FlowCanvas({ workspaceId, orgId }: { workspaceId: string; orgId:
                   onChange={(patch) => updateSelectedConfig(patch)}
                 />
                 <div className="space-y-1.5">
-                  <Label>Notes</Label>
+                  <Label>Observações</Label>
                   <Textarea
                     rows={3}
                     value={selected.data.config?.description ?? ""}
                     onChange={(e) => updateSelectedConfig({ description: e.target.value })}
-                    placeholder="Anything teammates should know about this step"
+                    placeholder="Informações que a equipe deve saber sobre esta etapa"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
                   <Button variant="ghost" onClick={() => setSelectedId(null)}>
-                    Done
+                    Concluído
                   </Button>
                   <Button onClick={save} disabled={saving}>
                     {saving ? "Saving…" : "Save flow"}
@@ -312,26 +312,26 @@ function NodeConfigForm({
     return (
       <>
         <div className="space-y-1.5">
-          <Label>Trigger event</Label>
+          <Label>Evento de acionamento</Label>
           <Select
             value={config.triggerEvent ?? ""}
             onValueChange={(v) => onChange({ triggerEvent: v })}
           >
-            <SelectTrigger><SelectValue placeholder="Select event" /></SelectTrigger>
+            <SelectTrigger><SelectValue placeholder="Selecionar evento" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="workspace.scheduled">Workspace scheduled</SelectItem>
-              <SelectItem value="workspace.live">Workspace live</SelectItem>
-              <SelectItem value="list.created">List created</SelectItem>
+              <SelectItem value="workspace.scheduled">Espaço agendado</SelectItem>
+              <SelectItem value="workspace.live">Espaço ativo</SelectItem>
+              <SelectItem value="list.created">Lista criada</SelectItem>
               <SelectItem value="manual">Manual</SelectItem>
             </SelectContent>
           </Select>
         </div>
         <div className="space-y-1.5">
-          <Label>Audience</Label>
+          <Label>Público</Label>
           <Select value={config.audienceId ?? ""} onValueChange={(v) => onChange({ audienceId: v })}>
-            <SelectTrigger><SelectValue placeholder="Pick audience" /></SelectTrigger>
+            <SelectTrigger><SelectValue placeholder="Selecionar público" /></SelectTrigger>
             <SelectContent>
-              {audiences.length === 0 && <SelectItem value="__none" disabled>No audiences yet</SelectItem>}
+              {audiences.length === 0 && <SelectItem value="__none" disabled>Nenhum público ainda</SelectItem>}
               {audiences.map((a) => <SelectItem key={a.id} value={a.id}>{a.name}</SelectItem>)}
             </SelectContent>
           </Select>
@@ -343,23 +343,23 @@ function NodeConfigForm({
     return (
       <>
         <div className="space-y-1.5">
-          <Label>Channel</Label>
+          <Label>Canal</Label>
           <Select value={config.channel ?? "email"} onValueChange={(v) => onChange({ channel: v })}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="email">Email</SelectItem>
+              <SelectItem value="email">E-mail</SelectItem>
               <SelectItem value="sms">SMS</SelectItem>
               <SelectItem value="push">Push</SelectItem>
-              <SelectItem value="in_app">In-app</SelectItem>
+              <SelectItem value="in_app">No aplicativo</SelectItem>
             </SelectContent>
           </Select>
         </div>
         <div className="space-y-1.5">
-          <Label>Variant</Label>
+          <Label>Variação</Label>
           <Select value={config.variantId ?? ""} onValueChange={(v) => onChange({ variantId: v })}>
-            <SelectTrigger><SelectValue placeholder="Pick variant" /></SelectTrigger>
+            <SelectTrigger><SelectValue placeholder="Selecionar variação" /></SelectTrigger>
             <SelectContent>
-              {variants.length === 0 && <SelectItem value="__none" disabled>No variants yet</SelectItem>}
+              {variants.length === 0 && <SelectItem value="__none" disabled>Nenhuma variação ainda</SelectItem>}
               {variants.map((v) => (
                 <SelectItem key={v.id} value={v.id}>{v.label} · {v.channel}</SelectItem>
               ))}
@@ -367,7 +367,7 @@ function NodeConfigForm({
           </Select>
         </div>
         <div className="space-y-1.5">
-          <Label>Send at</Label>
+          <Label>Enviar em</Label>
           <Input
             type="datetime-local"
             value={config.scheduleAt ?? ""}
@@ -380,7 +380,7 @@ function NodeConfigForm({
   if (kind === "wait") {
     return (
       <div className="space-y-1.5">
-        <Label>Wait (days)</Label>
+        <Label>Espera (dias)</Label>
         <Input
           type="number"
           min={0}
@@ -393,7 +393,7 @@ function NodeConfigForm({
   if (kind === "condition") {
     return (
       <div className="space-y-1.5">
-        <Label>Condition</Label>
+        <Label>Condição</Label>
         <Textarea
           rows={3}
           value={config.conditionExpr ?? ""}
@@ -407,7 +407,7 @@ function NodeConfigForm({
   return (
     <>
       <div className="space-y-1.5">
-        <Label>Action URL / webhook</Label>
+        <Label>URL da ação / webhook</Label>
         <Input
           value={config.actionUrl ?? ""}
           onChange={(e) => onChange({ actionUrl: e.target.value })}
@@ -415,12 +415,12 @@ function NodeConfigForm({
         />
       </div>
       <div className="space-y-1.5">
-        <Label>Handoff note</Label>
+        <Label>Observação de encaminhamento</Label>
         <Textarea
           rows={2}
           value={config.handoffNote ?? ""}
           onChange={(e) => onChange({ handoffNote: e.target.value })}
-          placeholder="Context for the receiving system or teammate"
+          placeholder="Contexto para o sistema ou colega que receberá a ação"
         />
       </div>
     </>
@@ -430,22 +430,22 @@ function NodeConfigForm({
 const TUTORIAL_STEPS = [
   {
     Icon: MousePointerClick,
-    title: "Add a step",
-    body: "Tap any chip above — Trigger, Email, Wait, Condition or Action — to drop it on the canvas.",
+    title: "Adicionar etapa",
+    body: "Toque em uma opção acima — Gatilho, E-mail, Espera, Condição ou Ação — para adicioná-la ao painel.",
   },
   {
     Icon: Link2,
-    title: "Connect them",
+    title: "Conecte as etapas",
     body: "Drag from the small dot on a node's edge to another node to wire the order of events.",
   },
   {
     Icon: Settings2,
-    title: "Configure each step",
-    body: "Click a node to open its settings panel — pick an audience, variant, wait time, or webhook.",
+    title: "Configure cada etapa",
+    body: "Clique em uma etapa para configurar público, variação, tempo de espera ou webhook.",
   },
   {
     Icon: Save,
-    title: "Save your flow",
+    title: "Salve seu fluxo",
     body: "Hit Save flow when you're happy. Backspace removes a selected node or connection.",
   },
 ];
@@ -457,13 +457,13 @@ function TutorialOverlay({ onDismiss }: { onDismiss: () => void }) {
         <button
           onClick={onDismiss}
           className="absolute right-3 top-3 rounded-full p-1.5 text-muted-foreground hover:bg-glass/50 hover:text-foreground"
-          aria-label="Close tutorial"
+          aria-label="Fechar tutorial"
         >
           <X size={14} />
         </button>
         <div className="mb-5">
-          <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Quick start</div>
-          <h3 className="mt-1 font-display text-2xl">Build your flow in 4 steps</h3>
+          <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Início rápido</div>
+          <h3 className="mt-1 font-display text-2xl">Monte seu fluxo em 4 etapas</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             A flow is the order things happen — who gets what, when, and what triggers next.
           </p>
@@ -491,8 +491,8 @@ function TutorialOverlay({ onDismiss }: { onDismiss: () => void }) {
         </ol>
         <div className="mt-6 flex items-center justify-between">
           <span className="text-[11px] text-muted-foreground">
-            Tip: start with a <span className="text-foreground">Trigger</span>, then add an{" "}
-            <span className="text-foreground">Email</span>.
+            Tip: start with a <span className="text-foreground">Gatilho</span>, then add an{" "}
+            <span className="text-foreground">E-mail</span>.
           </span>
           <button
             onClick={onDismiss}

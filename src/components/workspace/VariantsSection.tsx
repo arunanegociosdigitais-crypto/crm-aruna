@@ -100,7 +100,7 @@ export function VariantsSection({ workspaceId, orgId }: { workspaceId: string; o
         },
       });
       await supabase.from("campaign_variants").update({ ai_summary: summary }).eq("id", winner.id);
-      toast.success("Winner picked");
+      toast.success("Variação vencedora selecionada");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Could not summarize");
     } finally {
@@ -123,7 +123,7 @@ export function VariantsSection({ workspaceId, orgId }: { workspaceId: string; o
       </div>
 
       {items.length === 0 ? (
-        <GlassPanel className="p-6 text-center text-sm text-muted-foreground">No variants yet.</GlassPanel>
+        <GlassPanel className="p-6 text-center text-sm text-muted-foreground">Nenhuma variação ainda.</GlassPanel>
       ) : (
         <div className="grid gap-3 lg:grid-cols-2">
           {items.map((v) => (
@@ -160,7 +160,7 @@ export function VariantsSection({ workspaceId, orgId }: { workspaceId: string; o
                   value={v.utm_tail ?? ""}
                   onChange={(e) => setItems((c) => c.map((x) => (x.id === v.id ? { ...x, utm_tail: e.target.value } : x)))}
                   onBlur={(e) => update(v.id, { utm_tail: e.target.value || null })}
-                  placeholder="utm_content suffix"
+                  placeholder="Sufixo utm_content"
                   className="rounded-md border border-glass-border bg-background/40 px-2 py-1.5 font-mono text-xs outline-none focus:border-primary/50"
                 />
               </div>
@@ -168,14 +168,14 @@ export function VariantsSection({ workspaceId, orgId }: { workspaceId: string; o
                 value={v.subject ?? ""}
                 onChange={(e) => setItems((c) => c.map((x) => (x.id === v.id ? { ...x, subject: e.target.value } : x)))}
                 onBlur={(e) => update(v.id, { subject: e.target.value || null })}
-                placeholder="Subject / headline"
+                placeholder="Assunto / título"
                 className="w-full rounded-md border border-glass-border bg-background/40 px-2 py-1.5 text-sm outline-none focus:border-primary/50"
               />
               <textarea
                 value={v.copy ?? ""}
                 onChange={(e) => setItems((c) => c.map((x) => (x.id === v.id ? { ...x, copy: e.target.value } : x)))}
                 onBlur={(e) => update(v.id, { copy: e.target.value || null })}
-                placeholder="Body copy"
+                placeholder="Texto principal"
                 rows={2}
                 className="w-full resize-none rounded-md border border-glass-border bg-background/40 px-2 py-1.5 text-sm outline-none focus:border-primary/50"
               />

@@ -65,7 +65,7 @@ export function WebhooksSection({ workspaceId, orgId }: { workspaceId: string; o
     }
     setHooks((cur) => [...cur, data as Hook]);
     setUrl("");
-    toast.success("Webhook added");
+    toast.success("Webhook adicionado");
   };
 
   const remove = async (id: string) => {
@@ -76,7 +76,7 @@ export function WebhooksSection({ workspaceId, orgId }: { workspaceId: string; o
   return (
     <div>
       <div className="mb-3">
-        <h2 className="font-display text-xl">Outbound webhooks</h2>
+        <h2 className="font-display text-xl">Webhooks de saída</h2>
         <div className="mt-1 text-xs text-muted-foreground">
           Notify Slack, Zapier, n8n, or your own service when this workspace changes.
         </div>
@@ -104,7 +104,7 @@ export function WebhooksSection({ workspaceId, orgId }: { workspaceId: string; o
           />
           {url.trim() && (
             <button onClick={add} className="rounded-md bg-primary px-3 py-1 text-xs text-primary-foreground">
-              Add
+              Adicionar
             </button>
           )}
         </div>

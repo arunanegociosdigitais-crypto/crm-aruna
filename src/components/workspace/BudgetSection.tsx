@@ -112,18 +112,18 @@ export function BudgetSection({
     <div>
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl">Budget</h2>
+          <h2 className="font-display text-xl">Orçamento</h2>
           <div className="mt-1 text-xs text-muted-foreground">
             Plan, then track what each line actually cost.
           </div>
         </div>
         <div className="flex items-center gap-4 text-right">
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Planned</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Planejado</div>
             <div className="font-mono text-sm">{fmt(planned, currency)}</div>
           </div>
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Actual</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Realizado</div>
             <div className="font-mono text-sm">{fmt(actual, currency)}</div>
           </div>
           <div>
@@ -141,11 +141,11 @@ export function BudgetSection({
 
       <GlassPanel className="overflow-hidden">
         <div className="grid grid-cols-12 gap-2 border-b border-glass-border bg-background/30 px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-          <div className="col-span-4">Line</div>
-          <div className="col-span-2">Channel</div>
-          <div className="col-span-2">Vendor</div>
-          <div className="col-span-2 text-right">Planned</div>
-          <div className="col-span-2 text-right">Actual</div>
+          <div className="col-span-4">Item</div>
+          <div className="col-span-2">Canal</div>
+          <div className="col-span-2">Fornecedor</div>
+          <div className="col-span-2 text-right">Planejado</div>
+          <div className="col-span-2 text-right">Realizado</div>
         </div>
         {lines.length === 0 ? (
           <div className="px-4 py-6 text-center text-sm text-muted-foreground">
@@ -250,7 +250,7 @@ export function BudgetSection({
                 <button
                   onClick={() => remove(l.id)}
                   className="text-muted-foreground/50 opacity-0 transition hover:text-destructive group-hover:opacity-100"
-                  aria-label="Delete"
+                  aria-label="Excluir"
                 >
                   <IconClose size={14} />
                 </button>
@@ -281,7 +281,7 @@ export function BudgetSection({
               <>
                 <input
                   value={draft.label}
-                  placeholder="+ Add line…"
+                  placeholder="+ Adicionar item…"
                   onChange={(e) => setDraft((d) => ({ ...d, label: e.target.value }))}
                   onBlur={commit}
                   onKeyDown={onKey}

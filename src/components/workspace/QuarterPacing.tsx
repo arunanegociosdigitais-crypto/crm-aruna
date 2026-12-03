@@ -125,7 +125,7 @@ export function QuarterPacing({ orgId }: { orgId: string }) {
         <div className="flex items-center gap-4 text-[10px] uppercase tracking-wider text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-1.5 w-3 rounded-full bg-gradient-to-r from-[oklch(0.72_0.2_275)] to-[oklch(0.78_0.18_340)]" />
-            Complete
+            Concluído
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-1.5 w-3 rounded-full bg-white/30" />

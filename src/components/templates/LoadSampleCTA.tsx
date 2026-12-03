@@ -7,9 +7,9 @@ import { IconSpark, IconArrowRight } from "@/components/ui-custom/CustomIcon";
 import { toast } from "sonner";
 
 const QUICK_PICKS = [
-  { slug: "product-launch", label: "Product launch", hint: "4-week launch with checklist & budget" },
-  { slug: "webinar", label: "Webinar", hint: "Promo → live → replay" },
-  { slug: "newsletter", label: "Newsletter", hint: "Recurring single send" },
+  { slug: "product-launch", label: "Lançamento de produto", hint: "Lançamento de 4 semanas com checklist e orçamento" },
+  { slug: "webinar", label: "Webinar", hint: "Divulgação → ao vivo → gravação" },
+  { slug: "newsletter", label: "Boletim informativo", hint: "Envio único recorrente" },
 ];
 
 /**
@@ -17,8 +17,8 @@ const QUICK_PICKS = [
  * empty states so a fresh remix never feels dead.
  */
 export function LoadSampleCTA({
-  headline = "Nothing here yet",
-  body = "Load a sample campaign to see the workspace, checklist, budget, and KPIs wired up.",
+  headline = "Nada por aqui ainda",
+  body = "Carregue uma campanha de exemplo para conhecer o espaço, checklist, orçamento e indicadores.",
   compact = false,
 }: {
   headline?: string;
@@ -35,7 +35,7 @@ export function LoadSampleCTA({
       const res = await instantiate({ data: { slug } });
       toast.success(
         (res as { reused?: boolean }).reused
-          ? "Opened your existing sample"
+          ? "Exemplo existente aberto"
           : "Sample campaign loaded",
       );
       nav({ to: "/campaigns/$id", params: { id: res.id } });

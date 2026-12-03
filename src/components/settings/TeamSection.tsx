@@ -103,7 +103,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
   const sendInvite = async () => {
     const email = newEmail.trim().toLowerCase();
     if (!email || !email.includes("@")) {
-      toast.error("Enter a valid email");
+      toast.error("Informe um e-mail válido");
       return;
     }
     if (!orgId || !user) return;
@@ -120,7 +120,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
       .single();
     if (error) {
       setSending(false);
-      toast.error(error.message.includes("duplicate") ? "Invite already pending for that email" : error.message);
+      toast.error(error.message.includes("duplicate") ? "Já existe um convite pendente para este e-mail" : error.message);
       return;
     }
     setNewEmail("");
@@ -191,7 +191,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
   const revoke = async (id: string) => {
     const { error } = await supabase.from("org_invites").delete().eq("id", id);
     if (error) return toast.error(error.message);
-    toast.success("Invite revoked");
+    toast.success("Convite revogado");
     load();
   };
 
@@ -202,7 +202,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
       return;
     }
     await copyToClipboard(inviteUrl(token));
-    toast.success("Invite link copied");
+    toast.success("Link do convite copiado");
   };
 
   const changeRole = async (memberId: string, role: OrgRole) => {
@@ -211,7 +211,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
       .update({ role })
       .eq("id", memberId);
     if (error) return toast.error(error.message);
-    toast.success("Role updated");
+    toast.success("Função atualizada");
     load();
   };
 
@@ -219,7 +219,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
     if (m.user_id === user?.id) return toast.error("You can't remove yourself");
     const { error } = await supabase.from("org_members").delete().eq("id", m.id);
     if (error) return toast.error(error.message);
-    toast.success("Member removed");
+    toast.success("Membro removido");
     load();
   };
 
@@ -237,7 +237,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
       <GlassPanel className="p-6">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="font-display text-xl">Team</h2>
+            <h2 className="font-display text-xl">Equipe</h2>
             <p className="text-sm text-muted-foreground">
               Invite teammates and manage their access to this workspace.
             </p>
@@ -294,7 +294,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
                   <div className="truncate text-sm font-medium">
                     {m.full_name ?? "Teammate"}{" "}
                     {m.user_id === user?.id && (
-                      <span className="text-xs text-muted-foreground">(you)</span>
+                      <span className="text-xs text-muted-foreground">(você)</span>
                     )}
                   </div>
                   {m.email && (
@@ -327,7 +327,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
                     <button
                       onClick={() => removeMember(m)}
                       className="rounded-full p-1.5 text-muted-foreground hover:bg-glass-strong hover:text-foreground"
-                      title="Remove"
+                      title="Remover"
                     >
                       <IconClose size={14} />
                     </button>
@@ -370,7 +370,7 @@ export function TeamSection({ orgId }: { orgId: string | null }) {
                       <button
                         onClick={() => revoke(inv.id)}
                         className="rounded-full p-1.5 text-muted-foreground hover:bg-glass-strong hover:text-foreground"
-                        title="Revoke"
+                        title="Revogar"
                       >
                         <IconClose size={14} />
                       </button>
