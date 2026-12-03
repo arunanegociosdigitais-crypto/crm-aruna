@@ -7,14 +7,14 @@
  */
 export const BRAND = {
   /** Full product name shown in lockups, titles, and email "from" lines. */
-  name: "Aruna Negócios Digitais",
+  name: "LOJAS ARUNA CENTRAL",
   /** Short label for tight spaces (mobile nav, collapsed sidebar tooltips). */
   shortName: "Aruna",
   /** One-line tagline used in headers and email footers. */
-  tagline: "Digital marketing, end to end",
+  tagline: "Central de atendimento e operações",
   /** Short marketing description for meta tags and onboarding. */
   description:
-    "Plan, launch, and track digital marketing campaigns end to end — launch checklists, standardized campaign names, UTM tracking links, and performance dashboards in one shared workspace.",
+    "Acompanhe atendimento, conversas, automações e operações da Lojas Aruna em um único painel.",
   /**
    * Placeholder domain used in example URLs (Commander AI input hints, etc.).
    * Keep this neutral — it should NOT match the email-sending domain.
