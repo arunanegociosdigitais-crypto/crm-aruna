@@ -384,9 +384,9 @@ function PublicUrlCard({ orgId }: { orgId: string | null }) {
           </div>
           <h2 className="font-display text-2xl text-foreground">Origem do link compartilhável</h2>
           <p className="max-w-xl text-sm text-muted-foreground">
-            The base URL used for shareable links — public request form, referral links, workspace shares.
+            URL base para links compartilháveis: formulário público, indicações e espaços de trabalho.
             Set this to your production domain (e.g. <span className="font-mono">https://yourcompany.com</span>).
-            Leave blank to disable public link generation.
+            Deixe em branco para desativar a geração de links públicos.
           </p>
         </div>
       </div>
@@ -456,7 +456,7 @@ function VocabColumn({
           search={{ focus }}
           className="inline-flex items-center gap-1 rounded-full border border-glass-border bg-glass px-2.5 py-1 text-[10px] font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         >
-          Manage <ArrowRight size={10} />
+          Gerenciar <ArrowRight size={10} />
         </Link>
       </div>
       <div className="space-y-6">{children}</div>

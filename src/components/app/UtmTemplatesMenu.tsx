@@ -73,14 +73,14 @@ export function UtmTemplatesMenu({ orgId, userId, current, onApply, onDefaultLoa
     await supabase.from("utm_templates").update({ is_default: false }).eq("org_id", orgId).eq("is_default", true);
     const { error } = await supabase.from("utm_templates").update({ is_default: true }).eq("id", id);
     if (error) return toast.error(error.message);
-    toast.success("Default template set");
+    toast.success("Modelo padrão definido");
     load();
   };
 
   const remove = async (id: string) => {
     const { error } = await supabase.from("utm_templates").delete().eq("id", id);
     if (error) return toast.error(error.message);
-    toast.success("Template deleted");
+    toast.success("Modelo excluído");
     load();
   };
 
@@ -102,7 +102,7 @@ export function UtmTemplatesMenu({ orgId, userId, current, onApply, onDefaultLoa
       is_default: makeDefault,
     });
     if (error) return toast.error(error.message);
-    toast.success("Template saved");
+    toast.success("Modelo salvo");
     setSaveOpen(false);
     setName("");
     setMakeDefault(false);
@@ -123,7 +123,7 @@ export function UtmTemplatesMenu({ orgId, userId, current, onApply, onDefaultLoa
         </PopoverTrigger>
         <PopoverContent align="end" className="w-80 p-0 glass border-glass-border">
           <div className="flex items-center justify-between border-b border-glass-border px-3 py-2">
-            <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Saved templates</div>
+            <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Modelos salvos</div>
             <button
               onClick={() => {
                 setOpen(false);
@@ -167,7 +167,7 @@ export function UtmTemplatesMenu({ orgId, userId, current, onApply, onDefaultLoa
                   </button>
                   <button
                     onClick={() => remove(t.id)}
-                    title="Delete"
+                    title="Excluir"
                     className="shrink-0 rounded p-1 text-muted-foreground opacity-0 hover:text-rose-400 group-hover:opacity-100"
                   >
                     <Trash2 className="size-3.5" />
@@ -182,16 +182,16 @@ export function UtmTemplatesMenu({ orgId, userId, current, onApply, onDefaultLoa
       <Dialog open={saveOpen} onOpenChange={setSaveOpen}>
         <DialogContent className="glass border-glass-border">
           <DialogHeader>
-            <DialogTitle>Save UTM template</DialogTitle>
+            <DialogTitle>Salvar modelo UTM</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
             <div>
-              <label className="text-xs text-muted-foreground">Template name</label>
+              <label className="text-xs text-muted-foreground">Nome do modelo</label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 autoFocus
-                placeholder="Paid search — Google"
+                placeholder="Pesquisa paga — Google"
                 className="mt-1 w-full rounded-full border border-glass-border bg-glass/30 px-4 py-2 text-sm outline-none focus:border-primary/60"
               />
             </div>
@@ -217,7 +217,7 @@ export function UtmTemplatesMenu({ orgId, userId, current, onApply, onDefaultLoa
               onClick={() => setSaveOpen(false)}
               className="rounded-full border border-glass-border bg-glass/30 px-4 py-2 text-sm hover:bg-glass-strong"
             >
-              Cancel
+              Cancelar
             </button>
             <button
               onClick={save}

@@ -309,7 +309,7 @@ function WorkspacesList() {
               <h2 className="font-display text-xl">Criar rascunho desta campanha</h2>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
-              Paste a 1–3 paragraph brief. AI will name it, set the goal, KPI, channel, checklist, and 2–4 variants.
+              Cole um briefing de 1 a 3 parágrafos. A IA definirá nome, objetivo, indicador, canal, checklist e 2 a 4 variações.
             </p>
             <textarea
               value={brief}
@@ -542,7 +542,7 @@ function StatusBadge({ workspace, stages }: { workspace: Workspace; stages: Stag
       </PopoverTrigger>
       <PopoverContent align="start" sideOffset={6} className="w-48 p-1" onClick={stop}>
         <div className="px-2 pb-1.5 pt-1 text-[10px] uppercase tracking-wider text-muted-foreground">
-          Change status
+          Alterar status
         </div>
         {stages.map((s) => {
           const isCurrent = s.key === current;
@@ -590,7 +590,7 @@ function GroupedCampaigns({
   if (groups.length === 0 || groups.every((g) => g.rows.length === 0)) {
     return (
       <div className="rounded-2xl border border-glass-border bg-glass/20 px-6 py-10 text-center text-sm text-muted-foreground">
-        No campaigns in this status.
+        Nenhuma campanha neste status.
       </div>
     );
   }

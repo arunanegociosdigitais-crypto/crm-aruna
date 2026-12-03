@@ -252,7 +252,7 @@ function LoginPage() {
                       }}
                       className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
                     >
-                      ← Back to sign in
+                      ← Voltar para o login
                     </button>
                   </div>
                 </div>
@@ -287,7 +287,7 @@ function LoginPage() {
 
                   <div className="my-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground/70">
                     <span className="h-px flex-1 bg-gradient-to-r from-transparent via-glass-border to-glass-border" />
-                    or with email
+                    ou com e-mail
                     <span className="h-px flex-1 bg-gradient-to-l from-transparent via-glass-border to-glass-border" />
                   </div>
                 </>
@@ -321,7 +321,7 @@ function LoginPage() {
                           onClick={() => setMode("forgot")}
                           className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 transition hover:text-primary"
                         >
-                          Forgot
+                          Esqueceu?
                         </button>
                       ) : null
                     }
@@ -409,7 +409,7 @@ function LoginPage() {
                     className="text-muted-foreground transition hover:text-foreground"
                     type="button"
                   >
-                    ← Back to sign in
+                    ← Voltar para o login
                   </button>
                 )}
               </div>
@@ -420,7 +420,7 @@ function LoginPage() {
         </div>
 
         <p className="mt-6 text-center text-[10px] uppercase tracking-[0.3em] text-muted-foreground/50">
-          Secured · Encrypted · Yours
+          Seguro · Criptografado · Seu
         </p>
       </div>
     </div>

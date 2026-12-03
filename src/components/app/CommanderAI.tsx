@@ -275,7 +275,7 @@ export function CommanderAI() {
             <CommanderOrb size={18} active={thinking} />
             <span className="text-sm font-medium text-foreground">Commander</span>
             {thinking && (
-              <span className="text-xs text-muted-foreground">thinking…</span>
+              <span className="text-xs text-muted-foreground">processando…</span>
             )}
           </div>
           <div className="flex items-center gap-1">
@@ -284,12 +284,12 @@ export function CommanderAI() {
                 onClick={reset}
                 className="rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-glass/40 hover:text-foreground"
               >
-                Clear
+                Limpar
               </button>
             )}
             <button
               onClick={() => setOpen(false)}
-              aria-label="Close"
+              aria-label="Fechar"
               className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-glass/40 hover:text-foreground"
             >
               <X className="h-3.5 w-3.5" />
@@ -360,7 +360,7 @@ export function CommanderAI() {
                   void send(input);
                 }
               }}
-              placeholder="Ask anything…"
+              placeholder="Pergunte qualquer coisa…"
               className="min-h-[36px] max-h-[140px] resize-none border-0 bg-transparent px-1 py-1.5 text-sm shadow-none focus-visible:ring-0"
               rows={1}
             />
@@ -588,7 +588,7 @@ function ProposeCard({
       </ul>
       <div className="flex justify-end gap-2">
         <Button variant="ghost" size="sm" onClick={onCancel} disabled={disabled}>
-          Cancel
+          Cancelar
         </Button>
         <Button size="sm" onClick={onConfirm} disabled={disabled}>
           {disabled ? "Done" : `Confirm ${actions.length === 1 ? "" : `${actions.length} actions`}`.trim()}
@@ -741,7 +741,7 @@ function ClarifyCard({
                     advance();
                   }
                 }}
-                placeholder="Or type your own…"
+                placeholder="Ou digite sua opção…"
                 disabled={disabled}
                 className="w-full rounded-lg border border-glass-border bg-black/20 px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:outline-none"
               />
@@ -789,7 +789,7 @@ function ClarifyCard({
               }}
               disabled={disabled}
             >
-              Back
+              Voltar
             </Button>
           ) : (
             !required && (
@@ -829,7 +829,7 @@ function ResultRow({ item, onRetry }: { item: ExecutedAction; onRetry: () => voi
   if (item.error) {
     return (
       <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-foreground">
-        <div className="mb-0.5 text-[11px] uppercase tracking-wider text-destructive">Couldn't finish</div>
+        <div className="mb-0.5 text-[11px] uppercase tracking-wider text-destructive">Não foi possível concluir</div>
         <div>{item.summary}</div>
         <div className="mb-2 text-xs text-muted-foreground">{item.error}</div>
         <div className="flex justify-end">
@@ -837,7 +837,7 @@ function ResultRow({ item, onRetry }: { item: ExecutedAction; onRetry: () => voi
             onClick={onRetry}
             className="rounded-md border border-glass-border bg-glass/40 px-2 py-1 text-[11px] text-foreground transition-colors hover:bg-glass/60"
           >
-            Try again
+            Tentar novamente
           </button>
         </div>
       </div>
@@ -860,7 +860,7 @@ function ResultRow({ item, onRetry }: { item: ExecutedAction; onRetry: () => voi
     return (
       <div className="space-y-2 rounded-2xl border border-glass-border bg-glass/50 p-3 backdrop-blur-xl">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] uppercase tracking-wider text-muted-foreground">UTM link ready</span>
+          <span className="text-[11px] uppercase tracking-wider text-muted-foreground">Link UTM pronto</span>
           <span className="text-xs text-foreground">{label}</span>
         </div>
         <div className="flex items-center gap-1.5 rounded-lg bg-black/30 px-2.5 py-2">

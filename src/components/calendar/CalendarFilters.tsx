@@ -73,7 +73,7 @@ export function CalendarFilters({
             type="text"
             value={value.search}
             onChange={(e) => onChange({ ...value, search: e.target.value })}
-            placeholder="Search campaigns, posts…"
+            placeholder="Buscar campanhas, publicações…"
             className="h-9 w-full rounded-lg border border-glass-border bg-background/40 pl-8 pr-3 text-sm outline-none transition focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
           />
         </div>
@@ -83,7 +83,7 @@ export function CalendarFilters({
             active={value.showCampaigns && value.showPosts}
             onClick={() => onChange({ ...value, showCampaigns: true, showPosts: true })}
           >
-            All
+            Todos
           </SegBtn>
           <SegBtn
             active={value.showCampaigns && !value.showPosts}
@@ -124,7 +124,7 @@ export function CalendarFilters({
             className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-xs text-muted-foreground transition hover:text-foreground"
           >
             <IconClose size={12} />
-            Clear
+            Limpar
           </button>
         )}
 
@@ -143,7 +143,7 @@ export function CalendarFilters({
             ))}
           </FacetRow>
           {availableChannels.length > 0 && (
-            <FacetRow label="Channel">
+            <FacetRow label="Canal">
               {availableChannels.map((c) => (
                 <Chip
                   key={c}
@@ -156,7 +156,7 @@ export function CalendarFilters({
             </FacetRow>
           )}
           {availableTypes.length > 0 && (
-            <FacetRow label="Type">
+            <FacetRow label="Tipo">
               {availableTypes.map((t) => (
                 <Chip key={t} active={value.types.includes(t)} onClick={() => toggle("types", t)}>
                   {t.replace(/_/g, " ")}

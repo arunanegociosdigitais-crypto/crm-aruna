@@ -58,8 +58,8 @@ export function RequestForm({
   }, [loadTemplates]);
 
   const submit = async () => {
-    if (!email.includes("@")) return toast.error("Email looks off");
-    if (brief.trim().length < 10) return toast.error("Tell us a bit more");
+    if (!email.includes("@")) return toast.error("Verifique o e-mail");
+    if (brief.trim().length < 10) return toast.error("Conte um pouco mais");
     setSubmitting(true);
     const statusToken = newRequestStatusToken();
     const { error } = await supabase
@@ -84,10 +84,10 @@ export function RequestForm({
 
   return (
     <div className="space-y-4">
-      <Field label="Your name (optional)">
+      <Field label="Seu nome (opcional)">
         <input value={name} onChange={(e) => setName(e.target.value)} className="request-input" placeholder="Jordan" />
       </Field>
-      <Field label="Email *">
+      <Field label="E-mail *">
         <input
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -97,22 +97,22 @@ export function RequestForm({
           readOnly={!!initialEmail}
         />
       </Field>
-      <Field label="What do you need? *">
+      <Field label="Do que você precisa? *">
         <textarea
           value={brief}
           onChange={(e) => setBrief(e.target.value)}
           rows={4}
-          placeholder="A 2-week LinkedIn campaign for the Q3 webinar — 250 sign-ups."
+          placeholder="Uma campanha de duas semanas no LinkedIn para o webinar do terceiro trimestre — 250 inscrições."
           className="request-input resize-none"
         />
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Needed by">
+        <Field label="Prazo">
           <input type="date" value={due} onChange={(e) => setDue(e.target.value)} className="request-input" />
         </Field>
-        <Field label="Template">
+        <Field label="Modelo">
           <select value={templateId} onChange={(e) => setTemplateId(e.target.value)} className="request-input">
-            <option value="">No template</option>
+            <option value="">Sem modelo</option>
             {templates.map((t) => (
               <option key={t.id} value={t.id}>{t.name}</option>
             ))}

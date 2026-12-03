@@ -115,7 +115,7 @@ function RequestsPage() {
             <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Caixa de entrada</div>
             <h1 className="mt-1 font-display text-4xl tracking-tight">Solicitações de campanha</h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-              Briefs submitted via your public request form. Accept to spawn a workspace pre-filled from the chosen template.
+              Briefings enviados pelo formulário público. Aceite para criar um espaço preenchido com o modelo escolhido.
             </p>
           </div>
         </div>
@@ -174,7 +174,7 @@ function RequestsPage() {
 
       ) : items.length === 0 ? (
         <GlassPanel className="p-10 text-center text-sm text-muted-foreground">
-          No requests yet. Share your public request URL with anyone who needs marketing help.
+          Nenhuma solicitação ainda. Compartilhe a URL pública com quem precisa de ajuda de marketing.
         </GlassPanel>
       ) : (
         <div className="space-y-3">

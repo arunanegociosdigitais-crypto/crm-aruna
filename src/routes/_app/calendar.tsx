@@ -274,7 +274,7 @@ function CalendarPage() {
             <h1 className="mt-1 font-display text-4xl tracking-tight">Acompanhe seus eventos e lançamentos</h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
               Campaigns span their full date range. Posts &amp; tasks dot the days they're due.
-              Color stays with the campaign across views.
+              A cor da campanha é mantida em todas as visualizações.
             </p>
           </div>
         </div>
@@ -305,7 +305,7 @@ function CalendarPage() {
           </span>
           <h2 className="font-display text-2xl">Seu calendário está pronto</h2>
           <p className="max-w-md text-sm text-muted-foreground">
-            Once you create a campaign with a start and end date, it'll span the days here — with posts and tasks dotting their due days.
+            Ao criar uma campanha com datas de início e fim, ela aparecerá aqui, com publicações e tarefas nas respectivas datas.
           </p>
           <Link
             to="/campaigns"
@@ -336,7 +336,7 @@ function CalendarPage() {
                     onClick={() => setCursor(startOfMonth(new Date()))}
                     className="rounded-md px-3 py-1 text-xs text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
                   >
-                    Today
+                    Hoje
                   </button>
                   <button
                     onClick={() => setCursor(addMonths(cursor, -1))}
@@ -401,7 +401,7 @@ function CalendarPage() {
             <GlassPanel className="p-10 text-center text-sm text-muted-foreground">
               No campaigns match.{" "}
               <Link to="/campaigns" className="text-primary underline-offset-4 hover:underline">
-                Create one
+                Criar campanha
               </Link>{" "}
               to populate the calendar.
             </GlassPanel>

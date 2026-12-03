@@ -50,11 +50,11 @@ const PRESETS: Preset[] = [
   {
     id: "slack",
     name: "Slack",
-    blurb: "Post a message in a channel when status changes, assets get approved, or A/B winners are picked.",
+    blurb: "Publique uma mensagem no canal quando o status mudar, materiais forem aprovados ou vencedores A/B forem escolhidos.",
     events: ["workspace.status_changed", "asset.approved", "variant.winner_picked"],
     urlLabel: "Incoming webhook URL",
     urlPlaceholder: "https://hooks.slack.com/services/T000/B000/XXXX",
-    helper: "Create one at api.slack.com/apps → Incoming Webhooks.",
+    helper: "Crie em api.slack.com/apps → Incoming Webhooks.",
     accent: "from-[#4A154B] to-[#ECB22E]",
     glyph: "S",
     match: (u) => /hooks\.slack\.com/i.test(u),
@@ -62,11 +62,11 @@ const PRESETS: Preset[] = [
   {
     id: "hubspot",
     name: "CRM (e.g. HubSpot)",
-    blurb: "Push imported lists into your CRM as static contact lists via a workflow webhook.",
+    blurb: "Envie listas importadas ao sistema de gestão por um webhook de fluxo de trabalho.",
     events: ["list.created"],
     urlLabel: "Workflow webhook URL",
     urlPlaceholder: "https://api.hubapi.com/automation/v4/...",
-    helper: "From a HubSpot Workflow → Webhook action.",
+    helper: "No fluxo do HubSpot → ação Webhook.",
     accent: "from-[#FF7A59] to-[#FF9C7A]",
     glyph: "H",
     match: (u) => /hubapi\.com|hubspot/i.test(u),
@@ -74,11 +74,11 @@ const PRESETS: Preset[] = [
   {
     id: "mailchimp",
     name: "Mailchimp",
-    blurb: "Send list.created events to Mailchimp via Mandrill or a Make/Zapier webhook.",
+    blurb: "Envie eventos list.created ao Mailchimp via Mandrill ou webhook Make/Zapier.",
     events: ["list.created"],
     urlLabel: "Webhook URL",
     urlPlaceholder: "https://hooks.zapier.com/... or Make scenario URL",
-    helper: "Use a Zapier/Make scenario that calls Mailchimp's API.",
+    helper: "Use um cenário Zapier/Make que acione o Mailchimp's API.",
     accent: "from-[#FFE01B] to-[#FFB347]",
     glyph: "M",
     match: (u) => /mailchimp|mandrillapp/i.test(u),
@@ -86,11 +86,11 @@ const PRESETS: Preset[] = [
   {
     id: "sheets",
     name: "Google Sheets",
-    blurb: "Append a row to a Sheet for every workspace status change. Great for portfolio tracking.",
+    blurb: "Adicione uma linha à planilha a cada mudança de status. Ideal para acompanhar o portfólio.",
     events: ["workspace.status_changed"],
     urlLabel: "Apps Script web app URL",
     urlPlaceholder: "https://script.google.com/macros/s/.../exec",
-    helper: "Deploy an Apps Script as a web app accepting POST.",
+    helper: "Publique um Apps Script como aplicativo web que aceite POST.",
     accent: "from-[#0F9D58] to-[#34A853]",
     glyph: "G",
     match: (u) => /script\.google\.com/i.test(u),
@@ -98,11 +98,11 @@ const PRESETS: Preset[] = [
   {
     id: "notion",
     name: "Notion",
-    blurb: "Mirror brief and status into a Notion database via an automation hub.",
+    blurb: "Sincronize briefing e status com um banco Notion por automação.",
     events: ["workspace.status_changed", "asset.approved"],
     urlLabel: "Webhook URL",
     urlPlaceholder: "https://api.notion.com/... or Make/Zapier URL",
-    helper: "Use a Make/Zapier scenario that writes to Notion.",
+    helper: "Use um cenário Make/Zapier que grave no Notion.",
     accent: "from-[#FFFFFF] to-[#A0A0A0]",
     glyph: "N",
     match: (u) => /notion/i.test(u),
@@ -207,7 +207,7 @@ function ConnectorsPage() {
             <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Automações</div>
             <h1 className="mt-1 font-display text-4xl tracking-tight">Webhooks &amp; events</h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-              Push campaign events into the rest of your stack via webhooks. Org-level automations fire for every workspace.
+              Encaminhe eventos de campanhas às outras ferramentas por webhooks. Automações da organização abrangem todos os espaços.
             </p>
           </div>
         </div>
@@ -252,7 +252,7 @@ function ConnectorsPage() {
                         <h3 className="font-display text-lg">{p.name}</h3>
                         {enabled && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-primary">
-                            <IconCheck size={10} /> Live
+                            <IconCheck size={10} /> Ativo
                           </span>
                         )}
                       </div>
@@ -531,7 +531,7 @@ function CrmPromptsSection() {
       <div>
         <h2 className="font-display text-xl">Configurar conexão com seu sistema de gestão</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          The template runs on labeled demo data until a CRM is connected. After remixing, paste one of these prompts into Lovable's chat to have the CRM gateway wired to your provider.
+          O modelo usa dados demonstrativos identificados até conectar um sistema de gestão. Após copiar o projeto, use as instruções de integração para conectar seu provedor.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">

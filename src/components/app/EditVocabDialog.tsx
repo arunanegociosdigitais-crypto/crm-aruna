@@ -121,7 +121,7 @@ export function EditVocabDialog({
   };
 
   const save = async () => {
-    if (!orgId) { toast.error("No organization"); return; }
+    if (!orgId) { toast.error("Nenhuma organização"); return; }
     // Compute the final list inline so an in-progress rename is included
     // (setState from commitEdit doesn't update `draft` in this closure).
     let finalDraft = draft;
@@ -161,13 +161,13 @@ export function EditVocabDialog({
             type="button"
             className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground/80 transition hover:text-foreground"
           >
-            <IconSettings size={10} /> Manage
+            <IconSettings size={10} /> Gerenciar
           </button>
         )}
       </DialogTrigger>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Manage {label.toLowerCase()}</DialogTitle>
+          <DialogTitle>Gerenciar {label.toLowerCase()}</DialogTitle>
           {help && <DialogDescription>{help}</DialogDescription>}
         </DialogHeader>
 
@@ -189,7 +189,7 @@ export function EditVocabDialog({
               onClick={() => add(input)}
               className="rounded-md bg-primary/15 px-2 py-0.5 text-[11px] font-medium text-primary hover:bg-primary/25"
             >
-              Add
+              Adicionar
             </button>
           )}
         </div>
@@ -221,7 +221,7 @@ export function EditVocabDialog({
                     <button
                       type="button"
                       onClick={() => startEdit(i)}
-                      title="Click to rename"
+                      title="Clique para renomear"
                       className="flex-1 text-left font-mono text-xs text-foreground/90"
                     >
                       {v}
@@ -273,7 +273,7 @@ export function EditVocabDialog({
             onClick={() => setOpen(false)}
             className="rounded-full border border-glass-border bg-glass px-4 py-2 text-sm hover:bg-glass-strong"
           >
-            Cancel
+            Cancelar
           </button>
           <button
             onClick={save}

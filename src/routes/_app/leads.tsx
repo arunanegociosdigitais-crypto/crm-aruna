@@ -288,7 +288,7 @@ function LeadsPage() {
 
             </h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-              Every person flowing through your funnel — sort, filter, and open
+              Todas as pessoas no seu funil — ordene, filtre e abra
               a record.
             </p>
           </div>

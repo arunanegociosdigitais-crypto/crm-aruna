@@ -713,7 +713,7 @@ function WorkspaceDetail() {
               }}
               className="text-xs text-muted-foreground hover:text-destructive"
             >
-              Delete workspace
+              Excluir espaço de trabalho
             </button>
           </div>
         </div>

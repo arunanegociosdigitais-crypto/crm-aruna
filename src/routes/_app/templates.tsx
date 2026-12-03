@@ -98,7 +98,7 @@ function TemplatesPage() {
           <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Modelos</div>
           <h1 className="mt-1 font-display text-4xl tracking-tight">Comece com um modelo</h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            Skip the blank page. Each template creates a workspace with a goal, suggested channel, starter checklist, and KPI so you can dive straight in. Edit anything once you're inside.
+            Comece com um modelo que inclui objetivo, canal sugerido, checklist inicial e indicador. Edite tudo conforme necessário.
           </p>
         </div>
       </div>

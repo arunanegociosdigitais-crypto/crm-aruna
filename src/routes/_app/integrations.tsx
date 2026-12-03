@@ -242,7 +242,7 @@ function IntegrationsPage() {
       {/* ----- Grid ----- */}
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-glass-border bg-glass/20 p-10 text-center text-sm text-muted-foreground">
-          No integrations match those filters.
+          Nenhuma integração corresponde aos filtros.
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -415,9 +415,9 @@ function PromptDialog({
                   <div>{meta.description}</div>
                   {entry.method === "connector" && (
                     <ul className="list-disc space-y-1.5 pl-5">
-                      <li>OAuth flow is handled by Lovable's connector picker — no developer console.</li>
-                      <li>API calls are proxied through <code className="text-foreground">https://connector-gateway.lovable.dev/{entry.connectorId}/...</code> — never the raw provider URL.</li>
-                      <li>This authenticates as <em>your</em> account, so anyone using the app sees the same data. Use Per-user OAuth if each user needs their own.</li>
+                      <li>O fluxo OAuth é gerenciado pelo seletor de conectores do Lovable, sem console de desenvolvimento.</li>
+                      <li>As chamadas à API passam por <code className="text-foreground">https://connector-gateway.lovable.dev/{entry.connectorId}/...</code> — nunca pela URL direta do provedor.</li>
+                      <li>A autenticação usa <em>sua</em> conta, permitindo que os usuários vejam os mesmos dados. Use OAuth individual para contas separadas.</li>
                       {entry.scopes && (
                         <li>Permissões sugeridas: <code className="text-foreground">{entry.scopes}</code></li>
                       )}
@@ -425,9 +425,9 @@ function PromptDialog({
                   )}
                   {entry.method === "api-key" && (
                     <ul className="list-disc space-y-1.5 pl-5">
-                      <li>You'll generate a key in the provider dashboard and paste it into Lovable's secret prompt.</li>
-                      <li>Stored as <code className="text-foreground">{entry.id.toUpperCase()}_API_KEY</code>, server-only, never bundled to the browser.</li>
-                      <li>One key powers the whole workspace — fine for server-to-server, not for "each user has their own account".</li>
+                      <li>Gere uma chave no painel do provedor e cole no campo de segredo do Lovable.</li>
+                      <li>Armazenado como <code className="text-foreground">{entry.id.toUpperCase()}_API_KEY</code>, apenas no servidor, nunca enviado ao navegador.</li>
+                      <li>Uma chave atende todo o espaço. É adequada para comunicação entre servidores, não para contas individuais.</li>
                       {entry.dashboardUrl && (
                         <li>
                           Get the key here:{" "}
@@ -446,8 +446,8 @@ function PromptDialog({
                   {entry.method === "oauth-app" && (
                     <ul className="list-disc space-y-1.5 pl-5">
                       <li>You create an OAuth app in {entry.provider}'s developer console — Lovable can't do this for you.</li>
-                      <li>Each end-user clicks "Connect" and grants access to <em>their own</em> account.</li>
-                      <li>Tokens are stored per-user with RLS, and refreshed automatically before they expire.</li>
+                      <li>Cada usuário clica em Conectar e concede acesso à <em>própria</em> conta.</li>
+                      <li>Os tokens são armazenados por usuário com RLS e renovados antes de expirar.</li>
                       {entry.scopes && (
                         <li>Permissões necessárias: <code className="text-foreground">{entry.scopes}</code></li>
                       )}
@@ -456,8 +456,8 @@ function PromptDialog({
                   {entry.method === "webhook" && (
                     <ul className="list-disc space-y-1.5 pl-5">
                       <li>{entry.name} POSTs events to a public route in your app — no OAuth, no API key.</li>
-                      <li>Signature verification is non-negotiable: every payload is checked with <code className="text-foreground">timingSafeEqual</code> against a stored signing secret.</li>
-                      <li>Events land in <code className="text-foreground">webhook_events</code> and route to the relevant feature.</li>
+                      <li>A verificação da assinatura é obrigatória: cada evento é validado com <code className="text-foreground">timingSafeEqual</code> usando um segredo de assinatura armazenado.</li>
+                      <li>Os eventos chegam em <code className="text-foreground">webhook_events</code> e seguem para a funcionalidade correspondente.</li>
                     </ul>
                   )}
                   {entry.docsUrl && (

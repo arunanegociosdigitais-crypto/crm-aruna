@@ -114,7 +114,7 @@ function ToolsHub() {
                   {BRAND.name} · Tools
                 </div>
                 <h1 className="mt-1 font-display text-4xl tracking-tight">
-                  Campaign toolkit.
+                  Ferramentas de campanha.
                 </h1>
                 <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                   One orbit for every move you make — campaign names, UTM links, imports,
