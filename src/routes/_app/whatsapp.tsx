@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Activity, Bot, MessageCircle, RefreshCw, Search, ShoppingBag, TriangleAlert, Workflow, Users, ShoppingCart } from "lucide-react";
@@ -52,7 +52,8 @@ function WhatsAppCentral() {
   return <section className="space-y-5">
     <header className="flex flex-wrap items-start justify-between gap-4">
       <div><div className="flex items-center gap-2 text-xs tracking-widest text-emerald-400"><MessageCircle size={18} /> LOJAS ARUNA CENTRAL</div><h1 className="mt-2 font-display text-3xl font-semibold">WhatsApp</h1><p className="mt-1 text-sm text-muted-foreground">Conversas, IA e automações do n8n em um só lugar.</p></div>
-      <button onClick={() => void query.refetch()} disabled={!orgId || query.isFetching} className="flex items-center gap-2 rounded-xl border border-glass-border bg-glass/50 px-4 py-2 text-sm disabled:opacity-50"><RefreshCw size={16} className={query.isFetching ? "animate-spin" : ""} /> Atualizar</button>
+      <div className="flex flex-wrap items-center gap-2"><Link to="/whatsapp/bot-treinamento" className="flex items-center gap-2 rounded-xl border border-glass-border bg-glass/50 px-4 py-2 text-sm hover:text-primary"><Bot size={16}/> BOT TREINAMENTO</Link>
+      <button onClick={() => void query.refetch()} disabled={!orgId || query.isFetching} className="flex items-center gap-2 rounded-xl border border-glass-border bg-glass/50 px-4 py-2 text-sm disabled:opacity-50"><RefreshCw size={16} className={query.isFetching ? "animate-spin" : ""} /> Atualizar</button></div>
     </header>
     <div className="flex flex-wrap items-center gap-2 rounded-xl border border-glass-border bg-glass/30 p-3 text-xs text-muted-foreground"><Activity size={16} className={query.isError ? "text-red-400" : "text-emerald-400"} />{!orgId ? "Carregando organização..." : query.isError ? "Banco indisponível ou acesso negado." : query.isPending ? "Consultando eventos..." : rows.length ? "Último evento: " + date(rows[0].received_at) : "Nenhum evento recebido. Configure o fluxo n8n."}<span className="ml-auto">Consulta automática a cada 5 s</span></div>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">{metrics.map(({ label, value, icon: Icon }) => <div key={label} className="rounded-2xl border border-glass-border bg-glass/40 p-4"><Icon size={20} className="text-emerald-400" /><div className="mt-3 text-2xl font-semibold">{query.isError || query.isPending ? "—" : value}</div><div className="text-xs text-muted-foreground">{label}</div></div>)}</div>

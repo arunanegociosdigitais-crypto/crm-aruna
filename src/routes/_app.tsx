@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { MessageCircle } from "lucide-react";
+import { Bot, MessageCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { GradientMesh } from "@/components/ui-custom/GradientMesh";
@@ -378,6 +378,21 @@ function AppShell() {
                       </button>
                     )}
                   </Link>
+
+                  {n.to === "/whatsapp" && (
+                    <div className={collapsed ? "mt-0.5" : "ml-3 mt-1 space-y-0.5 border-l border-glass-border/60 pl-2"}>
+                      <Link
+                        to="/whatsapp/bot-treinamento"
+                        preload="intent"
+                        title="BOT TREINAMENTO"
+                        onClick={closeToolsTree}
+                        className={`relative flex items-center rounded-lg py-2 text-xs transition-colors duration-150 ${collapsed ? "justify-center px-0" : "gap-2.5 px-3"} ${loc.pathname === "/whatsapp/bot-treinamento" ? "bg-glass/50 text-foreground" : "text-muted-foreground hover:bg-glass/50 hover:text-foreground"}`}
+                      >
+                        <Bot size={16} className={loc.pathname === "/whatsapp/bot-treinamento" ? "text-primary" : ""} />
+                        {!collapsed && <span>BOT TREINAMENTO</span>}
+                      </Link>
+                    </div>
+                  )}
 
                   {/* Marketing tools sub-tree (inline under the nav item) */}
                   {isToolsItem && !collapsed && (

@@ -30,6 +30,7 @@ import { Route as AppIntegrationsRouteImport } from './routes/_app/integrations'
 import { Route as AppFunnelRouteImport } from './routes/_app/funnel'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppWhatsappRouteImport } from './routes/_app/whatsapp'
+import { Route as AppWhatsappBotTreinamentoRouteImport } from './routes/_app/whatsapp_.bot-treinamento'
 import { Route as AppConnectorsRouteImport } from './routes/_app/connectors'
 import { Route as AppCalendarRouteImport } from './routes/_app/calendar'
 import { Route as AppWorkspacesIndexRouteImport } from './routes/_app/workspaces/index'
@@ -163,6 +164,11 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
 const AppWhatsappRoute = AppWhatsappRouteImport.update({
   id: '/whatsapp',
   path: '/whatsapp',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWhatsappBotTreinamentoRoute = AppWhatsappBotTreinamentoRouteImport.update({
+  id: '/whatsapp/bot-treinamento',
+  path: '/whatsapp/bot-treinamento',
   getParentRoute: () => AppRoute,
 } as any)
 const AppConnectorsRoute = AppConnectorsRouteImport.update({
@@ -334,6 +340,7 @@ export interface FileRoutesByFullPath {
   '/connectors': typeof AppConnectorsRoute
   '/dashboard': typeof AppDashboardRoute
   '/whatsapp': typeof AppWhatsappRoute
+  '/whatsapp/bot-treinamento': typeof AppWhatsappBotTreinamentoRoute
   '/funnel': typeof AppFunnelRoute
   '/integrations': typeof AppIntegrationsRoute
   '/leads': typeof AppLeadsRoute
@@ -386,6 +393,7 @@ export interface FileRoutesByTo {
   '/connectors': typeof AppConnectorsRoute
   '/dashboard': typeof AppDashboardRoute
   '/whatsapp': typeof AppWhatsappRoute
+  '/whatsapp/bot-treinamento': typeof AppWhatsappBotTreinamentoRoute
   '/funnel': typeof AppFunnelRoute
   '/integrations': typeof AppIntegrationsRoute
   '/leads': typeof AppLeadsRoute
@@ -440,6 +448,7 @@ export interface FileRoutesById {
   '/_app/connectors': typeof AppConnectorsRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/whatsapp': typeof AppWhatsappRoute
+  '/_app/whatsapp_/bot-treinamento': typeof AppWhatsappBotTreinamentoRoute
   '/_app/funnel': typeof AppFunnelRoute
   '/_app/integrations': typeof AppIntegrationsRoute
   '/_app/leads': typeof AppLeadsRoute
@@ -494,6 +503,7 @@ export interface FileRouteTypes {
     | '/connectors'
     | '/dashboard'
     | '/whatsapp'
+    | '/whatsapp/bot-treinamento'
     | '/funnel'
     | '/integrations'
     | '/leads'
@@ -546,6 +556,7 @@ export interface FileRouteTypes {
     | '/connectors'
     | '/dashboard'
     | '/whatsapp'
+    | '/whatsapp/bot-treinamento'
     | '/funnel'
     | '/integrations'
     | '/leads'
@@ -599,6 +610,7 @@ export interface FileRouteTypes {
     | '/_app/connectors'
     | '/_app/dashboard'
     | '/_app/whatsapp'
+    | '/_app/whatsapp_/bot-treinamento'
     | '/_app/funnel'
     | '/_app/integrations'
     | '/_app/leads'
@@ -814,6 +826,13 @@ declare module '@tanstack/react-router' {
       path: '/whatsapp'
       fullPath: '/whatsapp'
       preLoaderRoute: typeof AppWhatsappRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/whatsapp_/bot-treinamento': {
+      id: '/_app/whatsapp_/bot-treinamento'
+      path: '/whatsapp/bot-treinamento'
+      fullPath: '/whatsapp/bot-treinamento'
+      preLoaderRoute: typeof AppWhatsappBotTreinamentoRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/connectors': {
@@ -1034,6 +1053,7 @@ interface AppRouteChildren {
   AppConnectorsRoute: typeof AppConnectorsRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppWhatsappRoute: typeof AppWhatsappRoute
+  AppWhatsappBotTreinamentoRoute: typeof AppWhatsappBotTreinamentoRoute
   AppFunnelRoute: typeof AppFunnelRoute
   AppIntegrationsRoute: typeof AppIntegrationsRoute
   AppLeadsRoute: typeof AppLeadsRoute
@@ -1065,6 +1085,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppConnectorsRoute: AppConnectorsRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppWhatsappRoute: AppWhatsappRoute,
+  AppWhatsappBotTreinamentoRoute: AppWhatsappBotTreinamentoRoute,
   AppFunnelRoute: AppFunnelRoute,
   AppIntegrationsRoute: AppIntegrationsRoute,
   AppLeadsRoute: AppLeadsRoute,
