@@ -2,12 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { useOrgId } from "@/hooks/use-org";
 import { loadPreferences, contactGreeting } from "@/lib/aruna-attendance";
 const db=supabase as unknown as SupabaseClient;
 type Queue={conversation_id:string;contact_name:string|null;phone:string|null;last_message_at:string;ready_at:string;message_count:number;paused_until:string|null};
-export function ArunaAttendanceQueue(){
- const orgId=useOrgId();const [now,setNow]=useState(Date.now);
+export function ArunaAttendanceQueue({orgId}:{orgId:string}){const [now,setNow]=useState(Date.now);
  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer)},[]);
  const q=useQuery({queryKey:["aruna-attendance",orgId],enabled:!!orgId,refetchInterval:5000,queryFn:async()=>{
  const [p,b]=await Promise.all([db.from("aruna_bot_training").select("preferences").eq("org_id",orgId!).maybeSingle(),db.from("aruna_attendance_queue").select("*").eq("org_id",orgId!).order("last_message_at",{ascending:false}).limit(100)]);

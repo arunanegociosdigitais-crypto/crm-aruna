@@ -63,6 +63,7 @@ import { Route as ApiPublicCronDailyDigestRouteImport } from './routes/api/publi
 import { Route as ApiPublicArunaWhatsappRouteImport } from './routes/api/public/aruna-whatsapp'
 import { Route as ApiPublicArunaWhatsappPairingRouteImport } from './routes/api/public/aruna-whatsapp-pairing'
 import { Route as ApiPublicArunaTrainingSiteRouteImport } from './routes/api/public/aruna-training-site'
+import { Route as ApiPublicArunaTrainingOrganizationRouteImport } from './routes/api/public/aruna-training-organization'
 import { Route as ApiPublicCronClusterRetrosRouteImport } from './routes/api/public/cron/cluster-retros'
 
 const UnsubscribeRoute = UnsubscribeRouteImport.update({
@@ -342,6 +343,12 @@ const ApiPublicArunaTrainingSiteRoute =
     path: '/api/public/aruna-training-site',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicArunaTrainingOrganizationRoute =
+  ApiPublicArunaTrainingOrganizationRouteImport.update({
+    id: '/api/public/aruna-training-organization',
+    path: '/api/public/aruna-training-organization',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCronClusterRetrosRoute =
   ApiPublicCronClusterRetrosRouteImport.update({
     id: '/api/public/cron/cluster-retros',
@@ -399,6 +406,7 @@ export interface FileRoutesByFullPath {
   '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
   '/api/public/aruna-whatsapp-pairing': typeof ApiPublicArunaWhatsappPairingRoute
   '/api/public/aruna-training-site': typeof ApiPublicArunaTrainingSiteRoute
+  '/api/public/aruna-training-organization': typeof ApiPublicArunaTrainingOrganizationRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -455,6 +463,7 @@ export interface FileRoutesByTo {
   '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
   '/api/public/aruna-whatsapp-pairing': typeof ApiPublicArunaWhatsappPairingRoute
   '/api/public/aruna-training-site': typeof ApiPublicArunaTrainingSiteRoute
+  '/api/public/aruna-training-organization': typeof ApiPublicArunaTrainingOrganizationRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -513,6 +522,7 @@ export interface FileRoutesById {
   '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
   '/api/public/aruna-whatsapp-pairing': typeof ApiPublicArunaWhatsappPairingRoute
   '/api/public/aruna-training-site': typeof ApiPublicArunaTrainingSiteRoute
+  '/api/public/aruna-training-organization': typeof ApiPublicArunaTrainingOrganizationRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/api/public/aruna-whatsapp'
     | '/api/public/aruna-whatsapp-pairing'
     | '/api/public/aruna-training-site'
+    | '/api/public/aruna-training-organization'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -627,6 +638,7 @@ export interface FileRouteTypes {
     | '/api/public/aruna-whatsapp'
     | '/api/public/aruna-whatsapp-pairing'
     | '/api/public/aruna-training-site'
+    | '/api/public/aruna-training-organization'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -684,6 +696,7 @@ export interface FileRouteTypes {
     | '/api/public/aruna-whatsapp'
     | '/api/public/aruna-whatsapp-pairing'
     | '/api/public/aruna-training-site'
+    | '/api/public/aruna-training-organization'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -712,6 +725,7 @@ export interface RootRouteChildren {
   ApiPublicArunaWhatsappRoute: typeof ApiPublicArunaWhatsappRoute
   ApiPublicArunaWhatsappPairingRoute: typeof ApiPublicArunaWhatsappPairingRoute
   ApiPublicArunaTrainingSiteRoute: typeof ApiPublicArunaTrainingSiteRoute
+  ApiPublicArunaTrainingOrganizationRoute: typeof ApiPublicArunaTrainingOrganizationRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
@@ -1099,6 +1113,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicArunaTrainingSiteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/aruna-training-organization': {
+      id: '/api/public/aruna-training-organization'
+      path: '/api/public/aruna-training-organization'
+      fullPath: '/api/public/aruna-training-organization'
+      preLoaderRoute: typeof ApiPublicArunaTrainingOrganizationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/cron/cluster-retros': {
       id: '/api/public/cron/cluster-retros'
       path: '/api/public/cron/cluster-retros'
@@ -1198,6 +1219,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicArunaWhatsappRoute: ApiPublicArunaWhatsappRoute,
   ApiPublicArunaWhatsappPairingRoute: ApiPublicArunaWhatsappPairingRoute,
   ApiPublicArunaTrainingSiteRoute: ApiPublicArunaTrainingSiteRoute,
+  ApiPublicArunaTrainingOrganizationRoute: ApiPublicArunaTrainingOrganizationRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,

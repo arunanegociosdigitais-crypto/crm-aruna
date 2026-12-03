@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, BookOpen, Bot, CheckCircle2, FileText, MessageSquare, Save, ShieldCheck, Sparkles } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { useOrgId } from "@/hooks/use-org";
 import { useAuth } from "@/contexts/AuthContext";
 import { ArunaWhatsAppPairing } from "@/components/app/ArunaWhatsAppPairing";
 import { ArunaAttendanceQueue } from "@/components/app/ArunaAttendanceQueue";
@@ -32,22 +31,43 @@ type StoredTraining = Training & { updated_at: string; preferences: Preferences 
 const blank: Training = { instructions: "", knowledge: "", rules: "", examples: "" };
 
 function BotTrainingPage() {
-  const orgId = useOrgId();
-  const { user } = useAuth();
+  const { user, session } = useAuth();
+  const [recovering,setRecovering]=useState(false);
+  const [recoveryError,setRecoveryError]=useState("");
+  const organization=useQuery({queryKey:["aruna-training-org",user?.id],enabled:!!user?.id,retry:false,refetchOnWindowFocus:false,queryFn:async()=>{
+    const profile=await db.from("profiles").select("default_org_id").eq("id",user!.id).maybeSingle().abortSignal(AbortSignal.timeout(8000));
+    if(profile.error)throw Error("Não foi possível consultar o perfil.");
+    const members=await db.from("org_members").select("org_id,role").eq("user_id",user!.id).abortSignal(AbortSignal.timeout(8000));
+    if(members.error)throw Error("Não foi possível consultar a organização.");
+    const allowed=(members.data??[]).filter(m=>m.role==="owner"||m.role==="admin");
+    const selected=allowed.find(m=>m.org_id===profile.data?.default_org_id)??(allowed.length===1?allowed[0]:null);
+    return {orgId:selected?.org_id as string|null ?? null,hasMembership:(members.data??[]).length>0};
+  }});
+  const orgId=organization.data?.orgId??null;
+  async function recover(create:boolean){
+    if(!session||recovering)return;
+    setRecovering(true);setRecoveryError("");
+    try{
+      const res=await fetch("/api/public/aruna-training-organization",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({create}),signal:AbortSignal.timeout(20000)});
+      const data=await res.json();if(!res.ok)throw Error(data.error||"Não foi possível recuperar a organização.");
+      await organization.refetch();
+    }catch(e){setRecoveryError(e instanceof Error?e.message:"Falha ao recuperar organização.");}finally{setRecovering(false)}
+  }
   const query = useQuery({
     queryKey: ["aruna-bot-training", orgId, user?.id],
     enabled: Boolean(orgId && user?.id),
     staleTime: 30000,
+    retry:false,
     refetchOnWindowFocus: false,
     queryFn: async () => {
       const [owner, admin] = await Promise.all([
-        db.rpc("has_org_role", { _org_id: orgId, _role: "owner" }),
-        db.rpc("has_org_role", { _org_id: orgId, _role: "admin" }),
+        db.rpc("has_org_role", { _org_id: orgId, _role: "owner" }).abortSignal(AbortSignal.timeout(8000)),
+        db.rpc("has_org_role", { _org_id: orgId, _role: "admin" }).abortSignal(AbortSignal.timeout(8000)),
       ]);
       if (owner.error || admin.error) throw new Error("Não foi possível verificar as permissões.");
       if (!owner.data && !admin.data) return { allowed: false, training: null };
       const { data, error } = await db.from("aruna_bot_training")
-        .select("instructions,knowledge,rules,examples,updated_at,preferences").eq("org_id", orgId!).maybeSingle();
+        .select("instructions,knowledge,rules,examples,updated_at,preferences").eq("org_id", orgId!).maybeSingle().abortSignal(AbortSignal.timeout(8000));
       if (error) throw new Error("Não foi possível carregar o treinamento.");
       return { allowed: true, training: data as StoredTraining | null };
     },
@@ -64,14 +84,15 @@ function BotTrainingPage() {
       </div>
       <Link to="/whatsapp" className="inline-flex items-center gap-2 rounded-xl border border-glass-border bg-glass/40 px-3 py-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={16}/> WhatsApp</Link>
     </header>
-    {!orgId || query.isPending ? <div className="rounded-2xl border border-glass-border bg-glass/30 p-6 text-sm text-muted-foreground">Carregando organização e treinamento…</div>
-      : query.isError ? <div role="alert" className="rounded-2xl border border-glass-border bg-glass/30 p-6 text-sm"><p>Não foi possível carregar o treinamento.</p><button type="button" onClick={() => void query.refetch()} className="mt-3 text-primary">Tentar novamente</button></div>
-      : query.data?.allowed ? <TrainingEditor key={orgId + ":" + user?.id} orgId={orgId} userId={user!.id} initial={query.data.training}/>
-      : <div className="rounded-2xl border border-glass-border bg-glass/30 p-6 text-sm text-muted-foreground">A edição do treinamento é restrita aos administradores e proprietários da organização.</div>}
+    {organization.isPending && user ? <p className="text-sm text-muted-foreground">Verificando organização…</p> : null}
+    {!orgId && !organization.isPending && <div role="status" className="space-y-3 rounded-2xl border border-glass-border bg-glass/40 p-4"><p className="text-sm">Nenhuma organização administrável foi localizada para esta conta. Os campos abaixo estão disponíveis como prévia; o salvamento e o pareamento dependem do vínculo.</p><div className="flex flex-wrap gap-2"><button type="button" disabled={recovering} onClick={()=>void recover(false)} className="rounded-xl border border-glass-border px-3 py-2 text-sm">Recuperar vínculo</button>{organization.data?.hasMembership===false&&<button type="button" disabled={recovering} onClick={()=>{if(window.confirm("Criar uma organização exclusiva para esta conta da Aruna?"))void recover(true)}} className="rounded-xl bg-primary px-3 py-2 text-sm text-primary-foreground">Preparar organização Aruna</button>}<button type="button" onClick={()=>void organization.refetch()} className="text-sm text-primary">Tentar novamente</button></div>{recoveryError&&<p role="alert" className="text-xs text-red-400">{recoveryError}</p>}</div>}
+    {orgId && query.isPending ? <p className="text-sm text-muted-foreground">Carregando dados salvos do treinamento…</p> : null}
+    {orgId && query.isError ? <div role="alert" className="rounded-2xl border border-glass-border bg-glass/30 p-4 text-sm">Não foi possível carregar o treinamento salvo. O editor está em prévia para evitar sobrescrever dados. <button type="button" onClick={()=>void query.refetch()} className="text-primary">Tentar novamente</button></div>:null}
+    <TrainingEditor key={(orgId??"preview")+":"+(query.data?.allowed?"ready":"preview")+":"+user?.id} orgId={query.data?.allowed?orgId:null} userId={user?.id??""} initial={query.data?.allowed?query.data.training:null}/>
   </section>;
 }
 
-function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: string; initial: StoredTraining | null }) {
+function TrainingEditor({ orgId, userId, initial }: { orgId: string | null; userId: string; initial: StoredTraining | null }) {
   const [draft, setDraft] = useState<Training>(() => initial ? { instructions: initial.instructions, knowledge: initial.knowledge, rules: initial.rules, examples: initial.examples } : { ...blank });
   const [saved, setSaved] = useState<Training>(draft);
   const [newInformation, setNewInformation] = useState("");
@@ -81,11 +102,12 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: str
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  useEffect(()=>{const id=window.location.hash.slice(1);if(id){const el=document.getElementById(id);el?.scrollIntoView({block:"start"});}},[]);
   const client = useQueryClient();
   const dirty = sections.some(s => draft[s.key] !== saved[s.key]) || JSON.stringify(preferences) !== JSON.stringify(savedPreferences);
   const filled = sections.filter(s => draft[s.key].trim().length > 0).length;
   async function save() {
-    if (!dirty || busy) return;
+    if (!orgId || !dirty || busy) return;
     setBusy(true); setNotice(null); setFailed(false);
     const snapshot = { ...draft }; const prefs = structuredClone(preferences);
     try {
@@ -100,7 +122,7 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: str
     finally { setBusy(false); }
   }
   return <>
-    <ArunaWhatsAppPairing/>
+    <div id="conexao" className="scroll-mt-28"><ArunaWhatsAppPairing orgId={orgId}/></div>
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-glass-border bg-glass/40 p-4"><p className="text-sm text-muted-foreground">Configure o assistente aqui. O mapa de fluxo apenas apresenta a lógica.</p><Link to="/whatsapp/fluxo-atendimento" className="rounded-xl border border-glass-border px-3 py-2 text-sm text-primary">Ver mapa de atendimento</Link></div>
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="rounded-2xl border border-glass-border bg-glass/40 p-5">
@@ -114,9 +136,9 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: str
         <p className="mt-2 text-xs text-muted-foreground">{dirty ? "Existem alterações não salvas." : "Base de treinamento da organização."}</p>
       </div>
     </div>
-    <section className="space-y-3 rounded-2xl border border-glass-border bg-glass/30 p-4 sm:p-5"><h2 className="flex items-center gap-2 font-display font-semibold"><Sparkles size={20} className="text-primary"/> Treinar IA</h2><p className="text-sm text-muted-foreground">Adicione novas informações sem substituir a base existente. Salve o treinamento para aplicar ao banco de conhecimento.</p><textarea aria-label="Escreva nova informação" value={newInformation} onChange={e=>setNewInformation(e.target.value)} maxLength={30000} rows={4} placeholder="Escreva nova informação sobre produtos, atendimento, frete..." className="w-full rounded-xl border border-glass-border bg-background/40 p-3 text-sm outline-none focus:border-primary/60"/><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-muted-foreground">{(50000-draft.knowledge.length).toLocaleString("pt-BR")} caracteres disponíveis na base</span><button type="button" disabled={!newInformation.trim()||draft.knowledge.length+newInformation.trim().length+2>50000} onClick={()=>{setDraft(prev=>({...prev,knowledge:[prev.knowledge,newInformation.trim()].filter(Boolean).join("\n\n")}));setNewInformation("");setNotice(null)}} className="rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50">+ Adicionar informação</button></div></section>
+    <section id="aprendizado" className="scroll-mt-28 space-y-3 rounded-2xl border border-glass-border bg-glass/30 p-4 sm:p-5"><h2 className="flex items-center gap-2 font-display font-semibold"><Sparkles size={20} className="text-primary"/> Treinar IA</h2><p className="text-sm text-muted-foreground">Adicione novas informações sem substituir a base existente. Salve o treinamento para aplicar ao banco de conhecimento.</p><textarea aria-label="Escreva nova informação" value={newInformation} onChange={e=>setNewInformation(e.target.value)} maxLength={30000} rows={4} placeholder="Escreva nova informação sobre produtos, atendimento, frete..." className="w-full rounded-xl border border-glass-border bg-background/40 p-3 text-sm outline-none focus:border-primary/60"/><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-muted-foreground">{(50000-draft.knowledge.length).toLocaleString("pt-BR")} caracteres disponíveis na base</span><button type="button" disabled={!newInformation.trim()||draft.knowledge.length+newInformation.trim().length+2>50000} onClick={()=>{setDraft(prev=>({...prev,knowledge:[prev.knowledge,newInformation.trim()].filter(Boolean).join("\n\n")}));setNewInformation("");setNotice(null)}} className="rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50">+ Adicionar informação</button></div></section>
     <div className="grid gap-4 lg:grid-cols-2">
-      {sections.map(({key,label,subtitle,placeholder,icon:Icon}) => <div key={key} className="min-w-0 space-y-3 rounded-2xl border border-glass-border bg-glass/30 p-4 sm:p-5">
+      {sections.map(({key,label,subtitle,placeholder,icon:Icon}) => <div id={"secao-"+key} key={key} className="scroll-mt-28 min-w-0 space-y-3 rounded-2xl border border-glass-border bg-glass/30 p-4 sm:p-5">
         <div className="flex items-start gap-3">
           <div className="rounded-xl border border-glass-border bg-glass/50 p-2.5 text-primary"><Icon size={20}/></div>
           <div><label htmlFor={"training-"+key} className="font-display text-base font-medium">{label}</label><p className="text-xs text-muted-foreground">{subtitle}</p></div>
@@ -125,14 +147,14 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: str
         <p className="text-right text-xs text-muted-foreground">{draft[key].length.toLocaleString("pt-BR")} / 50.000 caracteres</p>
       </div>)}
     </div>
-    <ArunaSiteLearning orgId={orgId} website={preferences.website} scope={preferences.websiteScope} onWebsite={website=>setPreferences(p=>({...p,website}))} onScope={websiteScope=>setPreferences(p=>({...p,websiteScope}))} onAdd={content=>{if(draft.knowledge.length+content.length+2>50000)return false;setDraft(prev=>({...prev,knowledge:[prev.knowledge,content].filter(Boolean).join("\n\n")}));return true;}}/>
-    <ArunaTrainingFiles orgId={orgId}/>
+    <div id="site" className="scroll-mt-28">{orgId ? <ArunaSiteLearning orgId={orgId} website={preferences.website} scope={preferences.websiteScope} onWebsite={website=>setPreferences(p=>({...p,website}))} onScope={websiteScope=>setPreferences(p=>({...p,websiteScope}))} onAdd={content=>{if(draft.knowledge.length+content.length+2>50000)return false;setDraft(prev=>({...prev,knowledge:[prev.knowledge,content].filter(Boolean).join("\n\n")}));return true;}}/> : <div className="rounded-2xl border border-glass-border bg-glass/30 p-4"><h2 className="font-semibold">Aprender do site</h2><p className="text-xs text-muted-foreground">Vincule a organização para iniciar a leitura.</p></div>}</div>
+    <div id="arquivos" className="scroll-mt-28">{orgId?<ArunaTrainingFiles orgId={orgId}/>:<div className="rounded-2xl border border-glass-border bg-glass/30 p-4"><h2 className="font-semibold">Arquivos</h2><p className="text-xs text-muted-foreground">Vincule a organização para enviar arquivos.</p></div>}</div>
     <ArunaBotPreferences value={preferences} onChange={setPreferences}/>
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-glass-border bg-glass/40 p-4">
       <p className="max-w-xl text-xs text-muted-foreground">O conteúdo é salvo na Central. Nenhuma mensagem é enviada e o bot não é ativado por esta tela.</p>
-      <button type="button" disabled={!dirty || busy} onClick={() => void save()} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-50"><Save size={16}/>{busy ? "Salvando…" : "Salvar treinamento"}</button>
+      <button type="button" disabled={!orgId || !dirty || busy} onClick={() => void save()} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-50"><Save size={16}/>{busy ? "Salvando…" : "Salvar treinamento"}</button>
       {notice && <p role={failed ? "alert" : "status"} className={"w-full text-sm " + (failed ? "text-red-400" : "text-emerald-400")}>{notice}</p>}
     </div>
-    <ArunaAttendanceQueue/>
+    <div id="fila" className="scroll-mt-28">{orgId?<ArunaAttendanceQueue orgId={orgId}/>:<div className="rounded-2xl border border-glass-border bg-glass/30 p-4"><h2 className="font-semibold">Fila de atendimento</h2><p className="text-xs text-muted-foreground">Vincule a organização para consultar mensagens.</p></div>}</div>
   </>;
 }
