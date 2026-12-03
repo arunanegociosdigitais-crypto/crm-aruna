@@ -33,7 +33,7 @@ const TONE = {
   starts: { text: "text-[oklch(0.82_0.20_155)]", label: "Começa" },
   ends: { text: "text-[oklch(0.78_0.18_25)]", label: "Termina" },
   active: { text: "text-primary", label: "Em execução" },
-  due: { text: "text-[oklch(0.82_0.17_75)]", label: "Due" },
+  due: { text: "text-[oklch(0.82_0.17_75)]", label: "Prazo" },
 } as const;
 
 export function ThisWeekPanel() {
@@ -94,7 +94,7 @@ export function ThisWeekPanel() {
       const out: Row[] = [];
       const fmtRange = (s: string | null, e: string | null) => {
         const f = (d: string) =>
-          new Date(d + "T00:00:00").toLocaleDateString(undefined, {
+          new Date(d + "T00:00:00").toLocaleDateString("pt-BR", {
             month: "short",
             day: "numeric",
           });
@@ -204,9 +204,9 @@ export function ThisWeekPanel() {
         <div className="mt-4 grid gap-2">
           {items.map((m) => {
             const d = new Date(m.sortDate + "T00:00:00");
-            const day = d.toLocaleDateString(undefined, { weekday: "short" });
+            const day = d.toLocaleDateString("pt-BR", { weekday: "short" });
             const dayNum = d.getDate();
-            const monthShort = d.toLocaleDateString(undefined, { month: "short" });
+            const monthShort = d.toLocaleDateString("pt-BR", { month: "short" });
             const tone = TONE[m.tone];
             return (
               <Link

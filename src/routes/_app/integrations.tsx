@@ -218,7 +218,7 @@ function IntegrationsPage() {
             const on = cat === c;
             return (
               <button
-                key={c}
+                key={categoryLabel(c)}
                 onClick={() => setCat(c)}
                 className={`rounded-full px-2.5 py-1 text-[11px] transition-colors ${
                   on
@@ -226,7 +226,7 @@ function IntegrationsPage() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {c}
+                {categoryLabel(c)}
               </button>
             );
           })}
@@ -267,7 +267,7 @@ function IntegrationsPage() {
                         <MethodBadge method={entry.method} />
                       </div>
                       <div className="mt-0.5 text-[10px] uppercase tracking-wider text-muted-foreground/80">
-                        {entry.category}
+                        {categoryLabel(entry.category)}
                       </div>
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                         {entry.blurb}
@@ -349,7 +349,7 @@ function PromptDialog({
               <IntegrationLogo slug={entry.slug} name={entry.name} size={48} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wider text-muted-foreground">
-                  <span>{entry.category}</span>
+                  <span>{categoryLabel(entry.category)}</span>
                   <span className="opacity-50">·</span>
                   <MethodBadge method={entry.method} />
                 </div>
@@ -493,3 +493,5 @@ function PromptDialog({
     </Dialog>
   );
 }
+
+function categoryLabel(value: string) { return ({"CRM":"Gestão de clientes","Email":"E-mail","Analytics":"Análises","Ads":"Anúncios","Comms":"Comunicação","Storage":"Armazenamento","Productivity":"Produtividade","Data":"Dados","AI":"IA","Events":"Eventos"} as Record<string, string>)[value] ?? value; }

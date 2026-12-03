@@ -221,7 +221,7 @@ function WorkspacesList() {
     }
     setCreating(true);
     const now = new Date();
-    const draftName = `Campaign — ${now.toLocaleDateString(undefined, {
+    const draftName = `Campaign — ${now.toLocaleDateString("pt-BR", {
       month: "short",
       day: "numeric",
     })}`;

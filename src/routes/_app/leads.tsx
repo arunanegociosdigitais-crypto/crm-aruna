@@ -550,14 +550,14 @@ function formatActivityShort(iso: string | null | undefined) {
   if (days === 1) return "yesterday";
   if (days < 7) return `${days}d ago`;
   if (days < 30) return `${Math.floor(days / 7)}w ago`;
-  return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  return d.toLocaleDateString("pt-BR", { month: "short", day: "numeric" });
 }
 
 function formatDateLong(iso: string | null | undefined) {
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso ?? "—";
-  return d.toLocaleDateString(undefined, {
+  return d.toLocaleDateString("pt-BR", {
     month: "short",
     day: "numeric",
     year: "numeric",

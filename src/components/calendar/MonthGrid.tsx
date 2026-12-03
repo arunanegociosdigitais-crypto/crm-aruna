@@ -23,7 +23,7 @@ export type CalItem = {
   done: boolean;
 };
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEKDAYS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 const MAX_LANES = 3; // visible campaign rows per cell before overflow
 const MAX_DAY_ITEMS = 2; // visible post chips per day before overflow
 
@@ -437,7 +437,7 @@ function DayOverflowPopover({
         className="w-72 border-glass-border bg-popover/95 p-3 backdrop-blur-xl"
       >
         <div className="mb-2 font-display text-sm">
-          {date.toLocaleDateString(undefined, {
+          {date.toLocaleDateString("pt-BR", {
             weekday: "long",
             month: "short",
             day: "numeric",

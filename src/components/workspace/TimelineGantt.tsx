@@ -199,7 +199,7 @@ export function TimelineGantt({ items }: { items: Item[] }) {
                   className="absolute top-0 h-full border-l border-glass-border px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
                   style={{ left: `calc(8rem + ${left}% * (100% - 8rem) / 100%)` }}
                 >
-                  {w.toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+                  {w.toLocaleDateString("pt-BR", { month: "short", day: "numeric" })}
                 </div>
               );
             })}
