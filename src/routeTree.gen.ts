@@ -167,7 +167,7 @@ const AppWhatsappRoute = AppWhatsappRouteImport.update({
   getParentRoute: () => AppRoute,
 } as any)
 const AppWhatsappBotTreinamentoRoute = AppWhatsappBotTreinamentoRouteImport.update({
-  id: '/whatsapp/bot-treinamento',
+  id: '/whatsapp_/bot-treinamento',
   path: '/whatsapp/bot-treinamento',
   getParentRoute: () => AppRoute,
 } as any)
