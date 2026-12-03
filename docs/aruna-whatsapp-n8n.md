@@ -1,6 +1,6 @@
 # LOJAS ARUNA CENTRAL: n8n
 1. Execute aruna-whatsapp-schema.sql somente no banco Aruna. Não altere tabelas existentes.
-2. Configure no servidor ARUNA_WHATSAPP_ORG_ID (UUID da organização) e ARUNA_WHATSAPP_WEBHOOK_SECRET (segredo aleatório de 32 caracteres ou mais). Não use VITE_. Não inclua segredos no Git.
+2. Aplique aruna-n8n-credentials.sql. Em BOT TREINAMENTO > Webhook n8n, gere a chave exclusiva da organização. O segredo é exibido uma única vez e somente seu SHA-256 é armazenado. A autenticação por variáveis de ambiente existente permanece compatível para integrações legadas. Não inclua segredos no Git.
 3. Em cada etapa a monitorar no n8n, adicione HTTP Request POST para /api/public/aruna-whatsapp, com credencial Header Auth Authorization: Bearer <segredo> e Content-Type: application/json.
 4. Envie eventos normalizados, não o payload bruto da Evolution API.
 

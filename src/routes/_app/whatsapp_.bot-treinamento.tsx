@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, Bot, CheckCircle2, FileText, MessageSquare, Save, 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { ArunaN8nWebhook } from "@/components/app/ArunaN8nWebhook";
 import { ArunaWhatsAppPairing } from "@/components/app/ArunaWhatsAppPairing";
 import { ArunaAttendanceQueue } from "@/components/app/ArunaAttendanceQueue";
 import { ArunaTrainingFiles } from "@/components/app/ArunaTrainingFiles";
@@ -125,6 +126,7 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string | null; user
   }
   return <fieldset disabled={!orgId} className="min-w-0 space-y-6">
     <div id="conexao" className="scroll-mt-28"><ArunaWhatsAppPairing orgId={orgId}/></div>
+    <ArunaN8nWebhook orgId={orgId}/>
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-glass-border bg-glass/40 p-4"><p className="text-sm text-muted-foreground">Configure o assistente aqui. O mapa de fluxo apenas apresenta a lógica.</p><Link to="/whatsapp/fluxo-atendimento" className="rounded-xl border border-glass-border px-3 py-2 text-sm text-primary">Ver mapa de atendimento</Link></div>
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="rounded-2xl border border-glass-border bg-glass/40 p-5">
