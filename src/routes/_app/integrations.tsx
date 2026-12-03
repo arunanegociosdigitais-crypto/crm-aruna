@@ -218,7 +218,7 @@ function IntegrationsPage() {
             const on = cat === c;
             return (
               <button
-                key={categoryLabel(c)}
+                key={c}
                 onClick={() => setCat(c)}
                 className={`rounded-full px-2.5 py-1 text-[11px] transition-colors ${
                   on
