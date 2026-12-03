@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_app/tools/events")({
   component: () => <EventsContent />,
   head: () => ({
     meta: [
-      { title: "Events — Campaign-in-a-box" },
+      { title: "Eventos — Campanha completa" },
       {
         name: "description",
         content:
@@ -34,8 +34,8 @@ const KINDS: EventKind[] = [
   {
     to: "/tools",
     search: { focus: "campaign-hackathon" },
-    label: "Event request",
-    desc: "Sponsor or host an event — conference, hackathon, or meetup.",
+    label: "Solicitação de evento",
+    desc: "Patrocine ou organize um evento, como conferência, hackathon ou encontro.",
     Icon: IconTrophy,
   },
 ];
@@ -54,9 +54,9 @@ export function EventsContent({ hideHeader = false }: { hideHeader?: boolean } =
 
       {!hideHeader && (
         <header className="flex items-start gap-4">
-          <PageHexBadge hue={150} icon={<IconCalendar size={26} />} aria-label="Events" />
+          <PageHexBadge hue={150} icon={<IconCalendar size={26} />} aria-label="Eventos" />
           <div>
-            <h1 className="font-display text-3xl md:text-4xl">Events</h1>
+            <h1 className="font-display text-3xl md:text-4xl">Eventos</h1>
             <p className="mt-2 max-w-2xl text-muted-foreground">
               Submit an event request and turn it into a campaign with its own
               audience, landing page, and post-event list import.
@@ -67,9 +67,9 @@ export function EventsContent({ hideHeader = false }: { hideHeader?: boolean } =
 
       <p className="text-sm text-muted-foreground">
         Submitted requests land in your{" "}
-        <Link to="/requests" className="text-primary hover:underline">Requests queue</Link>{" "}
+        <Link to="/requests" className="text-primary hover:underline">Fila de solicitações</Link>{" "}
         for triage, and appear on the{" "}
-        <Link to="/calendar" className="text-primary hover:underline">Calendar</Link>{" "}
+        <Link to="/calendar" className="text-primary hover:underline">Calendário</Link>{" "}
         on their due date.
       </p>
 

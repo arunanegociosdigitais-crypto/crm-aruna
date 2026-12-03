@@ -86,17 +86,17 @@ export function TaxonomyContent({ hideHeader = false }: { hideHeader?: boolean }
       {!hideHeader && (
         <ToolHeader
           eyebrow="Settings · vocabulary"
-          title="Campaign type"
+          title="Tipo de campanha"
           accent="taxonomy."
           hue={275}
           icon={<IconSettings size={24} />}
           ariaLabel="Naming conventions"
-          description="The list of campaign types available in the Campaign Creator. Edits affect everyone in this organization."
+          description="Tipos de campanha disponíveis no gerador. As alterações afetam toda a organização."
         />
       )}
 
       <GlassPanel className="p-5">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/70">Add a type</div>
+        <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/70">Adicionar um tipo</div>
         <div className="mt-3 flex flex-wrap gap-2">
           <select
             value={newCategory}
@@ -120,7 +120,7 @@ export function TaxonomyContent({ hideHeader = false }: { hideHeader?: boolean }
             onClick={add}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
           >
-            <IconPlus size={14} /> Add
+            <IconPlus size={14} /> Adicionar
           </button>
         </div>
       </GlassPanel>
@@ -135,7 +135,7 @@ export function TaxonomyContent({ hideHeader = false }: { hideHeader?: boolean }
               <GlassPanel key={cat} className="p-5">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/70">{cat}</div>
                 <ul className="mt-3 space-y-2">
-                  {items.length === 0 && <li className="text-sm font-medium text-foreground/85">No types yet.</li>}
+                  {items.length === 0 && <li className="text-sm font-medium text-foreground/85">Nenhum tipo ainda.</li>}
                   {items.map((r) => (
                     <li
                       key={r.id}
@@ -150,9 +150,9 @@ export function TaxonomyContent({ hideHeader = false }: { hideHeader?: boolean }
                       <button
                         onClick={() => toggleArchive(r)}
                         className="text-xs text-muted-foreground hover:text-foreground"
-                        title={r.archived ? "Restore" : "Archive"}
+                        title={r.archived ? "Restaurar" : "Arquivar"}
                       >
-                        {r.archived ? "Restore" : <IconClose size={14} />}
+                        {r.archived ? "Restaurar" : <IconClose size={14} />}
                       </button>
                     </li>
                   ))}

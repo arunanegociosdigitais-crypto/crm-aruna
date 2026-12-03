@@ -143,8 +143,8 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
 
   const submit = async () => {
     if (!orgId || !user || valid.length === 0) return;
-    if (!sourceLabel.trim()) return toast.error("Give it a source label");
-    if (!map.email) return toast.error("Map the email column");
+    if (!sourceLabel.trim()) return toast.error("Identifique a origem");
+    if (!map.email) return toast.error("Mapeie a coluna de e-mail");
     setBusy(true);
     const { data: list, error: listErr } = await supabase
       .from("imported_lists")
@@ -159,7 +159,7 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
       .single();
     if (listErr || !list) {
       setBusy(false);
-      return toast.error(listErr?.message ?? "Could not create list");
+      return toast.error(listErr?.message ?? "Não foi possível criar a lista");
     }
     const payload = valid.map((r) => ({
       list_id: list.id,
@@ -218,10 +218,10 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
     <div className="space-y-8">
       {!hideHeader && (
         <div className="flex items-center gap-4">
-          <PageHexBadge hue={150} icon={<IconImport size={26} />} aria-label="List import" />
+          <PageHexBadge hue={150} icon={<IconImport size={26} />} aria-label="Importar lista" />
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70">List</div>
-            <h1 className="font-display text-3xl">List import</h1>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70">Lista</div>
+            <h1 className="font-display text-3xl">Importar lista</h1>
           </div>
         </div>
       )}
@@ -230,7 +230,7 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
         <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary text-[10px] font-semibold">i</span>
         <span>
           CSV / XLSX upload works out of the box.{" "}
-          <Link to="/connectors" className="text-primary hover:underline">Connect a CRM</Link>{" "}
+          <Link to="/connectors" className="text-primary hover:underline">Conectar sistema de gestão</Link>{" "}
           to import lists directly from it.
         </span>
       </div>
@@ -243,7 +243,7 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
       >
         <input {...getInputProps()} />
         <div className="font-display text-2xl">
-          {filename || (isDragActive ? "Drop it." : "Drop a CSV or XLSX, or click to browse")}
+          {filename || (isDragActive ? "Solte o arquivo aqui." : "Solte um CSV ou XLSX ou clique para selecionar")}
         </div>
         <div className="mt-2 text-sm text-muted-foreground">
           Post-event lists, partner exports, anything with emails.
@@ -253,7 +253,7 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
       {rows.length > 0 && (
         <>
           <div className="space-y-2">
-            <div className="text-sm font-medium text-foreground/85">Source attribution label</div>
+            <div className="text-sm font-medium text-foreground/85">Identificação da origem</div>
             <div className="flex items-center gap-2 rounded-2xl glass border border-glass-border px-3 py-2 focus-within:border-primary/60 transition-colors">
               <input
                 value={sourceLabel}
@@ -261,7 +261,7 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
                 placeholder="SaaStr 2025 booth scans"
                 className="flex-1 bg-transparent px-2 py-1.5 text-foreground outline-none placeholder:text-muted-foreground/70"
               />
-              <VoiceMicButton value={sourceLabel} onChange={setSourceLabel} label="Dictate source label" />
+              <VoiceMicButton value={sourceLabel} onChange={setSourceLabel} label="Ditar identificação da origem" />
             </div>
           </div>
 
@@ -274,7 +274,7 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
                   onChange={(e) => setMap({ ...map, [k]: e.target.value })}
                   className="field-glass mt-2 w-full rounded-xl px-3 py-2 font-mono text-sm"
                 >
-                  <option value="" className="bg-card">— skip —</option>
+                  <option value="" className="bg-card">— pular —</option>
                   {headers.map((h) => (
                     <option key={h} value={h} className="bg-card">{h}</option>
                   ))}
@@ -290,11 +290,11 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
               <div className="mt-1 font-display text-3xl">{rows.length.toLocaleString()}</div>
             </GlassPanel>
             <GlassPanel className="p-5">
-              <div className="text-xs uppercase tracking-[0.2em] text-emerald-400">Valid</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-emerald-400">Válidos</div>
               <div className="mt-1 font-display text-3xl text-emerald-400">{valid.length.toLocaleString()}</div>
             </GlassPanel>
             <GlassPanel className="p-5">
-              <div className="text-xs uppercase tracking-[0.2em] text-amber-400">Needs fixing</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-amber-400">Precisam de correção</div>
               <div className="mt-1 font-display text-3xl text-amber-400">{failed.length.toLocaleString()}</div>
             </GlassPanel>
           </div>
@@ -304,7 +304,7 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
             <GlassPanel className="p-5">
               <div className="mb-3 flex items-center justify-between">
                 <div>
-                  <div className="font-display text-xl">Fix failed rows</div>
+                  <div className="font-display text-xl">Corrigir linhas com erro</div>
                   <div className="text-sm text-muted-foreground">
                     Bad / missing emails. Edit in place or drop the row.
                   </div>
@@ -314,9 +314,9 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
                 <table className="w-full text-sm">
                   <thead className="sticky top-0 bg-glass/80 backdrop-blur">
                     <tr className="text-left text-xs uppercase tracking-wider text-muted-foreground">
-                      <th className="px-3 py-2">Email</th>
-                      <th className="px-3 py-2">Other fields</th>
-                      <th className="px-3 py-2 text-right">Action</th>
+                      <th className="px-3 py-2">E-mail</th>
+                      <th className="px-3 py-2">Outros campos</th>
+                      <th className="px-3 py-2 text-right">Ação</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -356,11 +356,11 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
           {valid.length > 0 && (
             <GlassPanel className="p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="font-display text-xl">Cleaned rows</div>
+                <div className="font-display text-xl">Linhas corrigidas</div>
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search…"
+                  placeholder="Buscar…"
                   className="w-56 rounded-full border border-glass-border bg-glass/30 px-4 py-1.5 text-sm outline-none focus:border-primary/60"
                 />
               </div>
@@ -418,7 +418,7 @@ export function ListImportContent({ hideHeader = false }: { hideHeader?: boolean
                   disabled={busy || valid.length === 0}
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
                 >
-                  <IconCheck size={14} /> {busy ? "Importing…" : "Import contacts"}
+                  <IconCheck size={14} /> {busy ? "Importando…" : "Importar contatos"}
                 </button>
               </div>
             </div>

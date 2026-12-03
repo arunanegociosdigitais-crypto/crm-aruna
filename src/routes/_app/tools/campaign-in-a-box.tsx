@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_app/tools/campaign-in-a-box")({
       {
         name: "description",
         content:
-          "Create campaigns, import lists, and track performance in one ordered flow.",
+          "Crie campanhas, importe listas e acompanhe o desempenho em um único fluxo.",
       },
     ],
   }),
@@ -29,8 +29,8 @@ const MODULES = [
     n: 1,
     to: "/tools",
     search: { focus: "campaign-creator" } as Record<string, string>,
-    label: "Campaign Creator",
-    desc: "Create and manage campaigns directly in your CRM with automated setup and tracking.",
+    label: "Criador de campanhas",
+    desc: "Crie e gerencie campanhas com configuração e rastreamento automatizados.",
     Icon: IconCampaign,
     soon: false,
   },
@@ -38,8 +38,8 @@ const MODULES = [
     n: 2,
     to: "/tools",
     search: { focus: "campaign-import" } as Record<string, string>,
-    label: "List Import",
-    desc: "Upload post-event or campaign lists. Auto-parse, enrich, and import contacts with source attribution.",
+    label: "Importar lista",
+    desc: "Carregue listas de eventos ou campanhas. Analise, enriqueça e importe contatos com identificação da origem.",
     Icon: IconImport,
     soon: false,
   },
@@ -47,8 +47,8 @@ const MODULES = [
     n: 3,
     to: "/tools",
     search: { focus: "campaign-performance" } as Record<string, string>,
-    label: "Campaign Performance",
-    desc: "Track and analyze campaign performance metrics across all channels.",
+    label: "Desempenho de campanhas",
+    desc: "Acompanhe e analise as métricas de campanha em todos os canais.",
     Icon: IconCampaign,
     soon: false,
   },
@@ -68,9 +68,9 @@ export function CampaignInABoxContent({ hideHeader = false }: { hideHeader?: boo
 
       {!hideHeader && (
         <header className="flex items-start gap-4">
-          <PageHexBadge hue={150} icon={<IconCampaign size={26} />} aria-label="Campaign-in-a-box" />
+          <PageHexBadge hue={150} icon={<IconCampaign size={26} />} aria-label="Campanha completa" />
           <div>
-            <h1 className="font-display text-3xl md:text-4xl">Campaign-in-a-box</h1>
+            <h1 className="font-display text-3xl md:text-4xl">Campanha completa</h1>
             <p className="mt-2 max-w-2xl text-muted-foreground">
               End-to-end campaign workflow — from creation through list import and performance
               tracking.
@@ -130,7 +130,7 @@ export function CampaignInABoxContent({ hideHeader = false }: { hideHeader?: boo
           search={{ focus: "campaign-list-cleaner" }}
           className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
         >
-          <IconSpark size={12} /> List cleaner
+          <IconSpark size={12} /> Limpeza de listas
         </Link>
       </div>
     </div>

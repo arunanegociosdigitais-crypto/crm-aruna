@@ -119,7 +119,7 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
 
   const save = async () => {
     if (!orgId || !user || !finalUrl || !form.label) {
-      toast.error("Label and a valid URL are required");
+      toast.error("Nome e URL válida são obrigatórios");
       return;
     }
     setSaving(true);
@@ -158,7 +158,7 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
       }),
 
     ]);
-    toast.success("URL saved");
+    toast.success("URL salva");
     // record persisted — clear the local draft for label/term/content so
     // they reset for the next entry. Keep source/medium/campaign as sticky defaults.
     setForm((f) => ({ ...f, label: "", utm_term: "", utm_content: "", base_url: "" }));
@@ -298,7 +298,7 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
                 setBulkSource(vals["utm:source"] ?? bulkSource);
                 setBulkMedium(vals["utm:medium"] ?? bulkMedium);
                 setBulkCampaign(vals["utm:campaign"] ?? bulkCampaign);
-                toast.success("Filled with your last values");
+                toast.success("Preenchido com os últimos valores");
               }}
             />
             <div className="inline-flex rounded-full border border-glass-border bg-glass/30 p-0.5">
@@ -326,7 +326,7 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
             hue={275}
             icon={<IconUtm size={24} />}
             ariaLabel="UTM builder"
-            description="Compose tagged URLs in one place — single or bulk. Templates, history, QR, and validation built in."
+            description="Crie URLs com tags, individualmente ou em massa, com modelos, histórico, QR Code e validação."
             actions={actions}
           />
         );
@@ -337,7 +337,7 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
           <GlassPanel tier="strong" glow className="p-6 md:p-8">
             <div className="grid gap-6 md:grid-cols-[1fr_auto]">
               <div className="min-w-0">
-                <div className="text-sm font-medium text-foreground/85">Composed URL</div>
+                <div className="text-sm font-medium text-foreground/85">URL gerada</div>
                 <div className="mt-3 break-all font-mono text-sm text-foreground md:text-base tick-in" key={finalUrl}>
                   {finalUrl || "Add a base URL to compose"}
                 </div>
@@ -346,18 +346,18 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
                     disabled={!finalUrl}
                     onClick={() => {
                       copyToClipboard(finalUrl);
-                      toast.success("Copied");
+                      toast.success("Copiado");
                     }}
                     className="inline-flex items-center gap-2 rounded-full glass border border-glass-border px-4 py-2 text-sm hover:bg-glass-strong disabled:opacity-50"
                   >
-                    <IconCopy size={14} /> Copy
+                    <IconCopy size={14} /> Copiar
                   </button>
                   <button
                     onClick={save}
                     disabled={saving}
                     className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
                   >
-                    <IconCheck size={14} /> {saving ? "Saving…" : "Save link"}
+                    <IconCheck size={14} /> {saving ? "Salvando…" : "Salvar link"}
                   </button>
                   {qrDataUrl && (
                     <button
@@ -373,41 +373,41 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
                 <div className="flex shrink-0 flex-col items-center gap-2">
                   <img
                     src={qrDataUrl}
-                    alt="QR code"
+                    alt="QR Code"
                     className="size-32 rounded-xl border border-glass-border bg-white p-2"
                   />
-                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Scan to test</span>
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Escaneie para testar</span>
                 </div>
               )}
             </div>
           </GlassPanel>
 
           <div className="grid gap-5 md:grid-cols-2">
-            <Field label="Name this link" hint="For your reference only" tip="A friendly name so you can find this link again later in your history. Not added to the URL.">
+            <Field label="Nomeie este link" hint="Apenas para sua referência" tip="A friendly name so you can find this link again later in your history. Not added to the URL.">
               <input
                 value={form.label}
                 onChange={(e) => setForm({ ...form, label: e.target.value })}
-                placeholder="Spring product launch"
+                placeholder="Lançamento de produto"
                 className="input"
               />
             </Field>
-            <Field label="Destination URL" hint="Where the link sends people" tip="The page someone lands on after clicking. Paste the full URL, e.g. https://yoursite.com/pricing.">
+            <Field label="URL de destino" hint="Para onde o link direciona as pessoas" tip="The page someone lands on after clicking. Paste the full URL, e.g. https://yoursite.com/pricing.">
               <input value={form.base_url} onChange={(e) => setForm({ ...form, base_url: e.target.value })} placeholder="https://example.com/landing" className="input" />
             </Field>
-            <Field label="Traffic source" hint="Where the click came from" tip="Where the click is coming from — the specific site, platform, or list. Examples: google, facebook, weekly-newsletter. (Sets utm_source)" action={<EditVocabDialog table="utm_settings" column="sources" orgId={orgId} label="Sources" help="utm_source values that show up in the dropdown." values={s.sources} defaults={UTM_DEFAULTS.sources} onSaved={(v) => setS({ ...s, sources: v })} />}>
+            <Field label="Origem do tráfego" hint="De onde veio o clique" tip="Where the click is coming from — the specific site, platform, or list. Examples: google, facebook, weekly-newsletter. (Sets utm_source)" action={<EditVocabDialog table="utm_settings" column="sources" orgId={orgId} label="Origens" help="utm_source values that show up in the dropdown." values={s.sources} defaults={UTM_DEFAULTS.sources} onSaved={(v) => setS({ ...s, sources: v })} />}>
               <ThemedSelect value={form.utm_source} onChange={(v) => setForm({ ...form, utm_source: v })} options={s.sources} />
             </Field>
-            <Field label="Marketing channel" hint="Type of marketing" tip="The type of marketing this link belongs to. Examples: cpc (paid ads), email, social, organic, referral. (Sets utm_medium)" action={<EditVocabDialog table="utm_settings" column="mediums" orgId={orgId} label="Mediums" help="utm_medium values that show up in the dropdown." values={s.mediums} defaults={UTM_DEFAULTS.mediums} onSaved={(v) => setS({ ...s, mediums: v })} />}>
+            <Field label="Canal de marketing" hint="Tipo de marketing" tip="The type of marketing this link belongs to. Examples: cpc (paid ads), email, social, organic, referral. (Sets utm_medium)" action={<EditVocabDialog table="utm_settings" column="mediums" orgId={orgId} label="Meios" help="utm_medium values that show up in the dropdown." values={s.mediums} defaults={UTM_DEFAULTS.mediums} onSaved={(v) => setS({ ...s, mediums: v })} />}>
               <ThemedSelect value={form.utm_medium} onChange={(v) => setForm({ ...form, utm_medium: v })} options={s.mediums} />
             </Field>
-            <Field label="Campaign" hint="Which campaign this belongs to" tip="The specific promotion or initiative driving the click. Examples: spring-launch, black-friday-2026, webinar-may. (Sets utm_campaign)" action={<EditVocabDialog table="utm_settings" column="campaigns" orgId={orgId} label="Campaigns" help="utm_campaign values you reuse often." values={s.campaigns} defaults={UTM_DEFAULTS.campaigns} onSaved={(v) => setS({ ...s, campaigns: v })} />}>
+            <Field label="Campanha" hint="A qual campanha pertence" tip="The specific promotion or initiative driving the click. Examples: spring-launch, black-friday-2026, webinar-may. (Sets utm_campaign)" action={<EditVocabDialog table="utm_settings" column="campaigns" orgId={orgId} label="Campanhas" help="utm_campaign values you reuse often." values={s.campaigns} defaults={UTM_DEFAULTS.campaigns} onSaved={(v) => setS({ ...s, campaigns: v })} />}>
               <ThemedSelect value={form.utm_campaign} onChange={(v) => setForm({ ...form, utm_campaign: v })} options={s.campaigns} />
             </Field>
-            <Field label="Keyword" hint="Optional · for paid search" tip="Optional. The paid-search keyword you bid on, e.g. marketing-automation. Leave blank if this isn't a paid-search link. (Sets utm_term)">
-              <input value={form.utm_term} onChange={(e) => setForm({ ...form, utm_term: e.target.value })} placeholder="optional" className="input" />
+            <Field label="Palavra-chave" hint="Opcional · para pesquisa paga" tip="Optional. The paid-search keyword you bid on, e.g. marketing-automation. Leave blank if this isn't a paid-search link. (Sets utm_term)">
+              <input value={form.utm_term} onChange={(e) => setForm({ ...form, utm_term: e.target.value })} placeholder="opcional" className="input" />
             </Field>
-            <Field label="Ad variant" hint="Optional · A/B test label" tip="Optional. Use this to A/B test or tell similar links apart, e.g. hero-button vs footer-link, or blue-cta vs green-cta. (Sets utm_content)">
-              <input value={form.utm_content} onChange={(e) => setForm({ ...form, utm_content: e.target.value })} placeholder="optional" className="input" />
+            <Field label="Variação do anúncio" hint="Opcional · identificação do teste A/B" tip="Optional. Use this to A/B test or tell similar links apart, e.g. hero-button vs footer-link, or blue-cta vs green-cta. (Sets utm_content)">
+              <input value={form.utm_content} onChange={(e) => setForm({ ...form, utm_content: e.target.value })} placeholder="opcional" className="input" />
             </Field>
           </div>
           <UtmLint form={form} />
@@ -415,7 +415,7 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
       ) : (
         <>
           <GlassPanel tier="strong" className="p-6 md:p-8">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70">Bulk URLs</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70">URLs em massa</div>
             <p className="mt-1 text-sm text-muted-foreground">
               Paste one URL per line (or comma-separated). We'll tag every URL with the parameters below and save them as one batch.
             </p>
@@ -427,13 +427,13 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
               className="mt-4 w-full rounded-xl border border-glass-border bg-glass/30 p-4 font-mono text-sm placeholder:text-muted-foreground focus:border-primary/60 focus:outline-none"
             />
             <div className="mt-4 grid gap-3 md:grid-cols-3">
-              <Field label="utm_source" action={<EditVocabDialog table="utm_settings" column="sources" orgId={orgId} label="Sources" values={s.sources} defaults={UTM_DEFAULTS.sources} onSaved={(v) => setS({ ...s, sources: v })} />}>
+              <Field label="utm_source" action={<EditVocabDialog table="utm_settings" column="sources" orgId={orgId} label="Origens" values={s.sources} defaults={UTM_DEFAULTS.sources} onSaved={(v) => setS({ ...s, sources: v })} />}>
                 <ThemedSelect value={bulkSource} onChange={setBulkSource} options={s.sources} />
               </Field>
-              <Field label="utm_medium" action={<EditVocabDialog table="utm_settings" column="mediums" orgId={orgId} label="Mediums" values={s.mediums} defaults={UTM_DEFAULTS.mediums} onSaved={(v) => setS({ ...s, mediums: v })} />}>
+              <Field label="utm_medium" action={<EditVocabDialog table="utm_settings" column="mediums" orgId={orgId} label="Meios" values={s.mediums} defaults={UTM_DEFAULTS.mediums} onSaved={(v) => setS({ ...s, mediums: v })} />}>
                 <ThemedSelect value={bulkMedium} onChange={setBulkMedium} options={s.mediums} />
               </Field>
-              <Field label="utm_campaign" action={<EditVocabDialog table="utm_settings" column="campaigns" orgId={orgId} label="Campaigns" values={s.campaigns} defaults={UTM_DEFAULTS.campaigns} onSaved={(v) => setS({ ...s, campaigns: v })} />}>
+              <Field label="utm_campaign" action={<EditVocabDialog table="utm_settings" column="campaigns" orgId={orgId} label="Campanhas" values={s.campaigns} defaults={UTM_DEFAULTS.campaigns} onSaved={(v) => setS({ ...s, campaigns: v })} />}>
                 <ThemedSelect value={bulkCampaign} onChange={setBulkCampaign} options={s.campaigns} />
               </Field>
             </div>
@@ -443,7 +443,7 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
                 disabled={bulkSaving || validRows.length === 0}
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
               >
-                <IconCheck size={14} /> {bulkSaving ? "Saving…" : `Save ${validRows.length} URLs`}
+                <IconCheck size={14} /> {bulkSaving ? "Salvando…" : `Save ${validRows.length} URLs`}
               </button>
               <button
                 onClick={exportCsv}
@@ -471,7 +471,7 @@ export function UtmBuilderContent({ hideHeader = false }: { hideHeader?: boolean
                     <button
                       onClick={() => {
                         copyToClipboard(r.final);
-                        toast.success("Copied");
+                        toast.success("Copiado");
                       }}
                       className="shrink-0 text-muted-foreground hover:text-foreground"
                     >
@@ -534,7 +534,7 @@ function UtmLint({ form }: { form: { utm_source: string; utm_medium: string; utm
   if (!warnings.length) return null;
   return (
     <GlassPanel className="p-4">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70">Lint</div>
+      <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70">Validação</div>
       <ul className="mt-2 space-y-1 text-sm">
         {warnings.map((w, i) => (
           <li key={i} className="flex items-start gap-2">

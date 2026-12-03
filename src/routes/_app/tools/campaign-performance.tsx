@@ -21,17 +21,17 @@ type Campaign = Awaited<ReturnType<typeof listCrmCampaigns>>["campaigns"][number
 type Asset = Awaited<ReturnType<typeof listCrmCampaignAssets>>["assets"][number];
 
 const ASSET_LABEL: Record<string, string> = {
-  MARKETING_EMAIL: "Email",
-  MARKETING_EVENT: "Event",
+  MARKETING_EMAIL: "E-mail",
+  MARKETING_EVENT: "Evento",
   AD_CAMPAIGN: "Ad",
   SOCIAL_POST: "Social",
   CTA: "CTA",
-  FORM: "Form",
-  LANDING_PAGE: "Landing page",
+  FORM: "Formulário",
+  LANDING_PAGE: "Página de destino",
   BLOG_POST: "Blog",
-  WORKFLOW: "Workflow",
-  SEQUENCE: "Sequence",
-  LIST: "List",
+  WORKFLOW: "Fluxo de trabalho",
+  SEQUENCE: "Sequência",
+  LIST: "Lista",
 };
 
 function money(cents: number): string {
@@ -71,7 +71,7 @@ export function CampaignPerformanceSummary() {
         <GlassPanel tier="strong" className="relative p-5">
           <div className="flex items-center justify-between gap-3">
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Influenced revenue
+              Receita influenciada
             </div>
             {status && !status.connected && (
               <DemoDataBanner variant="chip" />
@@ -84,9 +84,9 @@ export function CampaignPerformanceSummary() {
             Across {campaigns.length} {campaigns.length === 1 ? "campaign" : "campaigns"}
           </div>
         </GlassPanel>
-        <Kpi label="Sessions" value={totals.sessions} />
-        <Kpi label="First-touch" value={totals.first} />
-        <Kpi label="Influenced contacts" value={totals.influenced} />
+        <Kpi label="Sessões" value={totals.sessions} />
+        <Kpi label="Primeiro contato" value={totals.first} />
+        <Kpi label="Contatos influenciados" value={totals.influenced} />
       </div>
     </div>
   );
@@ -151,10 +151,10 @@ export function CampaignPerformanceContent({ hideHeader = false, hideSummary = f
       {!hideHeader && (
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <PageHexBadge hue={200} icon={<IconChart size={26} />} aria-label="Performance" />
+            <PageHexBadge hue={200} icon={<IconChart size={26} />} aria-label="Desempenho" />
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70">Performance</div>
-              <h1 className="font-display text-3xl">Campaign performance</h1>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70">Desempenho</div>
+              <h1 className="font-display text-3xl">Desempenho da campanha</h1>
             </div>
           </div>
           {status && !status.connected && <DemoDataBanner variant="chip" />}
@@ -167,14 +167,14 @@ export function CampaignPerformanceContent({ hideHeader = false, hideSummary = f
         <GlassPanel tier="strong" className="overflow-hidden p-0">
           <div className="grid divide-y divide-glass-border sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             <SummaryStat
-              label="Influenced revenue"
+              label="Receita influenciada"
               value={money(totals.revenue_cents)}
               hint={`${campaigns.length} ${campaigns.length === 1 ? "campaign" : "campaigns"}`}
               accent
             />
-            <SummaryStat label="Sessions" value={totals.sessions.toLocaleString()} />
-            <SummaryStat label="First-touch" value={totals.first.toLocaleString()} />
-            <SummaryStat label="Influenced contacts" value={totals.influenced.toLocaleString()} />
+            <SummaryStat label="Sessões" value={totals.sessions.toLocaleString()} />
+            <SummaryStat label="Primeiro contato" value={totals.first.toLocaleString()} />
+            <SummaryStat label="Contatos influenciados" value={totals.influenced.toLocaleString()} />
           </div>
         </GlassPanel>
       )}
@@ -188,9 +188,9 @@ export function CampaignPerformanceContent({ hideHeader = false, hideSummary = f
           </div>
           <div className="max-h-[580px] overflow-auto p-2">
             {loading ? (
-              <div className="p-4 text-sm text-muted-foreground">Loading…</div>
+              <div className="p-4 text-sm text-muted-foreground">Carregando…</div>
             ) : campaigns.length === 0 ? (
-              <div className="p-4 text-sm text-muted-foreground">No campaigns.</div>
+              <div className="p-4 text-sm text-muted-foreground">Nenhuma campanha.</div>
             ) : (
               <ul className="space-y-0.5">
                 {campaigns.map((c) => {
@@ -232,7 +232,7 @@ export function CampaignPerformanceContent({ hideHeader = false, hideSummary = f
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary/80">
-                      {current.type ?? "Campaign"}
+                      {current.type ?? "Campanha"}
                     </div>
                     <h2 className="mt-1 font-display text-2xl leading-tight">{current.name}</h2>
                     <div className="mt-1.5 text-xs text-muted-foreground">
@@ -247,16 +247,16 @@ export function CampaignPerformanceContent({ hideHeader = false, hideSummary = f
                 </div>
 
                 <div className="mt-5 grid gap-px overflow-hidden rounded-xl bg-glass-border sm:grid-cols-3">
-                  <MiniKpi label="Sessions" value={current.sessions} />
-                  <MiniKpi label="First-touch" value={current.new_contacts_first_touch} />
-                  <MiniKpi label="Last-touch" value={current.new_contacts_last_touch} />
-                  <MiniKpi label="Influenced contacts" value={current.influenced_contacts} />
-                  <MiniKpi label="Influenced deals" value={current.influenced_deals} />
-                  <MiniKpi label="Influenced revenue" value={money(current.influenced_revenue_cents)} highlight />
+                  <MiniKpi label="Sessões" value={current.sessions} />
+                  <MiniKpi label="Primeiro contato" value={current.new_contacts_first_touch} />
+                  <MiniKpi label="Último contato" value={current.new_contacts_last_touch} />
+                  <MiniKpi label="Contatos influenciados" value={current.influenced_contacts} />
+                  <MiniKpi label="Negócios influenciados" value={current.influenced_deals} />
+                  <MiniKpi label="Receita influenciada" value={money(current.influenced_revenue_cents)} highlight />
                   {(current.attendees > 0 || current.no_shows > 0) && (
                     <>
-                      <MiniKpi label="Attendees" value={current.attendees} />
-                      <MiniKpi label="No-shows" value={current.no_shows} />
+                      <MiniKpi label="Participantes" value={current.attendees} />
+                      <MiniKpi label="Ausentes" value={current.no_shows} />
                     </>
                   )}
                 </div>
@@ -269,12 +269,12 @@ export function CampaignPerformanceContent({ hideHeader = false, hideSummary = f
                   </div>
                   <div className="flex items-center gap-2">
                     {assetsMocked && <DemoDataBanner variant="chip" />}
-                    {assetsLoading && <div className="text-xs text-muted-foreground">Loading…</div>}
+                    {assetsLoading && <div className="text-xs text-muted-foreground">Carregando…</div>}
                   </div>
                 </div>
                 <div className="mt-3 divide-y divide-glass-border">
                   {assets.length === 0 && !assetsLoading ? (
-                    <div className="py-6 text-center text-xs text-muted-foreground">No linked assets.</div>
+                    <div className="py-6 text-center text-xs text-muted-foreground">Nenhum material vinculado.</div>
                   ) : (
                     assets.map((a) => (
                       <div key={a.id} className="flex items-center gap-3 py-2.5">

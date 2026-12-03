@@ -98,7 +98,7 @@ export function AllUtmsContent({ hideHeader = false }: { hideHeader?: boolean } 
     const ok = await copyToClipboard(url);
     if (ok) {
       setCopiedId(id);
-      toast.success("Link copied");
+      toast.success("Link copiado");
       setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 2000);
     } else {
       toast.error("Couldn't copy");
@@ -111,7 +111,7 @@ export function AllUtmsContent({ hideHeader = false }: { hideHeader?: boolean } 
       {!hideHeader && (
         <ToolHeader
           eyebrow="UTM Builder"
-          title="All"
+          title="Todos"
           accent="UTMs"
           hue={275}
           icon={<IconUtm size={22} />}
@@ -122,7 +122,7 @@ export function AllUtmsContent({ hideHeader = false }: { hideHeader?: boolean } 
       <GlassPanel tier="strong" className="readable-glass-surface p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <h2 className="font-display text-lg">Saved UTM links</h2>
+            <h2 className="font-display text-lg">Links UTM salvos</h2>
             <span className="text-xs text-muted-foreground">
               {rows ? `${filtered?.length ?? 0} of ${rows.length}` : "—"}
             </span>
@@ -130,7 +130,7 @@ export function AllUtmsContent({ hideHeader = false }: { hideHeader?: boolean } 
           <div className="flex items-center gap-2">
             <input
               type="search"
-              placeholder="Filter by URL, campaign, channel…"
+              placeholder="Filtrar por URL, campanha ou canal…"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               className="w-64 max-w-full rounded-full border border-glass-border bg-background/40 px-4 py-1.5 text-sm placeholder:text-muted-foreground/60 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20"
@@ -152,9 +152,9 @@ export function AllUtmsContent({ hideHeader = false }: { hideHeader?: boolean } 
             <div className="overflow-hidden rounded-xl border border-glass-border">
               <div className="grid grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)_minmax(0,0.8fr)_auto_auto] gap-3 border-b border-glass-border bg-glass/30 px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 <div>URL</div>
-                <div>Campaign</div>
-                <div>Channel</div>
-                <div className="text-right">Clicks</div>
+                <div>Campanha</div>
+                <div>Canal</div>
+                <div className="text-right">Cliques</div>
                 <div />
               </div>
               <ul className="divide-y divide-glass-border">
@@ -198,14 +198,14 @@ export function AllUtmsContent({ hideHeader = false }: { hideHeader?: boolean } 
                         ) : (
                           <span className="inline-flex items-center gap-1 text-muted-foreground">
                             —
-                            <InfoTooltip>Connect tracking to enable. Generate a short link for this UTM to start counting clicks.</InfoTooltip>
+                            <InfoTooltip>Ative o rastreamento. Gere um link curto para esta UTM para contar os cliques.</InfoTooltip>
                           </span>
                         )}
                       </div>
                       <button
                         type="button"
                         onClick={() => copy(r.id, r.final_url)}
-                        aria-label="Copy URL"
+                        aria-label="Copiar URL"
                         className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-glass-border bg-glass/40 text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
                       >
                         {copiedId === r.id ? <IconCheck size={12} /> : <IconCopy size={12} />}
@@ -217,7 +217,7 @@ export function AllUtmsContent({ hideHeader = false }: { hideHeader?: boolean } 
             </div>
           ) : rows.length === 0 ? (
             <div className="rounded-xl border border-dashed border-glass-border bg-glass/20 p-10 text-center">
-              <div className="font-display text-base">No UTM links yet</div>
+              <div className="font-display text-base">Nenhum link UTM ainda</div>
               <p className="mt-1 text-sm text-muted-foreground">
                 Mint your first tracked link from the UTM Builder.
               </p>

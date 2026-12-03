@@ -32,18 +32,18 @@ export const Route = createFileRoute("/_app/tools/event-intake")({
       {
         name: "description",
         content:
-          "Submit an event sponsorship or hosting request. Marketing will follow up.",
+          "Envie uma solicitação de patrocínio ou organização de evento. O marketing dará continuidade.",
       },
     ],
   }),
 });
 
 const EVENT_TYPES = [
-  { value: "conference", label: "Conference" },
+  { value: "conference", label: "Conferência" },
   { value: "hackathon", label: "Hackathon" },
-  { value: "meetup", label: "Meetup" },
+  { value: "meetup", label: "Encontro" },
   { value: "webinar", label: "Webinar" },
-  { value: "other", label: "Other" },
+  { value: "other", label: "Outros" },
 ] as const;
 
 const schema = z.object({
@@ -83,13 +83,13 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
       return;
     }
     if (!orgId) {
-      toast.error("Workspace not ready yet");
+      toast.error("Espaço de trabalho ainda indisponível");
       return;
     }
     setSubmitting(true);
     const typeLabel = parsed.data.eventType
-      ? EVENT_TYPES.find((t) => t.value === parsed.data.eventType)?.label ?? "Event"
-      : "Event";
+      ? EVENT_TYPES.find((t) => t.value === parsed.data.eventType)?.label ?? "Evento"
+      : "Evento";
     const brief = `${typeLabel}: ${parsed.data.eventName}\nCompany: ${parsed.data.company}\nDate: ${parsed.data.eventDate}\n\n${parsed.data.notes ?? ""}`;
     const { error } = await supabase.from("campaign_requests").insert({
       org_id: orgId,
@@ -119,7 +119,7 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
           </Link>
         )}
         <GlassPanel className="p-10 text-center">
-          <div className="font-display text-3xl">Request received</div>
+          <div className="font-display text-3xl">Solicitação recebida</div>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
             We've added it to the requests queue. Marketing will follow up shortly.
           </p>
@@ -155,9 +155,9 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
           </Link>
 
           <header className="flex items-start gap-4">
-            <PageHexBadge hue={340} icon={<IconTrophy size={26} />} aria-label="Event request" />
+            <PageHexBadge hue={340} icon={<IconTrophy size={26} />} aria-label="Solicitação de evento" />
             <div>
-              <h1 className="font-display text-3xl md:text-4xl">Event request</h1>
+              <h1 className="font-display text-3xl md:text-4xl">Solicitação de evento</h1>
               <p className="mt-2 max-w-2xl text-muted-foreground">
                 Submit an event sponsorship or hosting request — conference, hackathon,
                 meetup, webinar, or something else. The marketing team will triage it from
@@ -169,9 +169,9 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
       )}
       <p className="-mt-3 text-sm text-muted-foreground">
         Submitted requests land in your{" "}
-        <Link to="/requests" className="text-primary hover:underline">Requests queue</Link>{" "}
+        <Link to="/requests" className="text-primary hover:underline">Fila de solicitações</Link>{" "}
         for triage, and appear on the{" "}
-        <Link to="/calendar" className="text-primary hover:underline">Calendar</Link>{" "}
+        <Link to="/calendar" className="text-primary hover:underline">Calendário</Link>{" "}
         on their due date.
       </p>
 
@@ -182,7 +182,7 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
               Your contact
             </legend>
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-foreground/85">Your email *</Label>
+              <Label className="text-sm font-medium text-foreground/85">Seu e-mail *</Label>
               <Input
                 type="email"
                 value={form.requesterEmail}
@@ -191,7 +191,7 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-foreground/85">Company / organization *</Label>
+              <Label className="text-sm font-medium text-foreground/85">Empresa / organização *</Label>
               <Input
                 value={form.company}
                 onChange={set("company")}
@@ -205,7 +205,7 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
               Event details
             </legend>
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-foreground/85">Event type</Label>
+              <Label className="text-sm font-medium text-foreground/85">Tipo de evento</Label>
               <Select
                 value={form.eventType || undefined}
                 onValueChange={(v) =>
@@ -213,7 +213,7 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
                 }
               >
                 <SelectTrigger className="glass border-glass-border">
-                  <SelectValue placeholder="Select an event type" />
+                  <SelectValue placeholder="Selecione um tipo de evento" />
                 </SelectTrigger>
                 <SelectContent>
                   {EVENT_TYPES.map((t) => (
@@ -226,7 +226,7 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
             </div>
             <div className="grid gap-4 sm:grid-cols-[1fr_180px]">
               <div className="space-y-1.5">
-                <Label className="text-sm font-medium text-foreground/85">Event name *</Label>
+                <Label className="text-sm font-medium text-foreground/85">Nome do evento *</Label>
                 <Input
                   value={form.eventName}
                   onChange={set("eventName")}
@@ -234,7 +234,7 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-sm font-medium text-foreground/85">Event date *</Label>
+                <Label className="text-sm font-medium text-foreground/85">Data do evento *</Label>
                 <Input
                   type="date"
                   value={form.eventDate}
@@ -244,7 +244,7 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-foreground/85">Notes</Label>
+              <Label className="text-sm font-medium text-foreground/85">Observações</Label>
               <Textarea
                 rows={4}
                 placeholder="Format, audience size, what you're asking for, etc."
@@ -260,7 +260,7 @@ export function HackathonRequestContent({ hideHeader = false }: { hideHeader?: b
             disabled={submitting}
             className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
           >
-            {submitting ? "Submitting…" : "Submit request"}
+            {submitting ? "Enviando…" : "Enviar solicitação"}
             <IconArrowRight size={14} />
           </button>
         </form>

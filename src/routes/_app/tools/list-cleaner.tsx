@@ -23,10 +23,10 @@ export const Route = createFileRoute("/_app/tools/list-cleaner")({
 });
 
 const REASON_LABELS: Record<FailureReason, string> = {
-  missing_email: "Missing email",
-  invalid_email_format: "Bad email format",
-  duplicate_in_file: "Duplicate in this file",
-  missing_required: "Email column not mapped",
+  missing_email: "E-mail ausente",
+  invalid_email_format: "Formato de e-mail inválido",
+  duplicate_in_file: "Duplicado neste arquivo",
+  missing_required: "Coluna de e-mail não mapeada",
 };
 
 export function ListCleanerContent({ hideHeader = false }: { hideHeader?: boolean } = {}) {
@@ -46,7 +46,7 @@ export function ListCleanerContent({ hideHeader = false }: { hideHeader?: boolea
       setFilename(f.name);
       setMap(guessMap(h));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Could not parse file");
+      toast.error(e instanceof Error ? e.message : "Não foi possível ler o arquivo");
     }
   }, []);
 
@@ -106,10 +106,10 @@ export function ListCleanerContent({ hideHeader = false }: { hideHeader?: boolea
     <div className="space-y-8">
       {!hideHeader && <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-4">
-          <PageHexBadge hue={150} icon={<IconSpark size={26} />} aria-label="List cleaner" />
+          <PageHexBadge hue={150} icon={<IconSpark size={26} />} aria-label="Limpeza de listas" />
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">List</div>
-            <h1 className="font-display text-3xl">List cleaner</h1>
+            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Lista</div>
+            <h1 className="font-display text-3xl">Limpeza de listas</h1>
           </div>
         </div>
         <Button variant="outline" size="sm" onClick={downloadTemplate}>
@@ -125,7 +125,7 @@ export function ListCleanerContent({ hideHeader = false }: { hideHeader?: boolea
       >
         <input {...getInputProps()} />
         <div className="font-display text-2xl">
-          {filename || (isDragActive ? "Drop it." : "Drop a CSV or XLSX, or click to browse")}
+          {filename || (isDragActive ? "Solte o arquivo aqui." : "Solte um CSV ou XLSX ou clique para selecionar")}
         </div>
         <div className="mt-2 text-sm text-muted-foreground">
           Standalone validation — nothing is written to your CRM.
@@ -160,17 +160,17 @@ export function ListCleanerContent({ hideHeader = false }: { hideHeader?: boolea
 
           <div className="grid gap-4 md:grid-cols-3">
             <Stat label="Total" value={rows.length} />
-            <Stat label="Valid" value={valid.length} tone="success" />
-            <Stat label="Needs fixing" value={failed.length} tone="warn" />
+            <Stat label="Válidos" value={valid.length} tone="success" />
+            <Stat label="Precisam de correção" value={failed.length} tone="warn" />
           </div>
 
           {failed.length > 0 && (
             <GlassPanel className="p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="font-display text-xl">Failed rows</div>
+                <div className="font-display text-xl">Linhas com erro</div>
                 <div className="flex flex-wrap gap-1.5">
                   <ReasonChip
-                    label="All"
+                    label="Todos"
                     count={failed.length}
                     active={reasonFilter === "all"}
                     onClick={() => setReasonFilter("all")}
@@ -192,10 +192,10 @@ export function ListCleanerContent({ hideHeader = false }: { hideHeader?: boolea
                 <table className="w-full text-sm">
                   <thead className="sticky top-0 bg-glass/80 backdrop-blur">
                     <tr className="text-left text-xs uppercase tracking-wider text-muted-foreground">
-                      <th className="px-3 py-2">Email</th>
-                      <th className="px-3 py-2">Reasons</th>
-                      <th className="px-3 py-2">Other</th>
-                      <th className="px-3 py-2 text-right">Action</th>
+                      <th className="px-3 py-2">E-mail</th>
+                      <th className="px-3 py-2">Motivos</th>
+                      <th className="px-3 py-2">Outros</th>
+                      <th className="px-3 py-2 text-right">Ação</th>
                     </tr>
                   </thead>
                   <tbody>

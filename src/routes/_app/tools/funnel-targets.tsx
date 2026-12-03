@@ -99,7 +99,7 @@ export function FunnelTargetsContent({ hideHeader = false }: { hideHeader?: bool
     if (error) toast.error(error.message);
     else {
       await reload(orgId);
-      toast.success("Saved");
+      toast.success("Salvo");
     }
   };
 
@@ -118,13 +118,13 @@ export function FunnelTargetsContent({ hideHeader = false }: { hideHeader?: bool
       )}
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/70">Scope</div>
+        <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/70">Escopo</div>
         <select
           value={scope}
           onChange={(e) => setScope(e.target.value)}
           className="field-glass rounded-xl px-3 py-2 text-sm"
         >
-          <option value="__org__">Organization default</option>
+          <option value="__org__">Padrão da organização</option>
           {workspaces.map((w) => (
             <option key={w.id} value={w.id}>
               Workspace · {w.name}
@@ -142,7 +142,7 @@ export function FunnelTargetsContent({ hideHeader = false }: { hideHeader?: bool
         <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary text-[10px] font-semibold">i</span>
         <span>
           Targets are stored in-app and work out of the box. Live funnel actuals require{" "}
-          <Link to="/connectors" className="text-primary hover:underline">a CRM connection</Link>.
+          <Link to="/connectors" className="text-primary hover:underline">uma conexão com o sistema de gestão</Link>.
         </span>
       </div>
 
@@ -153,10 +153,10 @@ export function FunnelTargetsContent({ hideHeader = false }: { hideHeader?: bool
           <table className="w-full text-sm">
             <thead className="bg-muted/30 text-xs uppercase tracking-wider text-muted-foreground">
               <tr>
-                <th className="px-4 py-3 text-left">Month</th>
-                <th className="px-4 py-3 text-right">MQL target</th>
-                <th className="px-4 py-3 text-right">SQO target</th>
-                <th className="px-4 py-3 text-right">Implied MQL→SQO</th>
+                <th className="px-4 py-3 text-left">Mês</th>
+                <th className="px-4 py-3 text-right">Meta de MQL</th>
+                <th className="px-4 py-3 text-right">Meta de SQO</th>
+                <th className="px-4 py-3 text-right">Conversão MQL→SQO estimada</th>
                 <th className="px-4 py-3"></th>
               </tr>
             </thead>
@@ -203,7 +203,7 @@ export function FunnelTargetsContent({ hideHeader = false }: { hideHeader?: bool
                     </td>
                     <td className="px-4 py-3 text-right">
                       {saving === m ? (
-                        <span className="text-sm font-medium text-foreground/85">Saving…</span>
+                        <span className="text-sm font-medium text-foreground/85">Salvando…</span>
                       ) : t ? (
                         <span className="inline-flex items-center gap-1 text-xs text-primary">
                           <IconCheck size={12} /> saved

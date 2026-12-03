@@ -60,11 +60,11 @@ type StageDef = {
 const STAGES: StageDef[] = [
   {
     id: "lead",
-    label: "Leads",
+    label: "Contatos",
     hex: "#a78bfa",
     tint: "bg-violet-500/10",
     blurb:
-      "Anyone who has shown interest — form fills, ad clicks, event sign-ups.",
+      "Pessoas que demonstraram interesse por formulários, cliques ou inscrições.",
   },
   {
     id: "mql",
@@ -84,7 +84,7 @@ const STAGES: StageDef[] = [
   },
   {
     id: "opp",
-    label: "Opportunity",
+    label: "Oportunidade",
     hex: "#2dd4bf",
     tint: "bg-teal-500/10",
     blurb:
@@ -92,7 +92,7 @@ const STAGES: StageDef[] = [
   },
   {
     id: "won",
-    label: "Won",
+    label: "Ganho",
     hex: "#34d399",
     tint: "bg-emerald-500/10",
     blurb: "A closed deal. A new customer.",
@@ -285,13 +285,13 @@ export function FunnelPageContent({ hideHeader = false }: { hideHeader?: boolean
         {!hideHeader && (
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex items-start gap-4">
-              <PageHexBadge hue={275} size={26} icon={<IconFunnel size={22} />} aria-label="Funnel" />
+              <PageHexBadge hue={275} size={26} icon={<IconFunnel size={22} />} aria-label="Funil" />
               <div>
                 <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   Pipeline view
                 </div>
                 <h1 className="mt-1 font-display text-4xl tracking-tight">
-                  Funnel
+                  Funil
                 </h1>
                 <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                   Lead → Won pipeline, filtered by period, channel and source.{" "}
@@ -314,7 +314,7 @@ export function FunnelPageContent({ hideHeader = false }: { hideHeader?: boolean
                 onClick={() => setAdding(true)}
                 className="btn-keystone inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-4 py-2 text-sm font-medium text-primary-foreground shadow-[0_8px_32px_-8px_oklch(0.72_0.2_275_/_0.4)] hover:opacity-90"
               >
-                <IconPlus size={14} /> Log event
+                <IconPlus size={14} /> Registrar evento
               </button>
             </div>
           </div>
@@ -466,10 +466,10 @@ function FiltersBar(props: {
   setSourceFilter: (v: string) => void;
 }) {
   const periodOptions: { id: Period; label: string }[] = [
-    { id: "this_week", label: "This week" },
-    { id: "this_month", label: "This month" },
-    { id: "this_quarter", label: "This quarter" },
-    { id: "all_time", label: "All time" },
+    { id: "this_week", label: "Esta semana" },
+    { id: "this_month", label: "Este mês" },
+    { id: "this_quarter", label: "Este trimestre" },
+    { id: "all_time", label: "Todo o período" },
   ];
   return (
     <GlassPanel className="flex flex-wrap items-center gap-3 p-2">
@@ -498,13 +498,13 @@ function FiltersBar(props: {
       </div>
       <div className="ml-auto flex flex-wrap items-center gap-2">
         <FilterSelect
-          label="Channel"
+          label="Canal"
           value={props.channelFilter}
           onChange={props.setChannelFilter}
           options={["email", "paid-social", "organic", "partner", "event", ...props.channels.filter(c => !["email","paid-social","organic","partner","event"].includes(c))]}
         />
         <FilterSelect
-          label="Source"
+          label="Origem"
           value={props.sourceFilter}
           onChange={props.setSourceFilter}
           options={props.sources}
@@ -533,7 +533,7 @@ function FilterSelect({
         onChange={(e) => onChange(e.target.value)}
         className="field-glass rounded-lg px-2.5 py-1.5 text-xs"
       >
-        <option value="__all__">All</option>
+        <option value="__all__">Todos</option>
         {options.map((o) => (
           <option key={o} value={o}>
             {o}
@@ -549,7 +549,7 @@ function FilterSelect({
 function DeltaBadge({ cur, prev }: { cur: number; prev: number }) {
   if (cur === 0 && prev === 0) return <span className="text-muted-foreground/60">—</span>;
   if (prev === 0) {
-    return <span className="text-muted-foreground/70">— no prior data</span>;
+    return <span className="text-muted-foreground/70">— sem dados anteriores</span>;
   }
   const delta = ((cur - prev) / prev) * 100;
   const up = delta >= 0;
@@ -574,7 +574,7 @@ function InfoDot({ children }: { children: React.ReactNode }) {
           type="button"
           tabIndex={-1}
           className="inline-flex size-3.5 items-center justify-center rounded-full border border-glass-border bg-glass/40 text-[9px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-          aria-label="More info"
+          aria-label="Mais informações"
         >
           ?
         </button>
@@ -699,7 +699,7 @@ function SummaryRow({
                     ) : (
                       <>
                         <DeltaBadge cur={cur} prev={prev} />
-                        <span className="ml-1 text-muted-foreground/70">vs prev</span>
+                        <span className="ml-1 text-muted-foreground/70">vs. anterior</span>
                       </>
                     )}
                   </div>
@@ -819,7 +819,7 @@ function FunnelChart({
     <GlassPanel className="p-4 sm:p-5">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h2 className="font-display text-lg leading-tight">Pipeline funnel</h2>
+          <h2 className="font-display text-lg leading-tight">Funil de vendas</h2>
           <p className="text-xs text-muted-foreground">
             Click a stage for details · widths proportional to volume
           </p>
@@ -1116,7 +1116,7 @@ function FunnelChart({
                           </div>
                           <div className="text-right">
                             <div className="text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                              {i === 0 ? "Top of funnel" : `From ${STAGES[i - 1].label}`}
+                              {i === 0 ? "Topo do funil" : `From ${STAGES[i - 1].label}`}
                             </div>
                             <div className="mt-0.5 font-display text-xl tabular-nums">
                               {convs[i] !== null ? `${convs[i]!.toFixed(1)}%` : "—"}
@@ -1339,7 +1339,7 @@ function GettingStartedHint() {
           setDismissed(true);
         }}
         className="ml-auto rounded-md p-1 text-muted-foreground/70 transition hover:bg-glass-strong hover:text-foreground"
-        aria-label="Dismiss hint"
+        aria-label="Dispensar dica"
       >
         <IconClose size={12} />
       </button>
@@ -1376,7 +1376,7 @@ function SparseFunnelGhost({
           <div className="mx-auto inline-flex size-10 items-center justify-center rounded-xl border border-glass-border bg-glass/60 text-primary">
             <IconFunnel size={18} />
           </div>
-          <h3 className="mt-3 font-display text-lg">Your funnel fills in as events are logged.</h3>
+          <h3 className="mt-3 font-display text-lg">O funil é preenchido à medida que os eventos são registrados.</h3>
           <p className="mt-1 text-xs text-muted-foreground">
             Log a stage manually or connect your CRM to stream conversions automatically.
           </p>
@@ -1518,7 +1518,7 @@ function StageDetail({
             Top sources
           </div>
           {topSources.length === 0 ? (
-            <div className="text-sm text-muted-foreground">No entries in period.</div>
+            <div className="text-sm text-muted-foreground">Nenhum registro no período.</div>
           ) : (
             <div className="space-y-2">
               {topSources.map(([src, v]) => {
@@ -1583,7 +1583,7 @@ function StageDetail({
             </div>
           </div>
           {allStageEntries.length === 0 ? (
-            <div className="text-sm text-muted-foreground">No entries in period.</div>
+            <div className="text-sm text-muted-foreground">Nenhum registro no período.</div>
           ) : (
             <div className="space-y-1.5 text-xs">
               {allStageEntries.map((e) => (
@@ -1676,7 +1676,7 @@ function StageContacts({ stage }: { stage: StageDef }) {
         </Link>
       </div>
       {error ? (
-        <div className="text-sm text-rose-300/80">Couldn't load contacts.</div>
+        <div className="text-sm text-rose-300/80">Não foi possível carregar os contatos.</div>
       ) : rows === null ? (
         <div className="space-y-1.5">
           <GlassSkeleton className="h-9 w-full" />
@@ -1777,7 +1777,7 @@ function FilteredEmptyState({
             onClick={onLog}
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-3.5 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
           >
-            <IconPlus size={14} /> Log event
+            <IconPlus size={14} /> Registrar evento
           </button>
         </div>
       </div>
@@ -1832,11 +1832,11 @@ function AddEventModal({
       .single();
     setSaving(false);
     if (error || !data) {
-      toast.error(error?.message ?? "Could not save");
+      toast.error(error?.message ?? "Não foi possível salvar");
       return;
     }
     onAdded(data as FunnelEvent);
-    toast.success("Logged");
+    toast.success("Registrado");
     onClose();
   };
 
@@ -1911,13 +1911,13 @@ function AddEventModal({
 
             <div className="grid grid-cols-2 gap-3">
               <ModalField
-                label="Source"
+                label="Origem"
                 value={source}
                 onChange={setSource}
                 placeholder="google, partner…"
               />
               <ModalField
-                label="Channel"
+                label="Canal"
                 value={channel}
                 onChange={setChannel}
                 placeholder="email, paid-social…"
@@ -1934,7 +1934,7 @@ function AddEventModal({
                     type="button"
                     onClick={() => setValue((v) => Math.max(1, v - 1))}
                     className="px-3 text-lg text-muted-foreground transition hover:bg-glass/60 hover:text-foreground"
-                    aria-label="Decrease"
+                    aria-label="Diminuir"
                   >
                     −
                   </button>
@@ -1951,7 +1951,7 @@ function AddEventModal({
                     type="button"
                     onClick={() => setValue((v) => v + 1)}
                     className="px-3 text-lg text-muted-foreground transition hover:bg-glass/60 hover:text-foreground"
-                    aria-label="Increase"
+                    aria-label="Aumentar"
                   >
                     +
                   </button>
@@ -1977,7 +1977,7 @@ function AddEventModal({
               disabled={saving}
               className="btn-keystone w-full rounded-xl bg-gradient-to-r from-primary to-accent px-4 py-3 text-sm font-semibold text-primary-foreground shadow-[0_8px_32px_-8px_oklch(0.72_0.2_275_/_0.45)] transition hover:opacity-90 disabled:opacity-50"
             >
-              {saving ? "Saving…" : "Log event"}
+              {saving ? "Salvando…" : "Registrar evento"}
             </button>
           </div>
         </motion.div>
@@ -2097,7 +2097,7 @@ function WeeklyCohortPanel({
     <GlassPanel className="p-6">
       <div className="mb-4 flex items-baseline justify-between">
         <div>
-          <h2 className="font-display text-xl">Weekly cohort vs target</h2>
+          <h2 className="font-display text-xl">Grupo semanal vs. meta</h2>
           <p className="text-sm text-muted-foreground">
             Last 8 weeks · MQL + SQO pacing (prorated by days-in-month)
           </p>
@@ -2107,18 +2107,18 @@ function WeeklyCohortPanel({
           search={{ focus: "funnel-targets" }}
           className="text-xs text-primary hover:opacity-80"
         >
-          {hasTargets ? "Edit targets →" : "Set targets →"}
+          {hasTargets ? "Editar metas →" : "Definir metas →"}
         </Link>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
             <tr>
-              <th className="px-2 py-2 text-left font-medium">Week of</th>
+              <th className="px-2 py-2 text-left font-medium">Semana de</th>
               <th className="px-2 py-2 text-right font-medium">MQL</th>
-              <th className="px-2 py-2 text-right font-medium">MQL target</th>
+              <th className="px-2 py-2 text-right font-medium">Meta de MQL</th>
               <th className="px-2 py-2 text-right font-medium">SQO</th>
-              <th className="px-2 py-2 text-right font-medium">SQO target</th>
+              <th className="px-2 py-2 text-right font-medium">Meta de SQO</th>
               <th className="px-2 py-2 text-right font-medium">MQL→SQO</th>
             </tr>
           </thead>
