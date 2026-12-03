@@ -29,6 +29,7 @@ import { Route as AppLeadsRouteImport } from './routes/_app/leads'
 import { Route as AppIntegrationsRouteImport } from './routes/_app/integrations'
 import { Route as AppFunnelRouteImport } from './routes/_app/funnel'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppWhatsappRouteImport } from './routes/_app/whatsapp'
 import { Route as AppConnectorsRouteImport } from './routes/_app/connectors'
 import { Route as AppCalendarRouteImport } from './routes/_app/calendar'
 import { Route as AppWorkspacesIndexRouteImport } from './routes/_app/workspaces/index'
@@ -57,6 +58,7 @@ import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/e
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as ApiPublicCronDailyDigestRouteImport } from './routes/api/public/cron/daily-digest'
+import { Route as ApiPublicArunaWhatsappRouteImport } from './routes/api/public/aruna-whatsapp'
 import { Route as ApiPublicCronClusterRetrosRouteImport } from './routes/api/public/cron/cluster-retros'
 
 const UnsubscribeRoute = UnsubscribeRouteImport.update({
@@ -156,6 +158,11 @@ const AppFunnelRoute = AppFunnelRouteImport.update({
 const AppDashboardRoute = AppDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWhatsappRoute = AppWhatsappRouteImport.update({
+  id: '/whatsapp',
+  path: '/whatsapp',
   getParentRoute: () => AppRoute,
 } as any)
 const AppConnectorsRoute = AppConnectorsRouteImport.update({
@@ -303,6 +310,12 @@ const ApiPublicCronDailyDigestRoute =
     path: '/api/public/cron/daily-digest',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicArunaWhatsappRoute =
+  ApiPublicArunaWhatsappRouteImport.update({
+    id: '/api/public/aruna-whatsapp',
+    path: '/api/public/aruna-whatsapp',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCronClusterRetrosRoute =
   ApiPublicCronClusterRetrosRouteImport.update({
     id: '/api/public/cron/cluster-retros',
@@ -320,6 +333,7 @@ export interface FileRoutesByFullPath {
   '/calendar': typeof AppCalendarRoute
   '/connectors': typeof AppConnectorsRoute
   '/dashboard': typeof AppDashboardRoute
+  '/whatsapp': typeof AppWhatsappRoute
   '/funnel': typeof AppFunnelRoute
   '/integrations': typeof AppIntegrationsRoute
   '/leads': typeof AppLeadsRoute
@@ -354,6 +368,7 @@ export interface FileRoutesByFullPath {
   '/workspaces/': typeof AppWorkspacesIndexRoute
   '/api/public/cron/cluster-retros': typeof ApiPublicCronClusterRetrosRoute
   '/api/public/cron/daily-digest': typeof ApiPublicCronDailyDigestRoute
+  '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -370,6 +385,7 @@ export interface FileRoutesByTo {
   '/calendar': typeof AppCalendarRoute
   '/connectors': typeof AppConnectorsRoute
   '/dashboard': typeof AppDashboardRoute
+  '/whatsapp': typeof AppWhatsappRoute
   '/funnel': typeof AppFunnelRoute
   '/integrations': typeof AppIntegrationsRoute
   '/leads': typeof AppLeadsRoute
@@ -404,6 +420,7 @@ export interface FileRoutesByTo {
   '/workspaces': typeof AppWorkspacesIndexRoute
   '/api/public/cron/cluster-retros': typeof ApiPublicCronClusterRetrosRoute
   '/api/public/cron/daily-digest': typeof ApiPublicCronDailyDigestRoute
+  '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -422,6 +439,7 @@ export interface FileRoutesById {
   '/_app/calendar': typeof AppCalendarRoute
   '/_app/connectors': typeof AppConnectorsRoute
   '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/whatsapp': typeof AppWhatsappRoute
   '/_app/funnel': typeof AppFunnelRoute
   '/_app/integrations': typeof AppIntegrationsRoute
   '/_app/leads': typeof AppLeadsRoute
@@ -456,6 +474,7 @@ export interface FileRoutesById {
   '/_app/workspaces/': typeof AppWorkspacesIndexRoute
   '/api/public/cron/cluster-retros': typeof ApiPublicCronClusterRetrosRoute
   '/api/public/cron/daily-digest': typeof ApiPublicCronDailyDigestRoute
+  '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -474,6 +493,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/connectors'
     | '/dashboard'
+    | '/whatsapp'
     | '/funnel'
     | '/integrations'
     | '/leads'
@@ -508,6 +528,7 @@ export interface FileRouteTypes {
     | '/workspaces/'
     | '/api/public/cron/cluster-retros'
     | '/api/public/cron/daily-digest'
+    | '/api/public/aruna-whatsapp'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -524,6 +545,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/connectors'
     | '/dashboard'
+    | '/whatsapp'
     | '/funnel'
     | '/integrations'
     | '/leads'
@@ -558,6 +580,7 @@ export interface FileRouteTypes {
     | '/workspaces'
     | '/api/public/cron/cluster-retros'
     | '/api/public/cron/daily-digest'
+    | '/api/public/aruna-whatsapp'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -575,6 +598,7 @@ export interface FileRouteTypes {
     | '/_app/calendar'
     | '/_app/connectors'
     | '/_app/dashboard'
+    | '/_app/whatsapp'
     | '/_app/funnel'
     | '/_app/integrations'
     | '/_app/leads'
@@ -609,6 +633,7 @@ export interface FileRouteTypes {
     | '/_app/workspaces/'
     | '/api/public/cron/cluster-retros'
     | '/api/public/cron/daily-digest'
+    | '/api/public/aruna-whatsapp'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -634,6 +659,7 @@ export interface RootRouteChildren {
   RequestStatusTokenRoute: typeof RequestStatusTokenRoute
   ApiPublicCronClusterRetrosRoute: typeof ApiPublicCronClusterRetrosRoute
   ApiPublicCronDailyDigestRoute: typeof ApiPublicCronDailyDigestRoute
+  ApiPublicArunaWhatsappRoute: typeof ApiPublicArunaWhatsappRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
@@ -781,6 +807,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/whatsapp': {
+      id: '/_app/whatsapp'
+      path: '/whatsapp'
+      fullPath: '/whatsapp'
+      preLoaderRoute: typeof AppWhatsappRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/connectors': {
@@ -979,6 +1012,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCronDailyDigestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/aruna-whatsapp': {
+      id: '/api/public/aruna-whatsapp'
+      path: '/api/public/aruna-whatsapp'
+      fullPath: '/api/public/aruna-whatsapp'
+      preLoaderRoute: typeof ApiPublicArunaWhatsappRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/cron/cluster-retros': {
       id: '/api/public/cron/cluster-retros'
       path: '/api/public/cron/cluster-retros'
@@ -993,6 +1033,7 @@ interface AppRouteChildren {
   AppCalendarRoute: typeof AppCalendarRoute
   AppConnectorsRoute: typeof AppConnectorsRoute
   AppDashboardRoute: typeof AppDashboardRoute
+  AppWhatsappRoute: typeof AppWhatsappRoute
   AppFunnelRoute: typeof AppFunnelRoute
   AppIntegrationsRoute: typeof AppIntegrationsRoute
   AppLeadsRoute: typeof AppLeadsRoute
@@ -1023,6 +1064,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCalendarRoute: AppCalendarRoute,
   AppConnectorsRoute: AppConnectorsRoute,
   AppDashboardRoute: AppDashboardRoute,
+  AppWhatsappRoute: AppWhatsappRoute,
   AppFunnelRoute: AppFunnelRoute,
   AppIntegrationsRoute: AppIntegrationsRoute,
   AppLeadsRoute: AppLeadsRoute,
@@ -1069,6 +1111,7 @@ const rootRouteChildren: RootRouteChildren = {
   RequestStatusTokenRoute: RequestStatusTokenRoute,
   ApiPublicCronClusterRetrosRoute: ApiPublicCronClusterRetrosRoute,
   ApiPublicCronDailyDigestRoute: ApiPublicCronDailyDigestRoute,
+  ApiPublicArunaWhatsappRoute: ApiPublicArunaWhatsappRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,

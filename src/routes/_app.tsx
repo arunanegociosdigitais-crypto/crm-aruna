@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { MessageCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { GradientMesh } from "@/components/ui-custom/GradientMesh";
@@ -53,6 +54,7 @@ export const Route = createFileRoute("/_app")({
 
 const PRIMARY_NAV = [
   { to: "/dashboard", label: "This week", Icon: IconHome },
+  { to: "/whatsapp", label: "WhatsApp", Icon: MessageCircle },
   { to: "/campaigns", label: "Campaigns", Icon: IconWorkspace },
   { to: "/leads", label: "Leads", Icon: IconAudience },
   { to: "/tools", label: "Marketing tools", Icon: IconCampaign },
