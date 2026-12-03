@@ -129,7 +129,7 @@ export function NeedsYouPanel() {
         retrosRes.error;
       if (firstError) {
         console.error("[NeedsYouPanel] failed to load:", firstError);
-        setError(firstError.message ?? "Failed to load");
+        setError(firstError.message ?? "Falha ao carregar");
         return;
       }
 
@@ -181,7 +181,7 @@ export function NeedsYouPanel() {
         out.push({
           key: `rt-${w.id}`,
           kind: "retro",
-          label: `Retro missing for "${w.name}"`,
+          label: `Retrospectiva pendente para "${w.name}"`,
           meta: `Ended ${new Date(w.end_date).toLocaleDateString()}`,
           workspaceId: w.id,
           to: "/campaigns/$id",
@@ -202,16 +202,16 @@ export function NeedsYouPanel() {
   const inviteCard = soloOrg ? (
     <GlassPanel tier="strong" className="mt-4 flex items-center justify-between gap-4 p-5">
       <div className="min-w-0">
-        <div className="font-display text-base">Bring your team in</div>
+        <div className="font-display text-base">Convide sua equipe</div>
         <p className="mt-1 text-xs text-muted-foreground">
-          Campaigns are better with reviewers, assignees, and a shared retro. Send invites from Settings.
+          Organize revisores, responsáveis e retrospectivas. Envie convites em Configurações.
         </p>
       </div>
       <Link
         to="/settings"
         className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:opacity-90"
       >
-        Invite team <IconArrowRight size={12} />
+        Convidar equipe <IconArrowRight size={12} />
       </Link>
     </GlassPanel>
   ) : null;
@@ -219,7 +219,7 @@ export function NeedsYouPanel() {
   return (
     <div>
       <div className="flex items-end justify-between">
-        <h2 className="font-display text-2xl">Needs you</h2>
+        <h2 className="font-display text-2xl">Precisa da sua atenção</h2>
         {items && items.length > 0 && (
           <span className="text-xs text-muted-foreground">{items.length} item{items.length === 1 ? "" : "s"}</span>
         )}

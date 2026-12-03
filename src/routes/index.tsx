@@ -30,36 +30,36 @@ export const Route = createFileRoute("/")({
 const FEATURES = [
   {
     Icon: IconCampaign,
-    label: "Campaign workspaces",
-    desc: "Brief, plan, and ship every campaign in one shared workspace.",
+    label: "Espaços de campanha",
+    desc: "Organize, planeje e execute cada campanha em um espaço compartilhado.",
     hue: 150,
     to: "/campaigns" as const,
   },
   {
     Icon: IconUtm,
-    label: "UTM builder",
-    desc: "Consistent, taxonomy-checked tracking links across every channel.",
+    label: "Gerador de UTM",
+    desc: "Links de rastreamento padronizados em todos os canais.",
     hue: 275,
     to: "/tools/utm" as const,
   },
   {
     Icon: IconCalendar,
-    label: "Calendar",
-    desc: "See every launch, event, and send in one calendar view.",
+    label: "Calendário",
+    desc: "Veja todos os lançamentos, eventos e envios em um calendário.",
     hue: 88,
     to: "/calendar" as const,
   },
   {
     Icon: IconFunnel,
-    label: "Funnel targets",
-    desc: "Set MQL and SQO targets and track pacing at a glance.",
+    label: "Metas do funil",
+    desc: "Defina metas de MQL e SQO e acompanhe o ritmo.",
     hue: 200,
     to: "/funnel" as const,
   },
   {
     Icon: IconBot,
-    label: "AI tools",
-    desc: "Copilot for naming and turning requests into campaigns.",
+    label: "Ferramentas de IA",
+    desc: "Assistente para criar nomes e transformar solicitações em campanhas.",
     hue: 55,
     to: "/tools" as const,
   },
@@ -96,7 +96,7 @@ function LandingPage() {
           to="/login"
           className="rounded-full border border-glass-border bg-glass/40 px-4 py-2 text-sm text-foreground hover:bg-glass-strong"
         >
-          Sign in
+          Entrar
         </Link>
       </header>
 
@@ -116,13 +116,13 @@ function LandingPage() {
               to="/login"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Create an account <IconArrowRight size={14} />
+              Criar uma conta <IconArrowRight size={14} />
             </Link>
             <Link
               to="/login"
               className="inline-flex items-center justify-center rounded-full border border-glass-border bg-glass/40 px-6 py-3 text-sm text-foreground hover:bg-glass-strong"
             >
-              Sign in
+              Entrar
             </Link>
           </div>
         </section>

@@ -93,27 +93,27 @@ export function CommandPalette() {
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Search campaigns, tools, names, UTMs…" />
+      <CommandInput placeholder="Buscar campanhas, ferramentas, nomes e UTMs…" />
       <CommandList>
-        <CommandEmpty>No matches.</CommandEmpty>
+        <CommandEmpty>Nenhum resultado.</CommandEmpty>
 
         <CommandGroup heading="Quick">
           <CommandItem onSelect={() => go(() => nav({ to: "/dashboard" }))}>
-            <IconHome size={16} /> This week
+            <IconHome size={16} /> Esta semana
             <CommandShortcut>G D</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => go(() => nav({ to: "/campaigns" }))}>
-            <IconWorkspace size={16} /> Campaigns
+            <IconWorkspace size={16} /> Campanhas
             <CommandShortcut>G C</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => go(() => nav({ to: "/calendar" }))}>
-            <IconCalendar size={16} /> Calendar
+            <IconCalendar size={16} /> Calendário
           </CommandItem>
           <CommandItem onSelect={() => go(() => nav({ to: "/templates" }))}>
-            <IconTemplate size={16} /> Templates
+            <IconTemplate size={16} /> Modelos
           </CommandItem>
           <CommandItem onSelect={() => go(() => nav({ to: "/settings" }))}>
-            <IconSettings size={16} /> Settings
+            <IconSettings size={16} /> Configurações
           </CommandItem>
         </CommandGroup>
 
@@ -124,10 +124,10 @@ export function CommandPalette() {
             <IconCampaign size={16} /> Campaign Name Generator
           </CommandItem>
           <CommandItem onSelect={() => go(() => nav({ to: "/tools", search: { focus: "campaign-import" } }))}>
-            <IconImport size={16} /> List Import
+            <IconImport size={16} /> Importar lista
           </CommandItem>
           <CommandItem onSelect={() => go(() => nav({ to: "/tools", search: { focus: "utm" } }))}>
-            <IconUtm size={16} /> UTM Builder
+            <IconUtm size={16} /> Gerador de UTM
           </CommandItem>
         </CommandGroup>
 

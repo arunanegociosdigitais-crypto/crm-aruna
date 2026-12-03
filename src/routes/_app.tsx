@@ -53,14 +53,14 @@ export const Route = createFileRoute("/_app")({
 });
 
 const PRIMARY_NAV = [
-  { to: "/dashboard", label: "This week", Icon: IconHome },
+  { to: "/dashboard", label: "Esta semana", Icon: IconHome },
   { to: "/whatsapp", label: "WhatsApp", Icon: MessageCircle },
-  { to: "/campaigns", label: "Campaigns", Icon: IconWorkspace },
-  { to: "/leads", label: "Leads", Icon: IconAudience },
-  { to: "/tools", label: "Marketing tools", Icon: IconCampaign },
-  { to: "/calendar", label: "Calendar", Icon: IconCalendar },
-  { to: "/requests", label: "Requests", Icon: IconClock },
-  { to: "/templates", label: "Templates", Icon: IconTemplate },
+  { to: "/campaigns", label: "Campanhas", Icon: IconWorkspace },
+  { to: "/leads", label: "Contatos", Icon: IconAudience },
+  { to: "/tools", label: "Ferramentas de marketing", Icon: IconCampaign },
+  { to: "/calendar", label: "Calendário", Icon: IconCalendar },
+  { to: "/requests", label: "Solicitações", Icon: IconClock },
+  { to: "/templates", label: "Modelos", Icon: IconTemplate },
 ] as const;
 
 type ToolChild = { to: string; label: string; Icon: typeof IconCampaign; search?: Record<string, string> };
@@ -71,35 +71,35 @@ const MARKETING_TOOLS: ToolItem[] = [
     id: "campaign",
     to: "/tools",
     search: { focus: "campaign" },
-    label: "Campaign-in-a-box",
+    label: "Campanha completa",
     Icon: IconCampaign,
     children: [
-      { to: "/tools", search: { focus: "campaign-creator" }, label: "Name Generator", Icon: IconCampaign },
-      { to: "/tools", search: { focus: "campaign-import" }, label: "List Import", Icon: IconImport },
-      { to: "/tools", search: { focus: "campaign-events" }, label: "Events", Icon: IconCalendar },
+      { to: "/tools", search: { focus: "campaign-creator" }, label: "Gerador de nomes", Icon: IconCampaign },
+      { to: "/tools", search: { focus: "campaign-import" }, label: "Importar lista", Icon: IconImport },
+      { to: "/tools", search: { focus: "campaign-events" }, label: "Eventos", Icon: IconCalendar },
     ],
   },
   {
     id: "funnel",
     to: "/tools",
     search: { focus: "funnel" },
-    label: "Funnel targets",
+    label: "Metas do funil",
     Icon: IconFunnel,
     children: [
-      { to: "/tools", search: { focus: "funnel-targets" }, label: "Overview", Icon: IconSpark },
-      { to: "/tools", search: { focus: "funnel-performance" }, label: "Performance", Icon: IconChart },
+      { to: "/tools", search: { focus: "funnel-targets" }, label: "Visão geral", Icon: IconSpark },
+      { to: "/tools", search: { focus: "funnel-performance" }, label: "Desempenho", Icon: IconChart },
     ],
   },
   {
     id: "utm",
     to: "/tools",
     search: { focus: "utm" },
-    label: "UTM Builder",
+    label: "Gerador de UTM",
     Icon: IconUtm,
     children: [
-      { to: "/tools", search: { focus: "utm" }, label: "New UTM", Icon: IconSpark },
-      { to: "/tools", search: { focus: "utm-all" }, label: "All UTMs", Icon: IconSpark },
-      { to: "/tools", search: { focus: "utm-taxonomy" }, label: "Naming conventions", Icon: IconSpark },
+      { to: "/tools", search: { focus: "utm" }, label: "Nova UTM", Icon: IconSpark },
+      { to: "/tools", search: { focus: "utm-all" }, label: "Todas as UTMs", Icon: IconSpark },
+      { to: "/tools", search: { focus: "utm-taxonomy" }, label: "Padrões de nomenclatura", Icon: IconSpark },
     ],
   },
 ];
@@ -268,7 +268,7 @@ function AppShell() {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
             </span>
             <span className="font-display tracking-wide">
-              {loading ? `Booting ${BRAND.name}` : "Redirecting to sign in"}
+              {loading ? `Iniciando ${BRAND.name}` : "Redirecionando para o login"}
             </span>
           </div>
         </motion.div>
@@ -295,7 +295,7 @@ function AppShell() {
             {!collapsed && (
               <button
                 onClick={() => setCollapsed(true)}
-                aria-label="Collapse sidebar"
+                aria-label="Recolher menu lateral"
                 className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition hover:bg-glass/60 hover:text-foreground"
               >
                 <IconChevronLeft size={16} />
@@ -306,7 +306,7 @@ function AppShell() {
             <div className="px-2 pb-2">
               <button
                 onClick={() => setCollapsed(false)}
-                aria-label="Expand sidebar"
+                aria-label="Expandir menu lateral"
                 className="inline-flex h-7 w-full items-center justify-center rounded-md text-muted-foreground transition hover:bg-glass/60 hover:text-foreground"
               >
                 <IconChevronRight size={16} />
@@ -369,7 +369,7 @@ function AppShell() {
                               : { manualOpen: !prev.manualOpen, routeCollapsedFor: null },
                           );
                         }}
-                        aria-label={toolsOpen ? "Collapse tools" : "Expand tools"}
+                        aria-label={toolsOpen ? "Recolher ferramentas" : "Expandir ferramentas"}
                         className="relative z-10 -mr-1 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:text-foreground"
                       >
                         <motion.span animate={{ rotate: toolsOpen ? 0 : -90 }} transition={{ duration: 0.18 }}>
@@ -413,7 +413,7 @@ function AppShell() {
               <Link
                 to="/settings"
                 preload="render"
-                title={collapsed ? "Settings" : undefined}
+                title={collapsed ? "Configurações" : undefined}
                 data-tour="nav-settings"
                 className={`flex items-center ${collapsed ? "justify-center px-0" : "gap-3 px-3"} rounded-xl py-2.5 text-sm transition-colors ${
                   loc.pathname.startsWith("/settings")
@@ -422,12 +422,12 @@ function AppShell() {
                 }`}
               >
                 <IconSettings size={18} />
-                {!collapsed && <span>Settings</span>}
+                {!collapsed && <span>Configurações</span>}
               </Link>
               <Link
                 to="/integrations"
                 preload="render"
-                title={collapsed ? "Integrations" : undefined}
+                title={collapsed ? "Integrações" : undefined}
                 data-tour="nav-integrations"
                 className={`flex items-center ${collapsed ? "justify-center px-0" : "gap-3 px-3"} rounded-xl py-2.5 text-sm transition-colors ${
                   loc.pathname.startsWith("/integrations") || loc.pathname.startsWith("/connectors")
@@ -436,7 +436,7 @@ function AppShell() {
                 }`}
               >
                 <IconBolt size={18} />
-                {!collapsed && <span>Integrations</span>}
+                {!collapsed && <span>Integrações</span>}
               </Link>
             </div>
           </nav>
@@ -448,12 +448,12 @@ function AppShell() {
                   const ev = new KeyboardEvent("keydown", { key: "k", metaKey: true });
                   window.dispatchEvent(ev);
                 }}
-                title={collapsed ? `Ask ${BRAND.shortName} AI (⌘K)` : undefined}
+                title={collapsed ? `Pergunte à IA ${BRAND.shortName} (⌘K)` : undefined}
                 className={`group flex w-full items-center ${collapsed ? "justify-center px-0" : "justify-between gap-3 px-3"} rounded-xl border border-glass-border bg-glass/40 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-glass-strong hover:text-foreground`}
               >
                 <span className={`inline-flex items-center ${collapsed ? "" : "gap-2"}`}>
                   <CommanderOrb size={18} />
-                  {!collapsed && <span className="font-display">Ask {BRAND.shortName} AI</span>}
+                  {!collapsed && <span className="font-display">Pergunte à IA {BRAND.shortName}</span>}
 
                 </span>
                 {!collapsed && <kbd className="rounded bg-black/30 px-1.5 py-0.5 font-mono text-xs">⌘K</kbd>}
@@ -479,10 +479,10 @@ function AppShell() {
                   window.dispatchEvent(ev);
                 }}
                 className="inline-flex items-center gap-2 rounded-lg border border-glass-border bg-glass/40 px-2.5 py-1.5 text-xs text-muted-foreground"
-                aria-label="Open command palette"
+                aria-label="Abrir menu de comandos"
               >
                 <IconCommand size={14} />
-                <span>Search</span>
+                <span>Buscar</span>
               </button>
             </div>
           </header>
@@ -585,7 +585,7 @@ function SidebarSearch() {
               (e.target as HTMLInputElement).blur();
             }
           }}
-          placeholder="Search tools…"
+          placeholder="Buscar ferramentas…"
           className="w-full bg-transparent outline-none placeholder:text-muted-foreground/60"
         />
         <kbd className="hidden rounded bg-black/30 px-1 py-0.5 font-mono text-[10px] text-muted-foreground/70 md:inline">
@@ -602,7 +602,7 @@ function SidebarSearch() {
             className="absolute left-0 right-0 top-full z-30 mt-1 max-h-72 overflow-auto rounded-lg border border-glass-border bg-black/80 p-1 backdrop-blur-xl"
           >
             {hits.length === 0 ? (
-              <div className="px-3 py-2 text-xs text-muted-foreground">No matches</div>
+              <div className="px-3 py-2 text-xs text-muted-foreground">Nenhum resultado</div>
             ) : (
               hits.map((h, i) => (
                 <button

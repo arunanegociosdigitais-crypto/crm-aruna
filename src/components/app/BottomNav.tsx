@@ -4,10 +4,10 @@ import { IconHome, IconWorkspace, IconCalendar, IconCommand } from "@/components
 import { MessageCircle } from "lucide-react";
 
 const items = [
-  { to: "/dashboard", label: "Home", Icon: IconHome },
+  { to: "/dashboard", label: "Início", Icon: IconHome },
   { to: "/whatsapp", label: "WhatsApp", Icon: MessageCircle },
-  { to: "/campaigns", label: "Campaigns", Icon: IconWorkspace },
-  { to: "/calendar", label: "Calendar", Icon: IconCalendar },
+  { to: "/campaigns", label: "Campanhas", Icon: IconWorkspace },
+  { to: "/calendar", label: "Calendário", Icon: IconCalendar },
 ] as const;
 
 export function BottomNav() {

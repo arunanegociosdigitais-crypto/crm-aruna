@@ -53,21 +53,21 @@ function LoginPage() {
           // Email confirmation required — surface the check-your-inbox state.
           setPendingConfirm(email);
         } else {
-          toast.success("Account created. Welcome.");
+          toast.success("Conta criada. Boas-vindas!");
         }
       } else if (mode === "forgot") {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        toast.success("Check your inbox for a reset link.");
+        toast.success("Confira sua caixa de entrada para redefinir a senha.");
         setMode("signin");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong");
+      toast.error(err instanceof Error ? err.message : "Algo deu errado");
     } finally {
       setBusy(false);
     }
@@ -83,9 +83,9 @@ function LoginPage() {
         options: { emailRedirectTo: `${window.location.origin}/welcome` },
       });
       if (error) throw error;
-      toast.success("Confirmation email resent");
+      toast.success("E-mail de confirmação reenviado");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not resend");
+      toast.error(err instanceof Error ? err.message : "Não foi possível reenviar");
     } finally {
       setResendBusy(false);
     }
@@ -231,7 +231,7 @@ function LoginPage() {
                       <path d="m3 7 9 6 9-6" />
                     </svg>
                   </div>
-                  <h2 className="font-display text-2xl tracking-tight">Check your email</h2>
+                  <h2 className="font-display text-2xl tracking-tight">Verifique seu e-mail</h2>
                   <p className="text-sm text-muted-foreground">
                     We sent a confirmation link to <span className="text-foreground">{pendingConfirm}</span>. Click it to finish signing up.
                   </p>
@@ -242,7 +242,7 @@ function LoginPage() {
                       disabled={resendBusy}
                       className="rounded-full border border-glass-border bg-glass/40 px-4 py-2 text-xs text-foreground transition hover:bg-glass-strong disabled:opacity-50"
                     >
-                      {resendBusy ? "Sending…" : "Resend email"}
+                      {resendBusy ? "Enviando…" : "Reenviar e-mail"}
                     </button>
                     <button
                       type="button"
@@ -282,7 +282,7 @@ function LoginPage() {
                       }}
                     />
                     <GoogleMark />
-                    <span className="relative">Continue with Google</span>
+                    <span className="relative">Continuar com Google</span>
                   </button>
 
                   <div className="my-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground/70">
@@ -298,7 +298,7 @@ function LoginPage() {
                 className={mode === "forgot" ? "mt-7 space-y-4" : "space-y-4"}
               >
                 <GlassField
-                  label="Email"
+                  label="E-mail"
                   type="email"
                   value={email}
                   onChange={setEmail}
@@ -307,7 +307,7 @@ function LoginPage() {
                 />
                 {mode !== "forgot" && (
                   <GlassField
-                    label="Password"
+                    label="Senha"
                     type="password"
                     value={password}
                     onChange={setPassword}
@@ -361,10 +361,10 @@ function LoginPage() {
                       {busy
                         ? "…"
                         : mode === "signin"
-                          ? "Sign in"
+                          ? "Entrar"
                           : mode === "signup"
-                            ? "Create account"
-                            : "Send reset link"}
+                            ? "Criar conta"
+                            : "Enviar link de redefinição"}
                     </span>
                   </Button>
                 </div>
@@ -383,24 +383,24 @@ function LoginPage() {
               <div className="mt-6 text-center text-sm text-muted-foreground">
                 {mode === "signin" ? (
                   <>
-                    New here?{" "}
+                    Novo por aqui?{" "}
                     <button
                       onClick={() => setMode("signup")}
                       className="text-primary transition hover:text-primary/80"
                       type="button"
                     >
-                      Create an account
+                      Criar uma conta
                     </button>
                   </>
                 ) : mode === "signup" ? (
                   <>
-                    Already have one?{" "}
+                    Já tem uma conta?{" "}
                     <button
                       onClick={() => setMode("signin")}
                       className="text-primary transition hover:text-primary/80"
                       type="button"
                     >
-                      Sign in
+                      Entrar
                     </button>
                   </>
                 ) : (

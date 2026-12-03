@@ -51,22 +51,22 @@ const STATUS_DOT: Record<string, string> = {
 };
 
 const ACTIVITY_LABEL: Record<string, string> = {
-  "workspace.created": "Created a campaign",
-  "workspace.created_from_template": "Spun up from a template",
-  "workspace.status_changed": "Changed campaign status",
-  "workspace.archived": "Archived a campaign",
-  "workspace.shared": "Shared a campaign",
-  "workspace.drafted_by_ai": "Drafted a campaign with AI",
-  "campaign.named": "Generated a campaign name",
-  "utm.minted": "Minted a UTM link",
-  "list.imported": "Imported a contact list",
-  "list.cleaned": "Cleaned a contact list",
-  "retro.added": "Added a retro",
-  "comment.added": "Left a comment",
-  "asset.added": "Attached an asset",
-  "webhook.dispatched": "Dispatched a webhook",
-  "request.created": "Submitted a request",
-  "request.promoted": "Promoted a request",
+  "workspace.created": "Criou uma campanha",
+  "workspace.created_from_template": "Criou a partir de um modelo",
+  "workspace.status_changed": "Alterou o status da campanha",
+  "workspace.archived": "Arquivou uma campanha",
+  "workspace.shared": "Compartilhou uma campanha",
+  "workspace.drafted_by_ai": "Criou um rascunho com IA",
+  "campaign.named": "Gerou um nome de campanha",
+  "utm.minted": "Gerou um link UTM",
+  "list.imported": "Importou uma lista de contatos",
+  "list.cleaned": "Limpou uma lista de contatos",
+  "retro.added": "Adicionou uma retrospectiva",
+  "comment.added": "Deixou um comentário",
+  "asset.added": "Anexou um material",
+  "webhook.dispatched": "Enviou um webhook",
+  "request.created": "Enviou uma solicitação",
+  "request.promoted": "Converteu uma solicitação",
 };
 
 // Activity kinds we hide from the dashboard feed (too noisy)
@@ -158,13 +158,13 @@ function Dashboard() {
       if (cancelled) return;
       if (wsRes.error) {
         console.error("[Dashboard] failed to load workspaces:", wsRes.error);
-        setWsError(wsRes.error.message ?? "Failed to load");
+        setWsError(wsRes.error.message ?? "Falha ao carregar");
       } else {
         setActiveWs((wsRes.data as Workspace[]) ?? []);
       }
       if (actRes.error) {
         console.error("[Dashboard] failed to load activity:", actRes.error);
-        setActError(actRes.error.message ?? "Failed to load");
+        setActError(actRes.error.message ?? "Falha ao carregar");
       } else {
         const acts = (actRes.data as Activity[]) ?? [];
         // Fetch names for the workspaces referenced in the feed so we can
@@ -209,19 +209,19 @@ function Dashboard() {
   return (
     <div className="space-y-10">
       <div className="flex items-start gap-4" data-tour="dashboard-hero">
-        <PageHexBadge hue={88} size={26} icon={<IconHome size={22} />} aria-label="Dashboard" />
+        <PageHexBadge hue={88} size={26} icon={<IconHome size={22} />} aria-label="Painel" />
         <div className="min-w-0">
           <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            {isFirstVisit ? "First visit" : "This week"}
+            {isFirstVisit ? "Primeira visita" : "Esta semana"}
           </div>
           <h1 className="mt-1 font-display text-4xl tracking-tight">
             {isFirstVisit
               ? firstName
                 ? `Welcome, ${firstName}.`
-                : "Welcome."
+                : "Boas-vindas."
               : firstName
                 ? `Welcome back, ${firstName}.`
-                : "Welcome back."}
+                : "Bem-vindo de volta."}
           </h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             {isFirstVisit
@@ -242,9 +242,9 @@ function Dashboard() {
 
       <div>
         <div className="flex items-end justify-between">
-          <h2 className="font-display text-2xl">In flight</h2>
+          <h2 className="font-display text-2xl">Em andamento</h2>
           <Link to="/campaigns" className="text-xs text-muted-foreground hover:text-foreground">
-            All campaigns →
+            Todas as campanhas →
           </Link>
         </div>
         {wsError ? (
@@ -254,10 +254,10 @@ function Dashboard() {
         ) : activeWs.length === 0 ? (
           <div className="mt-4 space-y-4">
             <GlassPanel className="honeycomb-ghost p-6 text-sm text-muted-foreground">
-              Nothing in planning or live right now. Pick a template or load a sample to see a real campaign wired up.
+              Nenhuma campanha em planejamento ou ativa. Escolha um modelo ou carregue um exemplo para começar.
             </GlassPanel>
             <LoadSampleCTA
-              headline="Load a sample campaign"
+              headline="Carregar campanha de exemplo"
               body="Workspace + checklist + budget + KPI, all seeded so you can poke around. Remove it any time."
               compact
             />
@@ -293,14 +293,14 @@ function Dashboard() {
 
       {/* Activity — trimmed + grouped */}
       <div>
-        <h2 className="font-display text-2xl">Recent activity</h2>
+        <h2 className="font-display text-2xl">Atividade recente</h2>
         {actError ? (
           <PanelError className="mt-4" onRetry={() => setReloadKey((k) => k + 1)} />
         ) : recentActivity === null ? (
           <PanelSkeleton className="mt-4" lines={4} />
         ) : recentActivity.length === 0 ? (
           <GlassPanel className="honeycomb-ghost mt-4 p-8 text-sm text-muted-foreground">
-            Nothing yet. Saving a campaign name, list, or UTM will show up here.
+            Ainda não há atividades. Os nomes, listas e UTMs salvos aparecerão aqui.
           </GlassPanel>
 
         ) : (

@@ -30,9 +30,9 @@ type Row =
     };
 
 const TONE = {
-  starts: { text: "text-[oklch(0.82_0.20_155)]", label: "Starts" },
-  ends: { text: "text-[oklch(0.78_0.18_25)]", label: "Ends" },
-  active: { text: "text-primary", label: "Runs" },
+  starts: { text: "text-[oklch(0.82_0.20_155)]", label: "Começa" },
+  ends: { text: "text-[oklch(0.78_0.18_25)]", label: "Termina" },
+  active: { text: "text-primary", label: "Em execução" },
   due: { text: "text-[oklch(0.82_0.17_75)]", label: "Due" },
 } as const;
 
@@ -78,7 +78,7 @@ export function ThisWeekPanel() {
       if (wsRes.error || ckRes.error) {
         const err = wsRes.error ?? ckRes.error;
         console.error("[ThisWeekPanel] failed to load:", err);
-        setError(err?.message ?? "Failed to load");
+        setError(err?.message ?? "Falha ao carregar");
         return;
       }
 
@@ -183,9 +183,9 @@ export function ThisWeekPanel() {
   return (
     <div>
       <div className="flex items-end justify-between">
-        <h2 className="font-display text-2xl">This week</h2>
+        <h2 className="font-display text-2xl">Esta semana</h2>
         <Link to="/calendar" className="text-xs text-muted-foreground hover:text-foreground">
-          See calendar →
+          Ver calendário →
         </Link>
       </div>
       {error ? (
@@ -196,7 +196,7 @@ export function ThisWeekPanel() {
         <GlassPanel className="honeycomb-ghost mt-4 p-8 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             <IconCalendar size={14} />
-            Nothing on the calendar this week.
+            Nenhum evento no calendário nesta semana.
           </span>
         </GlassPanel>
 

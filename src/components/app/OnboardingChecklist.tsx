@@ -22,10 +22,10 @@ type TaskId =
   | "mint_utm";
 
 const TASKS: { id: TaskId; label: string; to: string; focus?: string; hint: string }[] = [
-  { id: "create_workspace", label: "Create your first campaign", to: "/campaigns", hint: "30 sec — name, goal, channel" },
-  { id: "save_campaign_name", label: "Generate a campaign name", to: "/tools", focus: "utm-campaign-name", hint: "AI codenames + tracking tag" },
-  { id: "mint_utm", label: "Mint a UTM link", to: "/tools", focus: "utm", hint: "Copy-ready URL with QR code" },
-  { id: "import_list", label: "Import a contact list", to: "/tools", focus: "campaign-import", hint: "CSV → ready to push to ESP" },
+  { id: "create_workspace", label: "Crie sua primeira campanha", to: "/campaigns", hint: "30 s — nome, objetivo e canal" },
+  { id: "save_campaign_name", label: "Gerar nome de campanha", to: "/tools", focus: "utm-campaign-name", hint: "Nomes com IA + tag de rastreamento" },
+  { id: "mint_utm", label: "Gerar um link UTM", to: "/tools", focus: "utm", hint: "URL pronta para copiar com QR Code" },
+  { id: "import_list", label: "Importar uma lista de contatos", to: "/tools", focus: "campaign-import", hint: "CSV → pronto para enviar" },
 ];
 
 export function OnboardingChecklist({ variant = "auto" }: { variant?: "auto" | "pill" | "full" } = {}) {
@@ -148,10 +148,10 @@ export function OnboardingChecklist({ variant = "auto" }: { variant?: "auto" | "
     if (typeof window === "undefined") return;
     celebratedRef.current = true;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      toast.success("Setup complete — nicely done.", { description: "All five starter steps are checked off." });
+      toast.success("Configuração concluída!", { description: "Todas as cinco etapas iniciais foram concluídas." });
       return;
     }
-    toast.success("Setup complete — nicely done.", { description: "All five starter steps are checked off." });
+    toast.success("Configuração concluída!", { description: "Todas as cinco etapas iniciais foram concluídas." });
     const layer = document.createElement("div");
     layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;";
     document.body.appendChild(layer);
@@ -226,7 +226,7 @@ export function OnboardingChecklist({ variant = "auto" }: { variant?: "auto" | "
         <GlassPanel tier="strong" glow className="readable-glass-surface p-6" data-tour="onboarding-checklist">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Get started</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Primeiros passos</div>
               <h2 className="mt-1 font-display text-xl">
                 {count}/{total} steps · {pct}% there
               </h2>
@@ -236,7 +236,7 @@ export function OnboardingChecklist({ variant = "auto" }: { variant?: "auto" | "
                 onClick={() => window.dispatchEvent(new CustomEvent("lovable:start-tour"))}
                 className="text-xs text-muted-foreground hover:text-foreground"
               >
-                Replay tour
+                Rever tutorial
               </button>
               <button
                 onClick={dismiss}

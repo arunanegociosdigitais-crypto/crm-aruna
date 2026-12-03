@@ -20,9 +20,9 @@ type OrgRole = Database["public"]["Enums"]["org_role"];
 type PendingInvite = { email: string; role: OrgRole };
 
 const SAMPLE_PICKS = [
-  { slug: "product-launch", label: "Product launch", hint: "4 weeks · checklist & budget" },
-  { slug: "webinar", label: "Webinar", hint: "Promo → live → replay" },
-  { slug: "newsletter", label: "Newsletter", hint: "Recurring single send" },
+  { slug: "product-launch", label: "Lançamento de produto", hint: "4 semanas · checklist e orçamento" },
+  { slug: "webinar", label: "Webinar", hint: "Divulgação → ao vivo → gravação" },
+  { slug: "newsletter", label: "Newsletter", hint: "Envio único recorrente" },
 ];
 
 export const Route = createFileRoute("/_app/welcome")({
@@ -90,11 +90,11 @@ function Welcome() {
   const addPending = () => {
     const email = inviteEmail.trim().toLowerCase();
     if (!email || !email.includes("@")) {
-      toast.error("Enter a valid email");
+      toast.error("Informe um e-mail válido");
       return;
     }
     if (pendingInvites.some((p) => p.email === email)) {
-      toast.error("Already added");
+      toast.error("Já adicionado");
       return;
     }
     setPendingInvites((arr) => [...arr, { email, role: inviteRole }]);
@@ -166,11 +166,11 @@ function Welcome() {
       if (sampleSlug) {
         try {
           const res = await instantiate({ data: { slug: sampleSlug } });
-          toast.success("Sample campaign loaded");
+          toast.success("Campanha de exemplo carregada");
           nav({ to: "/campaigns/$id", params: { id: res.id }, replace: true });
           return;
         } catch (e) {
-          toast.error(e instanceof Error ? e.message : "Could not load sample");
+          toast.error(e instanceof Error ? e.message : "Não foi possível carregar o exemplo");
         }
       }
 
@@ -194,7 +194,7 @@ function Welcome() {
             onClick={() => finish(true)}
             className="text-xs text-muted-foreground hover:text-foreground"
           >
-            Skip setup →
+            Pular configuração →
           </button>
         </div>
 
@@ -223,7 +223,7 @@ function Welcome() {
             >
               {step === 1 && (
                 <GlassPanel tier="strong" className="p-6 md:p-8">
-                  <h1 className="font-display text-3xl">What do you market?</h1>
+                  <h1 className="font-display text-3xl">O que você comercializa?</h1>
                   <p className="mt-2 text-sm text-muted-foreground">
                     We'll tune the defaults so naming and tagging feel native.
                   </p>
@@ -251,7 +251,7 @@ function Welcome() {
 
               {step === 2 && (
                 <GlassPanel tier="strong" className="p-6 md:p-8">
-                  <h1 className="font-display text-3xl">Pick your channels.</h1>
+                  <h1 className="font-display text-3xl">Escolha seus canais.</h1>
                   <p className="mt-2 text-sm text-muted-foreground">
                     These pre-fill every campaign, UTM, and audience field. Add or
                     remove later in Settings.
@@ -282,9 +282,9 @@ function Welcome() {
 
               {step === 3 && (
                 <GlassPanel tier="strong" className="p-6 md:p-8">
-                  <h1 className="font-display text-3xl">Invite teammates.</h1>
+                  <h1 className="font-display text-3xl">Convide sua equipe.</h1>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Add anyone who'll work in this workspace. They'll get a private link to join with the role you choose.
+                    Adicione quem trabalhará neste espaço. Cada pessoa receberá um link privado com a função escolhida.
                   </p>
 
                   <div className="mt-6 flex flex-col gap-2 sm:flex-row">
@@ -306,15 +306,15 @@ function Welcome() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="member">Member</SelectItem>
-                        <SelectItem value="admin">Admin</SelectItem>
+                        <SelectItem value="member">Membro</SelectItem>
+                        <SelectItem value="admin">Administrador</SelectItem>
                       </SelectContent>
                     </Select>
                     <button
                       onClick={addPending}
                       className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-glass-border bg-glass/40 px-4 py-3 text-sm hover:bg-glass-strong"
                     >
-                      <IconPlus size={14} /> Add
+                      <IconPlus size={14} /> Adicionar
                     </button>
                   </div>
 
@@ -341,14 +341,14 @@ function Welcome() {
                   )}
 
                   <p className="mt-4 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                    <IconCopy size={11} /> We'll copy the first invite link to your clipboard so you can share it right away.
+                    <IconCopy size={11} /> Copiaremos o primeiro link de convite para você compartilhar.
                   </p>
                 </GlassPanel>
               )}
 
               {step === 4 && (
                 <GlassPanel tier="strong" className="p-6 md:p-8">
-                  <h1 className="font-display text-3xl">Want a sample campaign?</h1>
+                  <h1 className="font-display text-3xl">Deseja uma campanha de exemplo?</h1>
                   <p className="mt-2 text-sm text-muted-foreground">
                     We'll seed a workspace with a goal, checklist, budget, and KPI so the app isn't a blank slate. Delete it any time — sample campaigns are clearly badged.
                   </p>
@@ -380,7 +380,7 @@ function Welcome() {
                       sampleSlug === null ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    {sampleSlug === null ? "Starting empty" : "No thanks, start empty"}
+                    {sampleSlug === null ? "Começar do zero" : "Não, começar do zero"}
                   </button>
                 </GlassPanel>
               )}
@@ -402,7 +402,7 @@ function Welcome() {
               disabled={(step === 1 && !industry) || (step === 2 && picked.length === 0)}
               className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
             >
-              Continue <IconArrowRight size={14} />
+              Continuar <IconArrowRight size={14} />
             </button>
           ) : (
             <button
@@ -410,7 +410,7 @@ function Welcome() {
               disabled={saving}
               className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
             >
-              {saving ? "Setting up…" : sampleSlug ? "Load sample & enter" : `Enter ${BRAND.name}`} <IconArrowRight size={14} />
+              {saving ? "Configurando…" : sampleSlug ? "Carregar exemplo e entrar" : `Entrar na ${BRAND.name}`} <IconArrowRight size={14} />
             </button>
           )}
         </div>

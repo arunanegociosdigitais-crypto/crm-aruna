@@ -72,7 +72,7 @@ export function UserMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          aria-label="Account menu"
+          aria-label="Menu da conta"
           className="group inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass/50 py-1 pl-1 pr-3 text-xs text-muted-foreground backdrop-blur-xl transition hover:border-primary/30 hover:text-foreground"
         >
           <span
@@ -99,7 +99,7 @@ export function UserMenu() {
         <DropdownMenuItem asChild className="cursor-pointer">
           <Link to="/settings" className="flex items-center gap-2">
             <IconSettings size={14} />
-            <span>Settings</span>
+            <span>Configurações</span>
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -112,7 +112,7 @@ export function UserMenu() {
           className="cursor-pointer text-destructive focus:text-destructive"
         >
           <IconLogout size={14} />
-          <span>Sign out</span>
+          <span>Sair</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
