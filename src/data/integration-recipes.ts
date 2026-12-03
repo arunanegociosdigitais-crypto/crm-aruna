@@ -29,13 +29,13 @@ export type IntegrationRecipe = {
 };
 
 export const INTEGRATION_CATEGORIES: { id: IntegrationCategory; label: string }[] = [
-  { id: "crm", label: "CRM" },
-  { id: "analytics", label: "Analytics" },
-  { id: "email", label: "Email" },
-  { id: "ads", label: "Ads" },
-  { id: "comms", label: "Comms" },
-  { id: "storage", label: "Storage" },
-  { id: "events", label: "Events" },
+  { id: "crm", label: "Gestão de clientes" },
+  { id: "analytics", label: "Análises" },
+  { id: "email", label: "E-mail" },
+  { id: "ads", label: "Anúncios" },
+  { id: "comms", label: "Comunicação" },
+  { id: "storage", label: "Armazenamento" },
+  { id: "events", label: "Eventos" },
 ];
 
 export const INTEGRATION_RECIPES: IntegrationRecipe[] = [
@@ -63,21 +63,21 @@ Build:
 Follow the existing TanStack server-fn pattern in src/lib/*.functions.ts and protect every fn with requireSupabaseAuth.`,
     steps: [
       {
-        title: "Connect the HubSpot connector in Lovable",
-        body: "In your remix, open Connectors → Add → HubSpot. Sign in with the account that owns your marketing portal.",
+        title: "Conecte o HubSpot no Lovable",
+        body: "Na cópia do projeto, abra Conectores → Adicionar → HubSpot. Entre com a conta proprietária do portal de marketing.",
         link: { label: "Lovable Connectors", href: "https://docs.lovable.dev/integrations" },
       },
       {
-        title: "Confirm scopes",
-        body: "Marketing Hub Pro/Enterprise required for campaigns. Make sure these scopes are granted: crm.objects.contacts.read, crm.lists.write, marketing-email, marketing.campaigns.read.",
+        title: "Confirme as permissões",
+        body: "O Marketing Hub Pro ou Enterprise é necessário para campanhas. Conceda as permissões crm.objects.contacts.read, crm.lists.write, marketing-email e marketing.campaigns.read.",
       },
       {
-        title: "Paste the prompt above into Lovable",
-        body: "Open chat, paste the prompt, and let it scaffold the server fns + UI. Review the migration before approving.",
+        title: "Cole as instruções acima no Lovable",
+        body: "Abra o chat, cole as instruções e revise a migração antes de aprovar a criação das funções e da interface.",
       },
       {
-        title: "Verify",
-        body: "Open any workspace → CampaignPerformance card should populate within ~30s.",
+        title: "Verifique",
+        body: "Abra um espaço de trabalho. O cartão de desempenho deverá carregar em cerca de 30 segundos.",
       },
     ],
     builds: [
@@ -110,17 +110,17 @@ Build:
 3. Show a "Last synced 4m ago" chip on the Results header.`,
     steps: [
       {
-        title: "Create a GA4 service account",
-        body: "Google Cloud Console → IAM → Service Accounts → Create. Grant the JSON to your GA4 property as a Viewer (Admin → Account access management).",
+        title: "Crie uma conta de serviço GA4",
+        body: "Google Cloud Console → IAM → Contas de serviço → Criar. Conceda acesso de visualização à propriedade GA4.",
         link: { label: "GA4 Data API quickstart", href: "https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart-client-libraries" },
       },
       {
-        title: "Add secrets in Lovable",
-        body: "Add GA4_SERVICE_ACCOUNT_JSON (paste the JSON) and GA4_PROPERTY_ID (e.g. 123456789).",
+        title: "Adicione os segredos no Lovable",
+        body: "Adicione GA4_SERVICE_ACCOUNT_JSON (cole o JSON) e GA4_PROPERTY_ID (ex.: 123456789).",
       },
       {
-        title: "Paste the prompt above into Lovable",
-        body: "Lovable will scaffold the server fn, button, and cron route.",
+        title: "Cole as instruções acima no Lovable",
+        body: "O Lovable cria a função de servidor, botão e rota agendada.",
       },
     ],
     builds: [
@@ -142,12 +142,12 @@ Build:
 Build a server fn \`plausible_sync_workspace\` that calls https://plausible.io/api/v2/query with filters on each saved UTM tag and upserts into workspace_kpis. Add a "Sync from Plausible" button on Results.`,
     steps: [
       {
-        title: "Create an API key",
-        body: "Plausible → Account Settings → API Keys → New Key (with Stats API access).",
+        title: "Crie uma chave API",
+        body: "Plausible → Configurações da conta → Chaves API → Nova chave com acesso à Stats API.",
         link: { label: "Plausible Stats API", href: "https://plausible.io/docs/stats-api" },
       },
-      { title: "Add secrets", body: "Add PLAUSIBLE_SITE_ID and PLAUSIBLE_API_KEY in Lovable settings." },
-      { title: "Paste the prompt", body: "Lovable will scaffold the server fn and the sync button." },
+      { title: "Adicione os segredos", body: "Adicione PLAUSIBLE_SITE_ID e PLAUSIBLE_API_KEY nas configurações do Lovable." },
+      { title: "Cole as instruções", body: "O Lovable cria a função de servidor e o botão de sincronização." },
     ],
     builds: ["Server fn: plausible_sync_workspace", "UI: Sync button on Results"],
   },
@@ -171,13 +171,13 @@ Webhook URL is already supported via /connectors. Build:
 3. A "Test message" button next to each Slack connector card.`,
     steps: [
       {
-        title: "Create a Slack incoming webhook",
-        body: "https://api.slack.com/apps → Create App → Incoming Webhooks → Add → choose channel.",
+        title: "Crie um webhook de entrada no Slack",
+        body: "https://api.slack.com/apps → Criar aplicativo → Incoming Webhooks → Adicionar → escolha o canal.",
         link: { label: "Slack Incoming Webhooks", href: "https://api.slack.com/messaging/webhooks" },
       },
       {
-        title: "Paste the URL into Connectors",
-        body: "Open /connectors → Slack → paste the hooks.slack.com URL. That's it — events will fire.",
+        title: "Cole a URL em Conectores",
+        body: "Abra /connectors → Slack → cole a URL hooks.slack.com. Os eventos serão encaminhados.",
       },
     ],
     builds: ["Already wired via webhook_subscriptions — just paste a URL"],
@@ -197,12 +197,12 @@ Store MAILCHIMP_API_KEY (the key already encodes the data center, e.g. xxx-us21)
 Build a server fn \`mailchimp_push_list(list_id)\` that batches contacts (500/req) into POST /3.0/lists/{audience_id}, tagging each with the source_attribution. Add a "Push to Mailchimp" dropdown on the List Cleaner detail view.`,
     steps: [
       {
-        title: "Create an API key",
-        body: "Mailchimp → Account → Extras → API keys → Create.",
+        title: "Crie uma chave API",
+        body: "Mailchimp → Conta → Extras → Chaves API → Criar.",
         link: { label: "Mailchimp Marketing API", href: "https://mailchimp.com/developer/marketing/api/" },
       },
-      { title: "Add secret", body: "Add MAILCHIMP_API_KEY in Lovable settings." },
-      { title: "Paste the prompt", body: "Lovable adds the push button + server fn." },
+      { title: "Adicione o segredo", body: "Adicione MAILCHIMP_API_KEY nas configurações do Lovable." },
+      { title: "Cole as instruções", body: "O Lovable adiciona o botão de envio e a função de servidor." },
     ],
     builds: ["Server fn: mailchimp_push_list", "UI: Push dropdown on List Cleaner"],
   },
@@ -219,11 +219,11 @@ Build a server fn \`mailchimp_push_list(list_id)\` that batches contacts (500/re
 This is already supported — connect via /connectors → Google Sheets → paste the Apps Script Web App URL.`,
     steps: [
       {
-        title: "Create the Apps Script",
-        body: 'In any Sheet → Extensions → Apps Script → paste a doPost(e) handler that appends e.postData.contents to the active sheet → Deploy → Web app → Execute as: Me, Access: Anyone.',
+        title: "Crie o Apps Script",
+        body: "Em uma planilha, abra Extensões → Apps Script. Cole um manipulador doPost(e) que acrescente e.postData.contents à planilha ativa. Publique como aplicativo web, com execução como você e acesso conforme a integração.",
         link: { label: "Apps Script Web Apps", href: "https://developers.google.com/apps-script/guides/web" },
       },
-      { title: "Connect", body: "/connectors → Google Sheets → paste the script.google.com URL." },
+      { title: "Conecte", body: "/connectors → Google Sheets → cole a URL script.google.com." },
     ],
     builds: ["Already wired via webhook_subscriptions"],
   },
@@ -242,15 +242,15 @@ Store NOTION_TOKEN (internal integration secret) and NOTION_DATABASE_ID.
 Build a server fn \`notion_sync_workspace(workspace_id)\` that upserts a page in the database with properties: Name, Status, Goal, Owner, Channel. Trigger on every workspace update.`,
     steps: [
       {
-        title: "Create a Notion integration",
-        body: "https://www.notion.so/my-integrations → New integration → copy the Internal Integration Secret.",
+        title: "Crie uma integração Notion",
+        body: "https://www.notion.so/my-integrations → Nova integração → copie o segredo interno.",
         link: { label: "Notion API", href: "https://developers.notion.com/" },
       },
       {
-        title: "Share the database with the integration",
-        body: "Open the target database → ⋯ menu → Add connections → pick your integration. Copy the database ID from the URL.",
+        title: "Compartilhe o banco com a integração",
+        body: "Abra o banco de destino → menu ⋯ → Adicionar conexões → selecione a integração. Copie o ID do banco na URL.",
       },
-      { title: "Add secrets + paste prompt", body: "Add NOTION_TOKEN, NOTION_DATABASE_ID, then run the prompt." },
+      { title: "Adicione os segredos e cole as instruções", body: "Adicione NOTION_TOKEN e NOTION_DATABASE_ID, depois execute as instruções." },
     ],
     builds: ["Server fn: notion_sync_workspace", "Trigger on workspace UPDATE"],
   },
@@ -272,12 +272,12 @@ Build:
 3. Cron at /api/public/cron/meta-spend running daily.`,
     steps: [
       {
-        title: "Get a long-lived token",
-        body: "developers.facebook.com → your app → Tools → Graph API Explorer → exchange short-lived for 60-day token.",
+        title: "Obtenha um token de longa duração",
+        body: "developers.facebook.com → aplicativo → Ferramentas → Graph API Explorer → troque o token curto por um de 60 dias.",
         link: { label: "Marketing API", href: "https://developers.facebook.com/docs/marketing-apis" },
       },
-      { title: "Add secrets", body: "META_ACCESS_TOKEN, META_AD_ACCOUNT_ID (e.g. act_1234567890)." },
-      { title: "Paste the prompt", body: "Lovable adds the cron + matching logic." },
+      { title: "Adicione os segredos", body: "META_ACCESS_TOKEN, META_AD_ACCOUNT_ID (ex.: act_1234567890)." },
+      { title: "Cole as instruções", body: "O Lovable adiciona a rotina agendada e a lógica de correspondência." },
     ],
     builds: ["Server fn: meta_pull_spend", "Cron: /api/public/cron/meta-spend"],
   },
@@ -296,12 +296,12 @@ Store GOOGLE_ADS_DEVELOPER_TOKEN, GOOGLE_ADS_CUSTOMER_ID, plus GOOGLE_ADS_REFRES
 Build a server fn \`google_ads_pull_spend\` querying the GAQL endpoint for campaign.name + metrics.cost_micros + metrics.clicks. Match campaign name to workspace_budget_lines.label and upsert actuals + workspace_kpis.`,
     steps: [
       {
-        title: "Apply for Google Ads API access",
-        body: "ads.google.com → Tools → API Center → request a developer token (basic access is enough for one account).",
+        title: "Solicite acesso à API Google Ads",
+        body: "ads.google.com → Ferramentas → Central de API → solicite um token de desenvolvedor (o acesso básico basta para uma conta).",
         link: { label: "Google Ads API", href: "https://developers.google.com/google-ads/api/docs/start" },
       },
-      { title: "Add secrets", body: "Developer token + customer ID + OAuth refresh token." },
-      { title: "Paste the prompt", body: "Lovable wires the GAQL query + cron." },
+      { title: "Adicione os segredos", body: "Token de desenvolvedor, ID do cliente e token de renovação OAuth." },
+      { title: "Cole as instruções", body: "O Lovable configura a consulta GAQL e a rotina agendada." },
     ],
     builds: ["Server fn: google_ads_pull_spend", "Cron: /api/public/cron/google-ads-spend"],
   },
@@ -321,12 +321,12 @@ Build a server route at /api/public/segment/webhook that:
 3. Inserts into funnel_events with source = event.context.campaign.source.`,
     steps: [
       {
-        title: "Add a Segment webhook destination",
-        body: "Segment → Destinations → Add → Webhooks → URL: https://<your-app>/api/public/segment/webhook → Shared Secret.",
+        title: "Adicione um destino de webhook do Segment",
+        body: "Segment → Destinos → Adicionar → Webhooks → URL: https://<seu-app>/api/public/segment/webhook → Segredo compartilhado.",
         link: { label: "Segment webhooks", href: "https://segment.com/docs/connections/destinations/catalog/webhooks/" },
       },
-      { title: "Add SEGMENT_SHARED_SECRET secret", body: "Same value you set in Segment." },
-      { title: "Paste the prompt", body: "Lovable scaffolds the receiver + signature check." },
+      { title: "Adicione o segredo SEGMENT_SHARED_SECRET", body: "Use o mesmo valor definido no Segment." },
+      { title: "Cole as instruções", body: "O Lovable cria o receptor e a verificação da assinatura." },
     ],
     builds: ["Route: /api/public/segment/webhook", "Stage mapping in user_preferences"],
   },
@@ -341,11 +341,11 @@ Build a server route at /api/public/segment/webhook that:
     prompt: "Already supported — open /connectors → Custom webhook and paste your Zapier/Make trigger URL.",
     steps: [
       {
-        title: "Create a Zap / Scenario",
-        body: 'Trigger: "Webhooks → Catch Hook". Copy the URL.',
+        title: "Crie um Zap ou cenário",
+        body: "Gatilho: Webhooks → Catch Hook. Copie a URL.",
         link: { label: "Zapier Webhooks", href: "https://zapier.com/apps/webhook/integrations" },
       },
-      { title: "Paste into Connectors", body: "/connectors → Custom webhook → paste the URL." },
+      { title: "Cole em Conectores", body: "/connectors → Webhook personalizado → cole a URL." },
     ],
     builds: ["Already wired"],
   },
