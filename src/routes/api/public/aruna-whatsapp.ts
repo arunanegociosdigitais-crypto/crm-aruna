@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { timingSafeEqual } from "node:crypto";
+import { normalizeEvolution } from "@/lib/aruna-evolution-events";
 import { eventSchema } from "@/lib/aruna-whatsapp";
 export const Route = createFileRoute("/api/public/aruna-whatsapp")({
   server: { handlers: {
@@ -35,7 +36,10 @@ export const Route = createFileRoute("/api/public/aruna-whatsapp")({
       } catch {
         return Response.json({ ok: false, error: "JSON inválido" }, { status: 400 });
       }
-      const parsed = eventSchema.safeParse(input);
+      const instance = process.env.ARUNA_EVOLUTION_INSTANCE;
+      const normalized = instance ? normalizeEvolution(input, instance) : input;
+      if (normalized === null) return Response.json({ok:true,ignored:true});
+      const parsed = eventSchema.safeParse(normalized);
       if (!parsed.success) return Response.json({ ok: false, error: "Evento inválido" }, { status: 422 });
       const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
       const { error } = await sb.from("aruna_whatsapp_events").upsert({ ...parsed.data, org_id: orgId }, { onConflict: "org_id,event_id", ignoreDuplicates: true });

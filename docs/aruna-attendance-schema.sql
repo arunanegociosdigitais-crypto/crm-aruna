@@ -29,7 +29,7 @@ begin
   contact_name=coalesce(nullif(excluded.contact_name,''),aruna_attendance_queue.contact_name),
   phone=coalesce(excluded.phone,aruna_attendance_queue.phone),
   last_message_at=greatest(excluded.last_message_at,aruna_attendance_queue.last_message_at),
-  ready_at=greatest(excluded.ready_at,aruna_attendance_queue.ready_at),
+  ready_at=case when excluded.last_message_at>=aruna_attendance_queue.last_message_at then excluded.ready_at else aruna_attendance_queue.ready_at end,
   message_count=aruna_attendance_queue.message_count+1;
  elsif new.details->>'sender'='human' and coalesce(prefs->>'humanTakeover','true')='true' then
   insert into public.aruna_attendance_queue(org_id,conversation_id,contact_name,phone,last_message_at,ready_at,message_count,paused_until)

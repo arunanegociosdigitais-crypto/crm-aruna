@@ -61,7 +61,7 @@ import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/em
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as ApiPublicCronDailyDigestRouteImport } from './routes/api/public/cron/daily-digest'
 import { Route as ApiPublicArunaWhatsappRouteImport } from './routes/api/public/aruna-whatsapp'
-import { Route as ApiPublicArunaWhatsappPairingRouteImport } from './routes/api/public/aruna-whatsapp-pairing-pairing'
+import { Route as ApiPublicArunaWhatsappPairingRouteImport } from './routes/api/public/aruna-whatsapp-pairing'
 import { Route as ApiPublicCronClusterRetrosRouteImport } from './routes/api/public/cron/cluster-retros'
 
 const UnsubscribeRoute = UnsubscribeRouteImport.update({
@@ -331,8 +331,8 @@ const ApiPublicArunaWhatsappRoute =
   } as any)
 const ApiPublicArunaWhatsappPairingRoute =
   ApiPublicArunaWhatsappPairingRouteImport.update({
-    id: '/api/public/aruna-whatsapp-pairing-pairing',
-    path: '/api/public/aruna-whatsapp-pairing-pairing',
+    id: '/api/public/aruna-whatsapp-pairing',
+    path: '/api/public/aruna-whatsapp-pairing',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicCronClusterRetrosRoute =
@@ -390,7 +390,7 @@ export interface FileRoutesByFullPath {
   '/api/public/cron/cluster-retros': typeof ApiPublicCronClusterRetrosRoute
   '/api/public/cron/daily-digest': typeof ApiPublicCronDailyDigestRoute
   '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
-  '/api/public/aruna-whatsapp-pairing-pairing': typeof ApiPublicArunaWhatsappPairingRoute
+  '/api/public/aruna-whatsapp-pairing': typeof ApiPublicArunaWhatsappPairingRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -445,7 +445,7 @@ export interface FileRoutesByTo {
   '/api/public/cron/cluster-retros': typeof ApiPublicCronClusterRetrosRoute
   '/api/public/cron/daily-digest': typeof ApiPublicCronDailyDigestRoute
   '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
-  '/api/public/aruna-whatsapp-pairing-pairing': typeof ApiPublicArunaWhatsappPairingRoute
+  '/api/public/aruna-whatsapp-pairing': typeof ApiPublicArunaWhatsappPairingRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -502,7 +502,7 @@ export interface FileRoutesById {
   '/api/public/cron/cluster-retros': typeof ApiPublicCronClusterRetrosRoute
   '/api/public/cron/daily-digest': typeof ApiPublicCronDailyDigestRoute
   '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
-  '/api/public/aruna-whatsapp-pairing-pairing': typeof ApiPublicArunaWhatsappPairingRoute
+  '/api/public/aruna-whatsapp-pairing': typeof ApiPublicArunaWhatsappPairingRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -559,7 +559,7 @@ export interface FileRouteTypes {
     | '/api/public/cron/cluster-retros'
     | '/api/public/cron/daily-digest'
     | '/api/public/aruna-whatsapp'
-    | '/api/public/aruna-whatsapp-pairing-pairing'
+    | '/api/public/aruna-whatsapp-pairing'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -614,7 +614,7 @@ export interface FileRouteTypes {
     | '/api/public/cron/cluster-retros'
     | '/api/public/cron/daily-digest'
     | '/api/public/aruna-whatsapp'
-    | '/api/public/aruna-whatsapp-pairing-pairing'
+    | '/api/public/aruna-whatsapp-pairing'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -670,7 +670,7 @@ export interface FileRouteTypes {
     | '/api/public/cron/cluster-retros'
     | '/api/public/cron/daily-digest'
     | '/api/public/aruna-whatsapp'
-    | '/api/public/aruna-whatsapp-pairing-pairing'
+    | '/api/public/aruna-whatsapp-pairing'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -1071,10 +1071,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicArunaWhatsappRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/aruna-whatsapp-pairing-pairing': {
-      id: '/api/public/aruna-whatsapp-pairing-pairing'
-      path: '/api/public/aruna-whatsapp-pairing-pairing'
-      fullPath: '/api/public/aruna-whatsapp-pairing-pairing'
+    '/api/public/aruna-whatsapp-pairing': {
+      id: '/api/public/aruna-whatsapp-pairing'
+      path: '/api/public/aruna-whatsapp-pairing'
+      fullPath: '/api/public/aruna-whatsapp-pairing'
       preLoaderRoute: typeof ApiPublicArunaWhatsappPairingRouteImport
       parentRoute: typeof rootRouteImport
     }
