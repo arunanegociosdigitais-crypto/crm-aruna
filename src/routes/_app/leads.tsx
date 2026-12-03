@@ -69,11 +69,11 @@ type SortKey =
   | "stage_asc";
 
 const STAGES: { id: string; label: string; hex: string }[] = [
-  { id: "lead", label: "Leads", hex: "oklch(0.78 0.15 200)" },
+  { id: "lead", label: "Contatos", hex: "oklch(0.78 0.15 200)" },
   { id: "mql", label: "MQL", hex: "oklch(0.74 0.17 250)" },
   { id: "sql", label: "SQL", hex: "oklch(0.7 0.2 290)" },
-  { id: "opp", label: "Opps", hex: "oklch(0.7 0.2 330)" },
-  { id: "won", label: "Won", hex: "oklch(0.78 0.18 145)" },
+  { id: "opp", label: "Oportunidades", hex: "oklch(0.7 0.2 330)" },
+  { id: "won", label: "Ganhos", hex: "oklch(0.78 0.18 145)" },
 ];
 
 const STAGE_BY_ID = Object.fromEntries(STAGES.map((s) => [s.id, s]));
@@ -280,9 +280,9 @@ function LeadsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-start gap-4">
-          <PageHexBadge hue={200} size={26} icon={<IconFunnel size={22} />} aria-label="Leads" />
+          <PageHexBadge hue={200} size={26} icon={<IconFunnel size={22} />} aria-label="Contatos" />
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Pipeline</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Funil</div>
             <h1 className="mt-1 font-display text-4xl tracking-tight">
               Leads &amp; contacts
 
@@ -304,7 +304,7 @@ function LeadsPage() {
             onClick={() => setCreating(true)}
             className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-90"
           >
-            <IconPlus size={14} /> New lead
+            <IconPlus size={14} /> Novo contato
           </button>
         </div>
       </div>
@@ -329,7 +329,7 @@ function LeadsPage() {
       <GlassPanel className="p-3">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           <Input
-            placeholder="Search name, email, company…"
+            placeholder="Buscar nome, e-mail, empresa…"
             value={q}
             onChange={(e) => setSearch({ q: e.target.value })}
             className="h-9"
@@ -339,10 +339,10 @@ function LeadsPage() {
             onValueChange={(v) => setSearch({ source: v })}
           >
             <SelectTrigger className="h-9">
-              <SelectValue placeholder="Source" />
+              <SelectValue placeholder="Origem" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="__all__">All sources</SelectItem>
+              <SelectItem value="__all__">Todas as origens</SelectItem>
               {sources.map((s) => (
                 <SelectItem key={s} value={s}>
                   {s}
@@ -355,10 +355,10 @@ function LeadsPage() {
             onValueChange={(v) => setSearch({ channel: v })}
           >
             <SelectTrigger className="h-9">
-              <SelectValue placeholder="Channel" />
+              <SelectValue placeholder="Canal" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="__all__">All channels</SelectItem>
+              <SelectItem value="__all__">Todos os canais</SelectItem>
               {channels.map((c) => (
                 <SelectItem key={c} value={c}>
                   {c}
@@ -371,14 +371,14 @@ function LeadsPage() {
             onValueChange={(v) => setSearch({ sort: v as SortKey })}
           >
             <SelectTrigger className="h-9">
-              <SelectValue placeholder="Sort" />
+              <SelectValue placeholder="Ordenar" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="activity_desc">Newest activity</SelectItem>
-              <SelectItem value="activity_asc">Oldest activity</SelectItem>
-              <SelectItem value="name_asc">Name A→Z</SelectItem>
-              <SelectItem value="name_desc">Name Z→A</SelectItem>
-              <SelectItem value="stage_asc">Grouped by stage</SelectItem>
+              <SelectItem value="activity_desc">Atividade mais recente</SelectItem>
+              <SelectItem value="activity_asc">Atividade mais antiga</SelectItem>
+              <SelectItem value="name_asc">Nome A→Z</SelectItem>
+              <SelectItem value="name_desc">Nome Z→A</SelectItem>
+              <SelectItem value="stage_asc">Agrupado por etapa</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -419,11 +419,11 @@ function LeadsPage() {
       ) : (
         <GlassPanel className="overflow-hidden p-0">
           <div className="grid grid-cols-[1.6fr_1.2fr_0.9fr_0.8fr_0.7fr] gap-3 border-b border-glass-border/60 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            <div>Name</div>
-            <div className="hidden sm:block">Company</div>
-            <div className="hidden md:block">Source</div>
-            <div>Stage</div>
-            <div className="text-right">Activity</div>
+            <div>Nome</div>
+            <div className="hidden sm:block">Empresa</div>
+            <div className="hidden md:block">Origem</div>
+            <div>Etapa</div>
+            <div className="text-right">Atividade</div>
           </div>
           <ul className="divide-y divide-glass-border/40">
             {rows.map((c) => {
@@ -505,14 +505,14 @@ function LeadsPage() {
       >
         <AlertDialogContent className="border-glass-border bg-background/95 backdrop-blur-xl">
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete this lead?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir este contato?</AlertDialogTitle>
             <AlertDialogDescription>
               {pendingDelete?.full_name} will be removed from your contacts. This
               can't be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
                 if (!pendingDelete) return;
@@ -524,13 +524,13 @@ function LeadsPage() {
                   toast.error(error.message);
                   return;
                 }
-                toast.success("Lead deleted");
+                toast.success("Contato excluído");
                 setPendingDelete(null);
                 reload();
               }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              Excluir
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -657,17 +657,17 @@ function ContactDetailDialog({
               </DialogHeader>
 
               <dl className="divide-y divide-glass-border/40 border-y border-glass-border/40">
-                <DetailRow label="Email" value={contact.email} mono />
-                <DetailRow label="Company" value={contact.company} />
-                <DetailRow label="Title" value={contact.title} />
-                <DetailRow label="Source" value={contact.source} />
-                <DetailRow label="Channel" value={contact.channel} />
+                <DetailRow label="E-mail" value={contact.email} mono />
+                <DetailRow label="Empresa" value={contact.company} />
+                <DetailRow label="Cargo" value={contact.title} />
+                <DetailRow label="Origem" value={contact.source} />
+                <DetailRow label="Canal" value={contact.channel} />
                 <DetailRow
-                  label="Last activity"
+                  label="Última atividade"
                   value={formatDateLong(contact.last_activity_on)}
                 />
                 <DetailRow
-                  label="Added"
+                  label="Adicionado"
                   value={formatDateLong(contact.created_at)}
                 />
               </dl>
@@ -675,7 +675,7 @@ function ContactDetailDialog({
               {contact.notes && (
                 <div className="mt-4 rounded-lg border border-glass-border bg-glass/30 p-3 text-sm text-foreground/80">
                   <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    Notes
+                    Observações
                   </div>
                   <p className="whitespace-pre-wrap leading-relaxed">
                     {contact.notes}
@@ -688,20 +688,20 @@ function ContactDetailDialog({
                   onClick={() => onDelete(contact)}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-glass-border bg-glass/30 px-3 py-1.5 text-xs text-destructive transition-colors hover:bg-destructive/10"
                 >
-                  <IconTrash size={12} /> Delete
+                  <IconTrash size={12} /> Excluir
                 </button>
                 <button
                   onClick={() => onEdit(contact)}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-glass-border bg-glass/30 px-3 py-1.5 text-xs text-foreground/85 transition-colors hover:text-foreground"
                 >
-                  <IconEdit size={12} /> Edit
+                  <IconEdit size={12} /> Editar
                 </button>
                 {contact.email && (
                   <a
                     href={`mailto:${contact.email}`}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-90"
                   >
-                    Email <IconArrowRight className="h-3 w-3" />
+                    E-mail <IconArrowRight className="h-3 w-3" />
                   </a>
                 )}
               </div>
@@ -749,7 +749,7 @@ function StageTabBar({
 }) {
   const total = STAGES.reduce((sum, s) => sum + (counts[s.id] ?? 0), 0);
   const tabs: { id: string; label: string; hex?: string; count: number }[] = [
-    { id: "__all__", label: "All", count: total },
+    { id: "__all__", label: "Todos", count: total },
     ...STAGES.map((s) => ({
       id: s.id,
       label: s.label,
@@ -822,12 +822,12 @@ function EmptyLeadsState({
     <GlassPanel className="relative overflow-hidden p-10 text-center">
       <div className="mx-auto max-w-md space-y-3">
         <h2 className="font-display text-xl">
-          {hasFilter ? "No matching contacts" : "No contacts yet"}
+          {hasFilter ? "Nenhum contato encontrado" : "Nenhum contato ainda"}
         </h2>
         <p className="text-sm text-muted-foreground">
           {hasFilter
-            ? "Try widening the filters above — your data is just hiding behind a narrow view."
-            : "Once leads start flowing through your funnel, every person will show up here."}
+            ? "Amplie os filtros acima para encontrar mais contatos."
+            : "Quando os contatos entrarem no funil, aparecerão aqui."}
         </p>
         <div className="flex justify-center gap-2 pt-1">
           {hasFilter && (
@@ -908,11 +908,11 @@ function ContactFormDialog({
 
   const submit = async () => {
     if (!form.full_name.trim()) {
-      toast.error("Name is required");
+      toast.error("O nome é obrigatório");
       return;
     }
     if (!orgId || !userId) {
-      toast.error("Workspace not ready");
+      toast.error("Espaço de trabalho indisponível");
       return;
     }
     setSaving(true);
@@ -937,7 +937,7 @@ function ContactFormDialog({
       toast.error(error.message);
       return;
     }
-    toast.success(isEdit ? "Lead updated" : "Lead added");
+    toast.success(isEdit ? "Contato atualizado" : "Contato adicionado");
     onSaved();
   };
 
@@ -946,24 +946,24 @@ function ContactFormDialog({
       <DialogContent className="max-w-lg border-glass-border bg-background/95 backdrop-blur-xl">
         <DialogHeader>
           <DialogTitle className="font-display text-lg">
-            {isEdit ? "Edit lead" : "New lead"}
+            {isEdit ? "Editar contato" : "Novo contato"}
           </DialogTitle>
           <DialogDescription className="text-xs">
             {isEdit
               ? "Update this contact's information."
-              : "Add a contact to your funnel."}
+              : "Adicione um contato ao seu funil."}
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-2 gap-3">
           <div className="col-span-2 space-y-1">
-            <Label className="text-xs text-muted-foreground">Full name *</Label>
+            <Label className="text-xs text-muted-foreground">Nome completo *</Label>
             <Input
               value={form.full_name}
               onChange={(e) => set("full_name")(e.target.value)}
             />
           </div>
           <div className="col-span-2 space-y-1">
-            <Label className="text-xs text-muted-foreground">Email</Label>
+            <Label className="text-xs text-muted-foreground">E-mail</Label>
             <Input
               type="email"
               value={form.email}
@@ -971,21 +971,21 @@ function ContactFormDialog({
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Company</Label>
+            <Label className="text-xs text-muted-foreground">Empresa</Label>
             <Input
               value={form.company}
               onChange={(e) => set("company")(e.target.value)}
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Title</Label>
+            <Label className="text-xs text-muted-foreground">Cargo</Label>
             <Input
               value={form.title}
               onChange={(e) => set("title")(e.target.value)}
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Stage</Label>
+            <Label className="text-xs text-muted-foreground">Etapa</Label>
             <Select
               value={form.stage}
               onValueChange={(v) => set("stage")(v)}
@@ -1003,7 +1003,7 @@ function ContactFormDialog({
             </Select>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Last activity</Label>
+            <Label className="text-xs text-muted-foreground">Última atividade</Label>
             <Input
               type="date"
               value={form.last_activity_on}
@@ -1011,7 +1011,7 @@ function ContactFormDialog({
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Source</Label>
+            <Label className="text-xs text-muted-foreground">Origem</Label>
             <Input
               value={form.source}
               onChange={(e) => set("source")(e.target.value)}
@@ -1019,7 +1019,7 @@ function ContactFormDialog({
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Channel</Label>
+            <Label className="text-xs text-muted-foreground">Canal</Label>
             <Input
               value={form.channel}
               onChange={(e) => set("channel")(e.target.value)}
@@ -1027,7 +1027,7 @@ function ContactFormDialog({
             />
           </div>
           <div className="col-span-2 space-y-1">
-            <Label className="text-xs text-muted-foreground">Notes</Label>
+            <Label className="text-xs text-muted-foreground">Observações</Label>
             <Textarea
               rows={3}
               value={form.notes}
@@ -1040,14 +1040,14 @@ function ContactFormDialog({
             onClick={onClose}
             className="rounded-lg border border-glass-border bg-glass/30 px-3 py-1.5 text-xs hover:bg-glass/50"
           >
-            Cancel
+            Cancelar
           </button>
           <button
             onClick={submit}
             disabled={saving}
             className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
           >
-            {saving ? "Saving…" : isEdit ? "Save changes" : "Add lead"}
+            {saving ? "Salvando…" : isEdit ? "Salvar alterações" : "Adicionar contato"}
           </button>
         </DialogFooter>
       </DialogContent>

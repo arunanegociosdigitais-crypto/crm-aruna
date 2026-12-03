@@ -144,9 +144,9 @@ function Settings() {
       {/* header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-start gap-4">
-          <PageHexBadge hue={88} size={26} icon={<IconSettings size={22} />} aria-label="Settings" />
+          <PageHexBadge hue={88} size={26} icon={<IconSettings size={22} />} aria-label="Configurações" />
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Settings</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Configurações</div>
             <h1 className="mt-1 font-display text-4xl tracking-tight">{orgName || "Organization"}</h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
               Organization, teammates, vocabulary, and your account — in one place.
@@ -155,8 +155,8 @@ function Settings() {
         </div>
         {stats && (
           <div className="flex flex-wrap items-center gap-2">
-            <StatChip label="Members" value={String(stats.memberCount)} />
-            <StatChip label="Pending invites" value={String(stats.inviteCount)} muted={stats.inviteCount === 0} />
+            <StatChip label="Membros" value={String(stats.memberCount)} />
+            <StatChip label="Convites pendentes" value={String(stats.inviteCount)} muted={stats.inviteCount === 0} />
             {orgSlug && <StatChip label="Slug" value={orgSlug} mono />}
           </div>
         )}
@@ -165,9 +165,9 @@ function Settings() {
       {/* tabs */}
       <div className="flex flex-wrap gap-1 rounded-2xl border border-glass-border bg-glass/40 p-1">
         {[
-          { id: "organization", label: "Organization", Icon: IconSettings },
-          { id: "team", label: "Team", Icon: IconUsers },
-          { id: "account", label: "Account", Icon: IconLogout },
+          { id: "organization", label: "Organização", Icon: IconSettings },
+          { id: "team", label: "Equipe", Icon: IconUsers },
+          { id: "account", label: "Conta", Icon: IconLogout },
         ].map(({ id, label, Icon }) => {
           const active = tab === id;
           return (
@@ -227,9 +227,9 @@ function OrganizationTab({ summary, orgId }: { summary: Summary | null; orgId: s
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <span className="size-2 animate-pulse rounded-full bg-primary" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Organization vocabulary</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Vocabulário da organização</span>
             </div>
-            <h2 className="font-display text-2xl text-foreground">Vocabulary</h2>
+            <h2 className="font-display text-2xl text-foreground">Vocabulário</h2>
             <p className="max-w-md text-sm text-muted-foreground">
               Standardized taxonomy used across {BRAND.name}. These lists feed Campaign name, the UTM builder, and the Campaign Creator.
             </p>
@@ -244,7 +244,7 @@ function OrganizationTab({ summary, orgId }: { summary: Summary | null; orgId: s
           <VocabColumn
             accent="text-primary"
             Icon={IconCampaign}
-            title="Campaign naming"
+            title="Nomenclatura de campanhas"
             blurb="Channels & audiences"
             focus="utm-campaign-name"
           >
@@ -259,7 +259,7 @@ function OrganizationTab({ summary, orgId }: { summary: Summary | null; orgId: s
           <VocabColumn
             accent="text-emerald-400"
             Icon={IconUtm}
-            title="UTM tracking"
+            title="Rastreamento UTM"
             blurb="Traffic attribution logic"
             focus="utm"
             tinted
@@ -278,7 +278,7 @@ function OrganizationTab({ summary, orgId }: { summary: Summary | null; orgId: s
           <VocabColumn
             accent="text-orange-400"
             Icon={Layers}
-            title="Campaign types"
+            title="Tipos de campanha"
             blurb="Global event taxonomy"
             focus="utm-taxonomy"
           >
@@ -310,12 +310,12 @@ function OrganizationTab({ summary, orgId }: { summary: Summary | null; orgId: s
 
         {/* Footer band */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-glass-border bg-glass/30 px-6 py-3 text-[11px] text-muted-foreground">
-          <span>Each list is editable in the tool that uses it — Manage links above open the source of truth.</span>
+          <span>Cada lista pode ser editada na ferramenta correspondente pelos links de gerenciamento acima.</span>
           <span>
             Need activity or webhooks? See{" "}
-            <Link to="/tools" search={{ focus: "activity-log" }} className="text-foreground underline decoration-dotted">Audit log</Link>
+            <Link to="/tools" search={{ focus: "activity-log" }} className="text-foreground underline decoration-dotted">Registro de auditoria</Link>
             {" · "}
-            <Link to="/integrations" className="text-foreground underline decoration-dotted">Integrations</Link>
+            <Link to="/integrations" className="text-foreground underline decoration-dotted">Integrações</Link>
           </span>
         </div>
       </div>
@@ -380,9 +380,9 @@ function PublicUrlCard({ orgId }: { orgId: string | null }) {
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-emerald-400" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">Public app URL</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">URL pública do aplicativo</span>
           </div>
-          <h2 className="font-display text-2xl text-foreground">Shareable link origin</h2>
+          <h2 className="font-display text-2xl text-foreground">Origem do link compartilhável</h2>
           <p className="max-w-xl text-sm text-muted-foreground">
             The base URL used for shareable links — public request form, referral links, workspace shares.
             Set this to your production domain (e.g. <span className="font-mono">https://yourcompany.com</span>).
@@ -392,7 +392,7 @@ function PublicUrlCard({ orgId }: { orgId: string | null }) {
       </div>
 
       <div className="mt-5 space-y-3">
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Public URL</label>
+        <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">URL pública</label>
         <input
           type="url"
           value={loading ? "" : value}
@@ -421,7 +421,7 @@ function PublicUrlCard({ orgId }: { orgId: string | null }) {
             disabled={!dirty || saving || loading || !orgId}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
           >
-            {saving ? "Saving…" : "Save"}
+            {saving ? "Salvando…" : "Salvar"}
           </button>
         </div>
       </div>
@@ -475,7 +475,7 @@ function ListGroup({ label, children }: { label: string; children: React.ReactNo
 
 function PillList({ values, tone }: { values: string[]; tone: "primary" | "muted" }) {
   if (values.length === 0) {
-    return <div className="text-[11px] text-muted-foreground/60">No items yet</div>;
+    return <div className="text-[11px] text-muted-foreground/60">Nenhum item ainda</div>;
   }
   const cls =
     tone === "primary"
@@ -499,7 +499,7 @@ function PillList({ values, tone }: { values: string[]; tone: "primary" | "muted
 
 function DotPillGrid({ values }: { values: string[] }) {
   if (values.length === 0) {
-    return <div className="text-[11px] text-muted-foreground/60">No items yet</div>;
+    return <div className="text-[11px] text-muted-foreground/60">Nenhum item ainda</div>;
   }
   return (
     <div className="grid grid-cols-2 gap-1.5">
@@ -552,7 +552,7 @@ function AccountTab({ email, fullName, orgName, signOut }: { email: string; full
               {initial}
             </div>
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Signed in as</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Conectado como</div>
               <div className="mt-1 font-display text-xl">{primary}</div>
               {secondary && <div className="mt-0.5 font-mono text-xs text-muted-foreground">{secondary}</div>}
               <div className="mt-2 text-xs text-muted-foreground">
@@ -571,8 +571,8 @@ function AccountTab({ email, fullName, orgName, signOut }: { email: string; full
 
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
-          <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Appearance</div>
-          <div className="mt-2 font-display text-lg">Light or dark mode</div>
+          <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Aparência</div>
+          <div className="mt-2 font-display text-lg">Modo claro ou escuro</div>
           <p className="mt-1 text-sm text-muted-foreground">
             Switch the look of {BRAND.name}. Your choice is remembered on this device.
           </p>

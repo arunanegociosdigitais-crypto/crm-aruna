@@ -99,7 +99,7 @@ function CalendarPage() {
       if (cancelled) return;
       if (res.error) {
         console.error("[Calendar] failed to load workspaces:", res.error);
-        setError(res.error.message ?? "Failed to load");
+        setError(res.error.message ?? "Falha ao carregar");
         return;
       }
       const next = (res.data as Ws[]) ?? [];
@@ -268,10 +268,10 @@ function CalendarPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-4 min-w-0">
-          <PageHexBadge hue={200} size={26} icon={<IconCalendar size={22} />} aria-label="Calendar" />
+          <PageHexBadge hue={200} size={26} icon={<IconCalendar size={22} />} aria-label="Calendário" />
           <div className="min-w-0">
-            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Calendar</div>
-            <h1 className="mt-1 font-display text-4xl tracking-tight">When everything ships</h1>
+            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Calendário</div>
+            <h1 className="mt-1 font-display text-4xl tracking-tight">Acompanhe seus eventos e lançamentos</h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
               Campaigns span their full date range. Posts &amp; tasks dot the days they're due.
               Color stays with the campaign across views.
@@ -303,7 +303,7 @@ function CalendarPage() {
           <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <IconCalendar size={24} />
           </span>
-          <h2 className="font-display text-2xl">Your calendar is waiting</h2>
+          <h2 className="font-display text-2xl">Seu calendário está pronto</h2>
           <p className="max-w-md text-sm text-muted-foreground">
             Once you create a campaign with a start and end date, it'll span the days here — with posts and tasks dotting their due days.
           </p>
@@ -311,7 +311,7 @@ function CalendarPage() {
             to="/campaigns"
             className="mt-2 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
           >
-            Create your first campaign <IconArrowRight size={14} />
+            Crie sua primeira campanha <IconArrowRight size={14} />
           </Link>
         </GlassPanel>
       ) : (
@@ -341,14 +341,14 @@ function CalendarPage() {
                   <button
                     onClick={() => setCursor(addMonths(cursor, -1))}
                     className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
-                    aria-label="Previous month"
+                    aria-label="Mês anterior"
                   >
                     <IconChevronLeft size={16} />
                   </button>
                   <button
                     onClick={() => setCursor(addMonths(cursor, 1))}
                     className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
-                    aria-label="Next month"
+                    aria-label="Próximo mês"
                   >
                     <IconChevronRight size={16} />
                   </button>

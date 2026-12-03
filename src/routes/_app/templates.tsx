@@ -33,37 +33,37 @@ type Template = {
 const TEMPLATES: Template[] = [
   {
     slug: "product-launch",
-    name: "Product launch",
-    description: "Multi-week launch with teaser, launch day, and follow-up. Pre-wires names, audience, UTMs, launch checklist.",
+    name: "Lançamento de produto",
+    description: "Lançamento de várias semanas com divulgação, estreia e acompanhamento. Inclui nomes, público, UTMs e checklist.",
     channel: "paid-social",
-    goal: "Drive signups and demo requests for a new product release.",
+    goal: "Aumente os cadastros e pedidos de demonstração do novo produto.",
     Icon: IconCampaign,
     tags: ["launch", "paid-social", "email"],
   },
   {
     slug: "webinar",
     name: "Webinar",
-    description: "Promotion → registration → live → replay. Includes invite list import and post-event nurture.",
+    description: "Divulgação → inscrição → transmissão → gravação. Inclui importação de convidados e acompanhamento pós-evento.",
     channel: "email",
-    goal: "Maximize qualified registrations and on-day attendance.",
+    goal: "Maximize as inscrições qualificadas e a participação no evento.",
     Icon: IconAudience,
     tags: ["event", "email", "linkedin"],
   },
   {
     slug: "newsletter",
-    name: "Newsletter send",
-    description: "Single-send recurring template. Pre-wires audience filters, UTM scaffolding, and subject line lab.",
+    name: "Envio de newsletter",
+    description: "Modelo de envio recorrente com filtros de público, UTMs e testes de assunto.",
     channel: "email",
-    goal: "Lift open rate and click-through on the next send.",
+    goal: "Aumente a taxa de abertura e de cliques no próximo envio.",
     Icon: IconImport,
     tags: ["recurring", "email"],
   },
   {
     slug: "paid-acquisition",
-    name: "Paid acquisition",
-    description: "Always-on paid sprint with weekly creative rotation, UTM hygiene, and per-channel budget tracking.",
+    name: "Aquisição paga",
+    description: "Campanha paga contínua com rotação semanal de criativos, UTMs e orçamento por canal.",
     channel: "paid-search",
-    goal: "Drive low-CPA acquisitions across paid search and social.",
+    goal: "Conquiste clientes com baixo CPA em pesquisa paga e redes sociais.",
     Icon: IconUtm,
     tags: ["paid-search", "paid-social", "always-on"],
   },
@@ -84,7 +84,7 @@ function TemplatesPage() {
       toast.success(`${t.name} loaded — workspace, checklist, and KPI seeded`);
       nav({ to: "/campaigns/$id", params: { id: res.id } });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Could not create campaign");
+      toast.error(e instanceof Error ? e.message : "Não foi possível criar a campanha");
     } finally {
       setCreating(null);
     }
@@ -93,10 +93,10 @@ function TemplatesPage() {
   return (
     <div className="space-y-8">
       <div className="flex items-start gap-4">
-        <PageHexBadge hue={88} size={26} icon={<IconTemplate size={22} />} aria-label="Templates" />
+        <PageHexBadge hue={88} size={26} icon={<IconTemplate size={22} />} aria-label="Modelos" />
         <div>
-          <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Templates</div>
-          <h1 className="mt-1 font-display text-4xl tracking-tight">Start from a playbook</h1>
+          <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Modelos</div>
+          <h1 className="mt-1 font-display text-4xl tracking-tight">Comece com um modelo</h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             Skip the blank page. Each template creates a workspace with a goal, suggested channel, starter checklist, and KPI so you can dive straight in. Edit anything once you're inside.
           </p>
@@ -127,7 +127,7 @@ function TemplatesPage() {
               disabled={creating === t.slug}
               className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
             >
-              {creating === t.slug ? "Creating…" : "Use this template"}
+              {creating === t.slug ? "Criando…" : "Usar este modelo"}
               <IconArrowRight size={14} />
             </button>
           </GlassPanel>
@@ -136,7 +136,7 @@ function TemplatesPage() {
 
       <GlassPanel className="p-5 text-xs text-muted-foreground">
         Each template creates a workspace with a goal, channel, starter checklist, and KPI so you can start editing immediately.{" "}
-        <Link to="/campaigns" className="text-primary underline-offset-4 hover:underline">Browse campaigns →</Link>
+        <Link to="/campaigns" className="text-primary underline-offset-4 hover:underline">Ver campanhas →</Link>
       </GlassPanel>
     </div>
   );

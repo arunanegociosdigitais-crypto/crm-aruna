@@ -181,7 +181,7 @@ function ConnectorsPage() {
       return;
     }
     setHooks((cur) => [data as Hook, ...cur]);
-    toast.success("Connector added");
+    toast.success("Conector adicionado");
   };
 
   const removeHook = async (id: string) => {
@@ -189,7 +189,7 @@ function ConnectorsPage() {
     if (!window.confirm(`Delete this webhook?\n\n${h?.url ?? ""}\n\nEvents will stop firing immediately.`)) return;
     setHooks((cur) => cur.filter((h) => h.id !== id));
     await supabase.from("webhook_subscriptions").delete().eq("id", id);
-    toast.success("Connector removed");
+    toast.success("Conector removido");
   };
 
   const toggleHook = async (h: Hook) => {
@@ -202,9 +202,9 @@ function ConnectorsPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-start gap-4">
-          <PageHexBadge hue={275} size={26} icon={<IconBolt size={22} />} aria-label="Automations" />
+          <PageHexBadge hue={275} size={26} icon={<IconBolt size={22} />} aria-label="Automações" />
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Automations</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Automações</div>
             <h1 className="mt-1 font-display text-4xl tracking-tight">Webhooks &amp; events</h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
               Push campaign events into the rest of your stack via webhooks. Org-level automations fire for every workspace.
@@ -215,7 +215,7 @@ function ConnectorsPage() {
           onClick={() => setCustomOpen(true)}
           className="inline-flex items-center gap-2 rounded-xl border border-glass-border bg-glass/40 px-3.5 py-2 text-sm hover:bg-glass-strong"
         >
-          <IconPlus size={14} /> Custom webhook
+          <IconPlus size={14} /> Webhook personalizado
         </button>
       </div>
 
@@ -278,7 +278,7 @@ function ConnectorsPage() {
                           <button
                             onClick={() => toggleHook(h)}
                             className={`size-2 shrink-0 rounded-full ${h.active ? "bg-primary" : "bg-muted-foreground/30"}`}
-                            aria-label={h.active ? "Disable" : "Enable"}
+                            aria-label={h.active ? "Desativar" : "Ativar"}
                           />
                           <span className="min-w-0 flex-1 truncate font-mono text-muted-foreground">{h.url}</span>
                           <button
@@ -296,7 +296,7 @@ function ConnectorsPage() {
                     onClick={() => setSelected(p)}
                     className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg border border-glass-border bg-glass/40 px-3 py-2 text-xs font-medium hover:bg-glass-strong"
                   >
-                    <IconBolt size={12} /> {matched.length > 0 ? "Add another" : "Connect"}
+                    <IconBolt size={12} /> {matched.length > 0 ? "Adicionar outro" : "Conectar"}
                   </button>
                 </GlassPanel>
               </motion.div>
@@ -308,7 +308,7 @@ function ConnectorsPage() {
       {/* Custom webhooks list */}
       {(presetCounts.get("custom")?.length ?? 0) > 0 && (
         <div>
-          <h2 className="mb-3 font-display text-xl">Custom webhooks</h2>
+          <h2 className="mb-3 font-display text-xl">Webhooks personalizados</h2>
           <GlassPanel className="divide-y divide-glass-border">
             {presetCounts.get("custom")!.map((h) => (
               <div key={h.id} className="flex items-center gap-3 px-4 py-2.5 text-xs">
@@ -372,7 +372,7 @@ function PresetDialog({
     <Dialog open={!!preset} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Connect {preset?.name}</DialogTitle>
+          <DialogTitle>Conectar {preset?.name}</DialogTitle>
           <DialogDescription>{preset?.helper}</DialogDescription>
         </DialogHeader>
         <div className="space-y-3 pt-2">
@@ -391,7 +391,7 @@ function PresetDialog({
             )}
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Events to forward</Label>
+            <Label className="text-xs">Eventos a encaminhar</Label>
             <div className="flex flex-wrap gap-1.5">
               {ALL_EVENTS.map((e) => {
                 const on = events.includes(e);
@@ -417,10 +417,10 @@ function PresetDialog({
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            Cancelar
           </Button>
           <Button onClick={submit} disabled={!url.trim() || busy}>
-            {busy ? "Adding…" : "Add connector"}
+            {busy ? "Adicionando…" : "Adicionar conector"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -454,14 +454,14 @@ function CustomDialog({
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Custom webhook</DialogTitle>
+          <DialogTitle>Webhook personalizado</DialogTitle>
           <DialogDescription>
             POST events with HMAC-SHA256 signature in the <code className="font-mono text-xs">X-Webhook-Signature</code> header.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3 pt-2">
           <div className="space-y-1.5">
-            <Label className="text-xs">Endpoint URL</Label>
+            <Label className="text-xs">URL do endpoint</Label>
             <Input
               value={url}
               onChange={(e) => setUrl(e.target.value)}
@@ -470,7 +470,7 @@ function CustomDialog({
             />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Events</Label>
+            <Label className="text-xs">Eventos</Label>
             <div className="flex flex-wrap gap-1.5">
               {ALL_EVENTS.map((e) => {
                 const on = events.includes(e);
@@ -496,10 +496,10 @@ function CustomDialog({
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            Cancelar
           </Button>
           <Button onClick={submit} disabled={!url.trim() || busy}>
-            {busy ? "Adding…" : "Add webhook"}
+            {busy ? "Adicionando…" : "Adicionar webhook"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -509,17 +509,17 @@ function CustomDialog({
 
 const CRM_PROMPTS: { title: string; prompt: string }[] = [
   {
-    title: "Wire up HubSpot",
+    title: "Conectar HubSpot",
     prompt:
       "Connect my HubSpot account: I've added HUBSPOT_API_KEY to my project secrets. Wire the existing CRM gateway so campaigns, lists, and performance data come from my portal instead of demo data.",
   },
   {
-    title: "Swap in Salesforce",
+    title: "Conectar Salesforce",
     prompt:
       "Replace the CRM layer with Salesforce: keep the same gateway interface in src/lib/crm/ and implement the provider against the Salesforce REST API using a connected app token stored in project secrets.",
   },
   {
-    title: "Use a different CRM",
+    title: "Usar outro sistema de gestão",
     prompt:
       "I use a different CRM — ask me what it is, then implement a provider for it behind the existing src/lib/crm/ gateway interface, keeping demo data as the fallback when it's not configured.",
   },
@@ -529,7 +529,7 @@ function CrmPromptsSection() {
   return (
     <GlassPanel className="space-y-4 p-5">
       <div>
-        <h2 className="font-display text-xl">Build your CRM connection</h2>
+        <h2 className="font-display text-xl">Configurar conexão com seu sistema de gestão</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           The template runs on labeled demo data until a CRM is connected. After remixing, paste one of these prompts into Lovable's chat to have the CRM gateway wired to your provider.
         </p>
@@ -555,12 +555,12 @@ function CrmPromptCard({ title, prompt }: { title: string; prompt: string }) {
         type="button"
         onClick={() => {
           void copy(prompt).then((ok) => {
-            if (ok) toast.success("Prompt copied");
+            if (ok) toast.success("Prompt copiado");
           });
         }}
         className="inline-flex items-center justify-center gap-2 self-start rounded-lg border border-glass-border bg-glass/40 px-3 py-1.5 text-xs font-medium hover:bg-glass-strong"
       >
-        <IconCopy size={12} /> {copied ? "Copied" : "Copy prompt"}
+        <IconCopy size={12} /> {copied ? "Copiado" : "Copiar prompt"}
       </button>
     </div>
   );

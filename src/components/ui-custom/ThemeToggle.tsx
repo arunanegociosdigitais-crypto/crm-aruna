@@ -85,7 +85,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         type="button"
         role="switch"
         aria-checked={isDark}
-        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        aria-label={isDark ? "Alternar para modo claro" : "Alternar para modo escuro"}
         data-mode={isDark ? "dark" : "light"}
         onClick={() => setIsDark((v) => !v)}
         className={`tt-btn ${className}`}

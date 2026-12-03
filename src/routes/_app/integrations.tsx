@@ -129,10 +129,10 @@ function IntegrationsPage() {
       {/* ----- Header ----- */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-start gap-4">
-          <PageHexBadge hue={200} size={26} icon={<IconBolt size={22} />} aria-label="Integrations" />
+          <PageHexBadge hue={200} size={26} icon={<IconBolt size={22} />} aria-label="Integrações" />
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Bring your stack</div>
-            <h1 className="mt-1 font-display text-4xl tracking-tight">Integrations</h1>
+            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Conecte suas ferramentas</div>
+            <h1 className="mt-1 font-display text-4xl tracking-tight">Integrações</h1>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               {BRAND.name} is a template — every team's stack is different. Pick a setup method below; each tile gives you
               a copy-paste prompt tuned for that path so Lovable wires it into your remix correctly.
@@ -140,7 +140,7 @@ function IntegrationsPage() {
           </div>
         </div>
         <div className="rounded-2xl border border-glass-border bg-glass/40 px-4 py-3 text-right">
-          <div className="text-[11px] uppercase tracking-wider text-muted-foreground">Available</div>
+          <div className="text-[11px] uppercase tracking-wider text-muted-foreground">Disponíveis</div>
           <div className="font-display text-2xl tabular-nums">{INTEGRATIONS.length}</div>
         </div>
       </div>
@@ -151,7 +151,7 @@ function IntegrationsPage() {
           <div className="inline-flex min-w-full items-stretch gap-1 rounded-2xl border border-glass-border bg-glass/30 p-1">
             {METHOD_TABS.map((m) => {
               const on = method === m;
-              const label = m === "all" ? "All" : METHOD_META[m].label;
+              const label = m === "all" ? "Todos" : METHOD_META[m].label;
               return (
                 <button
                   key={m}
@@ -192,7 +192,7 @@ function IntegrationsPage() {
             className="text-xs leading-relaxed text-muted-foreground"
           >
             {method === "all"
-              ? "Every option, grouped by how you wire it up. The badge on each card tells you which path it follows."
+              ? "Opções agrupadas por forma de integração. O selo de cada cartão indica o método."
               : METHOD_META[method as IntegrationMethod].description}
           </motion.p>
         </AnimatePresence>
@@ -212,7 +212,7 @@ function IntegrationsPage() {
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            All
+            Todos
           </button>
           {activeCategories.map((c) => {
             const on = cat === c;
@@ -234,7 +234,7 @@ function IntegrationsPage() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search integrations…"
+          placeholder="Buscar integrações…"
           className="w-full max-w-xs rounded-lg border border-glass-border bg-glass/40 px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none md:w-64"
         />
       </div>
@@ -278,12 +278,12 @@ function IntegrationsPage() {
                   <div className="mt-auto flex items-center justify-between gap-2 pt-1">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
                       {entry.method === "connector"
-                        ? "Get connect prompt"
+                        ? "Obter instruções de conexão"
                         : entry.method === "api-key"
-                        ? "Get API-key prompt"
+                        ? "Obter instruções de chave API"
                         : entry.method === "oauth-app"
-                        ? "Get OAuth prompt"
-                        : "Get webhook prompt"}{" "}
+                        ? "Obter instruções OAuth"
+                        : "Obter instruções de webhook"}{" "}
                       <IconArrowRight size={12} />
                     </span>
                   </div>
@@ -325,7 +325,7 @@ function PromptDialog({
   const copyPrompt = async () => {
     if (!prompt) return;
     await copyToClipboard(prompt);
-    toast.success("Prompt copied — paste it into Lovable chat");
+    toast.success("Prompt copiado — cole no chat do Lovable");
   };
 
   if (!entry) return null;
@@ -397,12 +397,12 @@ function PromptDialog({
                       onClick={copyPrompt}
                       className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-glass-border bg-glass/60 px-2.5 py-1.5 text-xs hover:bg-glass-strong"
                     >
-                      <IconCopy size={12} /> Copy
+                      <IconCopy size={12} /> Copiar
                     </button>
                   </div>
                   {recipe && (
                     <div className="rounded-xl border border-glass-border bg-glass/40 p-3 text-xs text-muted-foreground">
-                      <strong className="text-foreground">Heads up:</strong> a richer setup recipe for {entry.name}{" "}
+                      <strong className="text-foreground">Atenção:</strong> a richer setup recipe for {entry.name}{" "}
                       already exists in this template — the prompt above will produce the same scaffolding for the{" "}
                       <em>{meta.label}</em> path.
                     </div>
@@ -419,7 +419,7 @@ function PromptDialog({
                       <li>API calls are proxied through <code className="text-foreground">https://connector-gateway.lovable.dev/{entry.connectorId}/...</code> — never the raw provider URL.</li>
                       <li>This authenticates as <em>your</em> account, so anyone using the app sees the same data. Use Per-user OAuth if each user needs their own.</li>
                       {entry.scopes && (
-                        <li>Suggested scopes: <code className="text-foreground">{entry.scopes}</code></li>
+                        <li>Permissões sugeridas: <code className="text-foreground">{entry.scopes}</code></li>
                       )}
                     </ul>
                   )}
@@ -449,7 +449,7 @@ function PromptDialog({
                       <li>Each end-user clicks "Connect" and grants access to <em>their own</em> account.</li>
                       <li>Tokens are stored per-user with RLS, and refreshed automatically before they expire.</li>
                       {entry.scopes && (
-                        <li>Required scopes: <code className="text-foreground">{entry.scopes}</code></li>
+                        <li>Permissões necessárias: <code className="text-foreground">{entry.scopes}</code></li>
                       )}
                     </ul>
                   )}
@@ -484,7 +484,7 @@ function PromptDialog({
                 onClick={copyPrompt}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-90"
               >
-                <IconCopy size={12} /> Copy prompt
+                <IconCopy size={12} /> Copiar prompt
               </button>
             </div>
           </motion.div>

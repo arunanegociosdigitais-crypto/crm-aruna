@@ -9,11 +9,11 @@ export function AutosaveStatus({ className = "" }: { className?: string }) {
 
   const label =
     status === "saving"
-      ? "Saving…"
+      ? "Salvando…"
       : status === "saved"
-        ? "All changes saved"
+        ? "Todas as alterações salvas"
         : status === "local"
-          ? "Saved locally"
+          ? "Salvo localmente"
           : message || "Save failed";
 
   const Icon = status === "saved" ? IconCheck : status === "saving" ? IconSpark : IconClock;

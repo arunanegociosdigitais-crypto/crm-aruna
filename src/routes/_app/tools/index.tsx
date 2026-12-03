@@ -102,13 +102,13 @@ function ToolsHub() {
 
       <header className="relative z-10 px-4 sm:px-6">
         {tool && (
-          <div className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">Tools</div>
+          <div className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">Ferramentas</div>
         )}
 
         <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           {!tool && (
             <div className="flex items-start gap-4">
-              <PageHexBadge hue={88} size={26} icon={<IconBolt size={22} />} aria-label="Marketing tools" />
+              <PageHexBadge hue={88} size={26} icon={<IconBolt size={22} />} aria-label="Ferramentas de marketing" />
               <div>
                 <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   {BRAND.name} · Tools
@@ -131,8 +131,8 @@ function ToolsHub() {
                 type="button"
                 onClick={() => setEditMode((v) => !v)}
                 aria-pressed={editMode}
-                aria-label={editMode ? "Done editing hexes" : "Edit hexes"}
-                title={editMode ? "Done" : "Edit hexes"}
+                aria-label={editMode ? "Concluir edição dos hexágonos" : "Editar hexágonos"}
+                title={editMode ? "Concluído" : "Editar hexágonos"}
                 className={
                   editMode
                     ? "inline-flex items-center gap-1.5 rounded-full border border-primary/50 bg-primary/15 px-3 py-1.5 text-xs font-medium text-primary transition hover:bg-primary/25"
@@ -142,7 +142,7 @@ function ToolsHub() {
                 {editMode ? (
                   <>
                     <IconClose size={12} />
-                    Done
+                    Concluído
                   </>
                 ) : (
                   <Cog size={16} strokeWidth={1.8} />
@@ -153,7 +153,7 @@ function ToolsHub() {
                   type="button"
                   onClick={restoreAllHexes}
                   className="rounded-full border border-glass-border bg-glass/40 px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-glass-strong hover:text-foreground"
-                  title="Restore all hidden hexes"
+                  title="Restaurar todos os hexágonos ocultos"
                 >
                   Restore {hiddenCount} hidden
                 </button>
@@ -184,7 +184,7 @@ function ToolsHub() {
 
               <div className="min-w-0 flex-1">
                 <div className="text-eyebrow !text-[10px] opacity-70">
-                  {subTitle ? (tool.parentTitle ?? "Sub-tool") : "Tool"}
+                  {subTitle ? (tool.parentTitle ?? "Subferramenta") : "Ferramenta"}
                 </div>
                 <h2 className="font-display text-lg sm:text-xl md:text-2xl leading-tight truncate">
                   {subTitle ? subTitle : mainTitle}
@@ -207,13 +207,13 @@ function ToolsHub() {
                     >
                       <IconArrowRight size={12} className="rotate-180" />
                       <span className="hidden sm:inline">Back to {tool.parentTitle}</span>
-                      <span className="sm:hidden">Back</span>
+                      <span className="sm:hidden">Voltar</span>
                     </button>
                   );
                 })()}
                 <Link
                   to={tool.fullRouteTo}
-                  title="Open as full page"
+                  title="Abrir em página inteira"
                   className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-glass-border bg-glass/40 px-3 py-1.5 text-xs text-muted-foreground transition hover:border-primary/40 hover:bg-glass-strong hover:text-foreground"
                 >
                   Open full <IconArrowRight size={12} />
@@ -221,7 +221,7 @@ function ToolsHub() {
                 <button
                   type="button"
                   onClick={handleClose}
-                  aria-label="Close panel (Esc)"
+                  aria-label="Fechar painel (Esc)"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-glass-border bg-glass/40 text-muted-foreground transition hover:bg-glass-strong hover:text-foreground"
                 >
                   <IconClose size={14} />
@@ -294,15 +294,15 @@ function ToolsHub() {
       {!tool && (
         <footer className="mt-auto flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-glass-border/60 px-4 sm:px-6 pt-3 text-[11px] text-muted-foreground/80">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            <Link to="/tools" search={{ focus: "campaign-hackathon" }} className="hover:text-foreground">Event request</Link>
+            <Link to="/tools" search={{ focus: "campaign-hackathon" }} className="hover:text-foreground">Solicitação de evento</Link>
             <span className="opacity-30">·</span>
-            <Link to="/tools" search={{ focus: "campaign-list-cleaner" }} className="hover:text-foreground">List cleaner</Link>
+            <Link to="/tools" search={{ focus: "campaign-list-cleaner" }} className="hover:text-foreground">Limpeza de listas</Link>
             <span className="opacity-30">·</span>
-            <Link to="/tools" search={{ focus: "utm-taxonomy" }} className="hover:text-foreground">Naming conventions</Link>
+            <Link to="/tools" search={{ focus: "utm-taxonomy" }} className="hover:text-foreground">Padrões de nomenclatura</Link>
             <span className="opacity-30">·</span>
-            <Link to="/tools" search={{ focus: "funnel-targets" }} className="hover:text-foreground">MQL / SQO targets</Link>
+            <Link to="/tools" search={{ focus: "funnel-targets" }} className="hover:text-foreground">Metas de MQL / SQO</Link>
           </div>
-          <Link to="/connectors" className="hover:text-foreground">Manage connectors →</Link>
+          <Link to="/connectors" className="hover:text-foreground">Gerenciar conectores →</Link>
         </footer>
       )}
 

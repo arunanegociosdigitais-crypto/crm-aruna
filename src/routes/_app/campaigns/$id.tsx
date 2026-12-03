@@ -390,16 +390,16 @@ function WorkspaceDetail() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Export failed");
+      toast.error(e instanceof Error ? e.message : "Falha na exportação");
     } finally {
       setExportBusy(false);
     }
   };
 
   const handoffs = [
-    { focus: "campaign-creator", label: "Name Generator", Icon: IconCampaign, n: counts.campaigns },
-    { focus: "campaign-import", label: "List import", Icon: IconImport, n: counts.lists },
-    { focus: "utm", label: "UTM links", Icon: IconUtm, n: counts.utm },
+    { focus: "campaign-creator", label: "Gerador de nomes", Icon: IconCampaign, n: counts.campaigns },
+    { focus: "campaign-import", label: "Importar lista", Icon: IconImport, n: counts.lists },
+    { focus: "utm", label: "Links UTM", Icon: IconUtm, n: counts.utm },
   ] as const;
 
   if (!ws) {
@@ -433,7 +433,7 @@ function WorkspaceDetail() {
           </span>
           <div className="min-w-0 flex-1">
             <Link to="/campaigns" className="block text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground">
-              Campaigns
+              Campanhas
             </Link>
             {ws.is_sample && (
               <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-accent-foreground">
@@ -461,7 +461,7 @@ function WorkspaceDetail() {
                     (e.currentTarget as HTMLTextAreaElement).blur();
                   }
                 }}
-                placeholder="Name your campaign…"
+                placeholder="Nomeie sua campanha…"
                 style={{ fieldSizing: "content" } as React.CSSProperties}
                 className="min-w-0 flex-1 resize-none overflow-hidden bg-transparent font-display text-2xl sm:text-3xl leading-tight text-foreground placeholder:text-muted-foreground/60 outline-none"
               />
@@ -477,9 +477,9 @@ function WorkspaceDetail() {
             onClick={exportPack}
             disabled={exportBusy}
             className="inline-flex items-center gap-1.5 rounded-full border border-glass-border bg-glass/40 px-3 py-1.5 text-xs text-foreground hover:bg-glass disabled:opacity-50"
-            title="Download handoff pack (.zip)"
+            title="Baixar pacote de entrega (.zip)"
           >
-            <IconDownload size={12} /> {exportBusy ? "Building…" : "Export"}
+            <IconDownload size={12} /> {exportBusy ? "Preparando…" : "Exportar"}
           </button>
           <Select
             value={ws.status}
@@ -503,12 +503,12 @@ function WorkspaceDetail() {
       <div className="-mx-2 flex gap-1 overflow-x-auto border-b border-glass-border px-2">
         {(
           [
-            { id: "plan", label: "Plan" },
-            { id: "flow", label: "Flow" },
+            { id: "plan", label: "Planejamento" },
+            { id: "flow", label: "Fluxo" },
             { id: "assets", label: `Assets${pendingApprovals > 0 ? ` (${pendingApprovals})` : ""}` },
-            { id: "variants", label: "Variants" },
-            { id: "results", label: "Results" },
-            { id: "settings", label: "Settings" },
+            { id: "variants", label: "Variações" },
+            { id: "results", label: "Resultados" },
+            { id: "settings", label: "Configurações" },
           ] as const
         ).map((t) => (
           <button
@@ -529,12 +529,12 @@ function WorkspaceDetail() {
       {tab === "plan" && (
         <>
           <div>
-            <div className="text-xs uppercase tracking-wider text-muted-foreground">Goal</div>
+            <div className="text-xs uppercase tracking-wider text-muted-foreground">Objetivo</div>
             <textarea
               value={editGoal}
               onChange={(e) => setEditGoal(e.target.value)}
               onBlur={() => editGoal !== (ws.goal ?? "") && save({ goal: editGoal || null })}
-              placeholder="What does this campaign need to achieve?"
+              placeholder="O que esta campanha precisa alcançar?"
               rows={2}
               className="field-glass mt-2 w-full resize-none rounded-lg px-3 py-2 text-base text-foreground placeholder:text-muted-foreground"
             />
@@ -542,7 +542,7 @@ function WorkspaceDetail() {
 
           <div className="grid gap-5 md:grid-cols-3">
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Dates</div>
+              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Datas</div>
               <div className="mt-2 flex items-center gap-2">
                 <input
                   type="date"
@@ -560,7 +560,7 @@ function WorkspaceDetail() {
               </div>
             </div>
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Campaign type</div>
+              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Tipo de campanha</div>
               <select
                 value={ws.campaign_type}
                 onChange={(e) => save({ campaign_type: e.target.value as Workspace["campaign_type"] })}
@@ -572,12 +572,12 @@ function WorkspaceDetail() {
               </select>
             </div>
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Primary KPI</div>
+              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Indicador principal</div>
               <div className="mt-2 flex items-center gap-2">
                 <input
                   value={kpiLabel}
                   onChange={(e) => setKpiLabel(e.target.value)}
-                  placeholder="e.g. Signups"
+                  placeholder="Ex.: cadastros"
                   className="field-glass min-w-0 flex-1 rounded-md px-2 py-1.5 text-xs"
                 />
                 <input
@@ -605,7 +605,7 @@ function WorkspaceDetail() {
               disabled={aiBusy}
               className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs text-primary hover:bg-primary/15 disabled:opacity-50"
             >
-              <IconSpark size={12} /> {aiBusy ? "Thinking…" : "AI suggest checklist"}
+              <IconSpark size={12} /> {aiBusy ? "Processando…" : "AI suggest checklist"}
             </button>
           </div>
 
@@ -619,7 +619,7 @@ function WorkspaceDetail() {
           />
 
           <div>
-            <h2 className="font-display text-xl">Tools in this campaign</h2>
+            <h2 className="font-display text-xl">Ferramentas nesta campanha</h2>
             <div className="mt-3 grid gap-3 md:grid-cols-2">
               {handoffs.map((t) => (
                 <Link
@@ -650,10 +650,10 @@ function WorkspaceDetail() {
           <CommentsSection workspaceId={ws.id} orgId={ws.org_id} />
 
           <div>
-            <h2 className="font-display text-xl">Activity</h2>
+            <h2 className="font-display text-xl">Atividade</h2>
             <GlassPanel className="mt-3 divide-y divide-glass-border">
               {activity.length === 0 ? (
-                <div className="p-5 text-sm text-muted-foreground">No activity yet.</div>
+                <div className="p-5 text-sm text-muted-foreground">Nenhuma atividade ainda.</div>
               ) : (
                 activity.map((a) => (
                   <div key={a.id} className="flex items-start gap-3 p-4">
@@ -705,10 +705,10 @@ function WorkspaceDetail() {
           <div className="pt-4 text-right">
             <button
               onClick={async () => {
-                if (!confirm("Delete this workspace? Tool records will detach but be preserved.")) return;
+                if (!confirm("Excluir este espaço? Os registros das ferramentas serão desvinculados, mas preservados.")) return;
                 const { error } = await supabase.from("workspaces").delete().eq("id", ws.id);
                 if (error) { toast.error(error.message); return; }
-                toast.success("Workspace deleted");
+                toast.success("Espaço excluído");
                 nav({ to: "/campaigns" });
               }}
               className="text-xs text-muted-foreground hover:text-destructive"
