@@ -7,11 +7,11 @@
  */
 export const BRAND = {
   /** Full product name shown in lockups, titles, and email "from" lines. */
-  name: "Marketing Campaign Command Center",
+  name: "Aruna Negócios Digitais",
   /** Short label for tight spaces (mobile nav, collapsed sidebar tooltips). */
-  shortName: "MC3",
+  shortName: "Aruna",
   /** One-line tagline used in headers and email footers. */
-  tagline: "Digital Marketing Campaign Starter",
+  tagline: "Digital marketing, end to end",
   /** Short marketing description for meta tags and onboarding. */
   description:
     "Plan, launch, and track digital marketing campaigns end to end — launch checklists, standardized campaign names, UTM tracking links, and performance dashboards in one shared workspace.",
