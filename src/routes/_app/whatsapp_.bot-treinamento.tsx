@@ -41,7 +41,7 @@ function BotTrainingPage() {
     if(members.error)throw Error("Não foi possível consultar a organização.");
     const allowed=(members.data??[]).filter(m=>m.role==="owner"||m.role==="admin");
     const selected=allowed.find(m=>m.org_id===profile.data?.default_org_id)??(allowed.length===1?allowed[0]:null);
-    return {orgId:selected?.org_id as string|null ?? null,hasMembership:(members.data??[]).length>0};
+    return {orgId:(selected?.org_id as string | undefined) ?? null,hasMembership:(members.data??[]).length>0};
   }});
   const orgId=organization.data?.orgId??null;
   async function recover(create:boolean){
@@ -50,7 +50,8 @@ function BotTrainingPage() {
     try{
       const res=await fetch("/api/public/aruna-training-organization",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({create}),signal:AbortSignal.timeout(20000)});
       const data=await res.json();if(!res.ok)throw Error(data.error||"Não foi possível recuperar a organização.");
-      await organization.refetch();
+      // Refresh the shared organization cache as well as this page. No draft can be saved before the link is recovered.
+      window.location.reload();
     }catch(e){setRecoveryError(e instanceof Error?e.message:"Falha ao recuperar organização.");}finally{setRecovering(false)}
   }
   const query = useQuery({
@@ -85,9 +86,10 @@ function BotTrainingPage() {
       <Link to="/whatsapp" className="inline-flex items-center gap-2 rounded-xl border border-glass-border bg-glass/40 px-3 py-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={16}/> WhatsApp</Link>
     </header>
     {organization.isPending && user ? <p className="text-sm text-muted-foreground">Verificando organização…</p> : null}
-    {!orgId && !organization.isPending && <div role="status" className="space-y-3 rounded-2xl border border-glass-border bg-glass/40 p-4"><p className="text-sm">Nenhuma organização administrável foi localizada para esta conta. Os campos abaixo estão disponíveis como prévia; o salvamento e o pareamento dependem do vínculo.</p><div className="flex flex-wrap gap-2"><button type="button" disabled={recovering} onClick={()=>void recover(false)} className="rounded-xl border border-glass-border px-3 py-2 text-sm">Recuperar vínculo</button>{organization.data?.hasMembership===false&&<button type="button" disabled={recovering} onClick={()=>{if(window.confirm("Criar uma organização exclusiva para esta conta da Aruna?"))void recover(true)}} className="rounded-xl bg-primary px-3 py-2 text-sm text-primary-foreground">Preparar organização Aruna</button>}<button type="button" onClick={()=>void organization.refetch()} className="text-sm text-primary">Tentar novamente</button></div>{recoveryError&&<p role="alert" className="text-xs text-red-400">{recoveryError}</p>}</div>}
+    {!orgId && !organization.isPending && <div role="status" className="space-y-3 rounded-2xl border border-glass-border bg-glass/40 p-4"><p className="text-sm">Nenhuma organização administrável foi localizada para esta conta. Os campos abaixo estão visíveis em modo de consulta; recupere ou prepare o vínculo para editar e salvar.</p><div className="flex flex-wrap gap-2"><button type="button" disabled={recovering} onClick={()=>void recover(false)} className="rounded-xl border border-glass-border px-3 py-2 text-sm">Recuperar vínculo</button>{organization.data?.hasMembership===false&&<button type="button" disabled={recovering} onClick={()=>{if(window.confirm("Criar uma organização exclusiva para esta conta da Aruna?"))void recover(true)}} className="rounded-xl bg-primary px-3 py-2 text-sm text-primary-foreground">Preparar organização Aruna</button>}<button type="button" onClick={()=>void organization.refetch()} className="text-sm text-primary">Tentar novamente</button></div>{recoveryError&&<p role="alert" className="text-xs text-red-400">{recoveryError}</p>}</div>}
     {orgId && query.isPending ? <p className="text-sm text-muted-foreground">Carregando dados salvos do treinamento…</p> : null}
     {orgId && query.isError ? <div role="alert" className="rounded-2xl border border-glass-border bg-glass/30 p-4 text-sm">Não foi possível carregar o treinamento salvo. O editor está em prévia para evitar sobrescrever dados. <button type="button" onClick={()=>void query.refetch()} className="text-primary">Tentar novamente</button></div>:null}
+    {orgId && query.data && !query.data.allowed && <p role="alert" className="text-sm text-red-400">Esta conta não tem permissão administrativa para editar o treinamento.</p>}
     <TrainingEditor key={(orgId??"preview")+":"+(query.data?.allowed?"ready":"preview")+":"+user?.id} orgId={query.data?.allowed?orgId:null} userId={user?.id??""} initial={query.data?.allowed?query.data.training:null}/>
   </section>;
 }
@@ -121,7 +123,7 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string | null; user
     } catch { setFailed(true); setNotice("Não foi possível salvar. Suas alterações continuam nesta tela."); }
     finally { setBusy(false); }
   }
-  return <>
+  return <fieldset disabled={!orgId} className="min-w-0 space-y-6">
     <div id="conexao" className="scroll-mt-28"><ArunaWhatsAppPairing orgId={orgId}/></div>
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-glass-border bg-glass/40 p-4"><p className="text-sm text-muted-foreground">Configure o assistente aqui. O mapa de fluxo apenas apresenta a lógica.</p><Link to="/whatsapp/fluxo-atendimento" className="rounded-xl border border-glass-border px-3 py-2 text-sm text-primary">Ver mapa de atendimento</Link></div>
     <div className="grid gap-3 sm:grid-cols-2">
@@ -156,5 +158,5 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string | null; user
       {notice && <p role={failed ? "alert" : "status"} className={"w-full text-sm " + (failed ? "text-red-400" : "text-emerald-400")}>{notice}</p>}
     </div>
     <div id="fila" className="scroll-mt-28">{orgId?<ArunaAttendanceQueue orgId={orgId}/>:<div className="rounded-2xl border border-glass-border bg-glass/30 p-4"><h2 className="font-semibold">Fila de atendimento</h2><p className="text-xs text-muted-foreground">Vincule a organização para consultar mensagens.</p></div>}</div>
-  </>;
+  </fieldset>;
 }
