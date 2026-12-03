@@ -5,6 +5,7 @@ import { Activity, Bot, MessageCircle, RefreshCw, Search, ShoppingBag, TriangleA
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrgId } from "@/hooks/use-org";
+import { useAuth } from "@/contexts/AuthContext";
 import { eventKinds, labels, type ArunaEvent } from "@/lib/aruna-whatsapp";
 
 export const Route = createFileRoute("/_app/whatsapp")({
@@ -15,38 +16,41 @@ const date = (v: string) => new Date(v).toLocaleString("pt-BR", { timeZone: "Ame
 const title = (e: ArunaEvent) => labels[e.kind] ?? e.kind;
 function WhatsAppCentral() {
   const orgId = useOrgId();
+  const { user } = useAuth();
+  const userId = user?.id;
   const queryClient = useQueryClient();
   const channelId = useId();
-  const [liveOrgId, setLiveOrgId] = useState<string | null>(null);
-  const live = !!orgId && liveOrgId === orgId;
+  const [liveScope, setLiveScope] = useState<string | null>(null);
+  const scope = userId && orgId ? `${userId}:${orgId}` : null;
+  const live = !!scope && liveScope === scope;
 
   useEffect(() => {
-    if (!orgId) return;
+    if (!orgId || !userId || !scope) return;
     let active = true;
     const refresh = () => {
-      if (active) void queryClient.invalidateQueries({ queryKey: ["aruna-whatsapp-events", orgId] });
+      if (active) void queryClient.invalidateQueries({ queryKey: ["aruna-whatsapp-events", userId, orgId] });
     };
-    const channel = supabase.channel(`aruna-whatsapp:${orgId}:${channelId}`)
+    const channel = supabase.channel(`aruna-whatsapp:${scope}:${channelId}`)
       .on("postgres_changes", {
         event: "INSERT", schema: "public", table: "aruna_whatsapp_events", filter: `org_id=eq.${orgId}`,
       }, refresh)
       .subscribe((status) => {
         if (!active) return;
-        setLiveOrgId(status === "SUBSCRIBED" ? orgId : null);
+        setLiveScope(status === "SUBSCRIBED" ? scope : null);
         if (status === "SUBSCRIBED") refresh();
       });
     return () => {
       active = false;
       void supabase.removeChannel(channel);
     };
-  }, [orgId, channelId, queryClient]);
+  }, [orgId, userId, scope, channelId, queryClient]);
   const [search, setSearch] = useState("");
   const [kind, setKind] = useState("all");
   const [contact, setContact] = useState<string | null>(null);
   const [limit, setLimit] = useState(100);
   const query = useQuery({
-    queryKey: ["aruna-whatsapp-events", orgId, limit],
-    enabled: !!orgId, refetchInterval: live ? 30000 : 5000, refetchOnWindowFocus: true,
+    queryKey: ["aruna-whatsapp-events", userId, orgId, limit],
+    enabled: !!scope, refetchInterval: live ? 30000 : 5000, refetchOnWindowFocus: true,
     queryFn: async () => {
       const db = supabase as unknown as SupabaseClient;
       const { data, error } = await db.from("aruna_whatsapp_events").select("event_id,kind,occurred_at,received_at,conversation_id,contact_name,phone,text,execution_id,status,details").eq("org_id", orgId!).order("received_at", { ascending: false }).order("event_id", { ascending: false }).limit(limit);
@@ -83,9 +87,9 @@ function WhatsAppCentral() {
   return <section className="space-y-5">
     <header className="flex flex-wrap items-start justify-between gap-4">
       <div><div className="flex items-center gap-2 text-xs tracking-widest text-emerald-400"><MessageCircle size={18} /> LOJAS ARUNA CENTRAL</div><h1 className="mt-2 font-display text-3xl font-semibold">WhatsApp</h1><p className="mt-1 text-sm text-muted-foreground">Conversas, IA e automações do n8n em um só lugar.</p></div>
-      <button onClick={() => void query.refetch()} disabled={!orgId || query.isFetching} className="flex items-center gap-2 rounded-xl border border-glass-border bg-glass/50 px-4 py-2 text-sm disabled:opacity-50"><RefreshCw size={16} className={query.isFetching ? "animate-spin" : ""} /> Atualizar</button>
+      <button onClick={() => void query.refetch()} disabled={!scope || query.isFetching} className="flex items-center gap-2 rounded-xl border border-glass-border bg-glass/50 px-4 py-2 text-sm disabled:opacity-50"><RefreshCw size={16} className={query.isFetching ? "animate-spin" : ""} /> Atualizar</button>
     </header>
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-glass-border bg-glass/30 p-3 text-xs text-muted-foreground"><Activity size={16} className={query.isError ? "text-red-400" : "text-emerald-400"} />{!orgId ? "Carregando organização..." : query.isError ? "Banco indisponível ou acesso negado." : query.isPending ? "Consultando eventos..." : rows.length ? "Último evento: " + date(rows[0].received_at) : "Nenhum evento recebido. Configure o fluxo n8n."}<span className="ml-auto">{live && !query.isError ? "Ao vivo" : "Consulta automática a cada 5 s"}</span></div>
+    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-glass-border bg-glass/30 p-3 text-xs text-muted-foreground"><Activity size={16} className={query.isError ? "text-red-400" : "text-emerald-400"} />{!scope ? "Carregando organização..." : query.isError ? "Banco indisponível ou acesso negado." : query.isPending ? "Consultando eventos..." : rows.length ? "Último evento: " + date(rows[0].received_at) : "Nenhum evento recebido. Configure o fluxo n8n."}<span className="ml-auto">{live && !query.isError ? "Ao vivo" : "Consulta automática a cada 5 s"}</span></div>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">{metrics.map(({ label, value, icon: Icon }) => <div key={label} className="rounded-2xl border border-glass-border bg-glass/40 p-4"><Icon size={20} className="text-emerald-400" /><div className="mt-3 text-2xl font-semibold">{query.isError || query.isPending ? "—" : value}</div><div className="text-xs text-muted-foreground">{label}</div></div>)}</div>
     <p className="text-xs text-muted-foreground">Indicadores dos {rows.length} eventos carregados, não do histórico inteiro.</p>
     <div className="grid min-w-0 gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
