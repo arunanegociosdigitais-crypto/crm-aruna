@@ -67,7 +67,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   utm: {
     slug: "utm",
     primaryId: "utm",
-    title: "UTM Builder",
+    title: "Gerador de UTM",
     hue: 275,
     icon: <IconUtm size={22} />,
     fullRouteTo: "/tools/utm",
@@ -79,7 +79,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "utm-campaign-name": {
     slug: "utm-campaign-name",
     primaryId: "utm",
-    title: "UTM Builder",
+    title: "Gerador de UTM",
     hue: 275,
     icon: <IconUtm size={22} />,
     fullRouteTo: "/tools/utm",
@@ -88,7 +88,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "utm-taxonomy": {
     slug: "utm-taxonomy",
     primaryId: "utm",
-    title: "Naming conventions",
+    title: "Padrões de nomenclatura",
     hue: 275,
     icon: <IconSpark size={22} />,
     fullRouteTo: "/tools/taxonomy",
@@ -100,7 +100,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "utm-all": {
     slug: "utm-all",
     primaryId: "utm",
-    title: "All UTMs",
+    title: "Todas as UTMs",
     hue: 275,
     icon: <IconScroll size={22} />,
     fullRouteTo: "/tools/all-utms",
@@ -112,7 +112,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   funnel: {
     slug: "funnel",
     primaryId: "funnel",
-    title: "Funnel",
+    title: "Funil",
     hue: 200,
     icon: <IconFunnel size={22} />,
     fullRouteTo: "/tools/funnel-targets",
@@ -121,7 +121,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   campaign: {
     slug: "campaign",
     primaryId: "campaign",
-    title: "Campaign-in-a-box",
+    title: "Campanha completa",
     hue: 150,
     icon: <IconCampaign size={22} />,
     fullRouteTo: "/tools/campaign-in-a-box",
@@ -130,7 +130,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "funnel-performance": {
     slug: "funnel-performance",
     primaryId: "funnel",
-    title: "Performance",
+    title: "Desempenho",
     hue: 200,
     icon: <IconChart size={22} />,
     fullRouteTo: "/tools/campaign-performance",
@@ -143,7 +143,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "funnel-targets": {
     slug: "funnel-targets",
     primaryId: "funnel",
-    title: "MQL / SQO targets",
+    title: "Metas de MQL / SQO",
     hue: 200,
     icon: <IconSpark size={22} />,
     fullRouteTo: "/tools/funnel-targets",
@@ -155,7 +155,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "campaign-creator": {
     slug: "campaign-creator",
     primaryId: "campaign",
-    title: "Campaign Name Generator",
+    title: "Gerador de nomes de campanha",
     hue: 150,
     icon: <IconCampaign size={22} />,
     fullRouteTo: "/tools/campaign-creator",
@@ -167,7 +167,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "campaign-import": {
     slug: "campaign-import",
     primaryId: "campaign",
-    title: "List Import",
+    title: "Importar lista",
     hue: 150,
     icon: <IconImport size={22} />,
     fullRouteTo: "/tools/import",
@@ -179,7 +179,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "campaign-events": {
     slug: "campaign-events",
     primaryId: "campaign",
-    title: "Events",
+    title: "Eventos",
     hue: 150,
     icon: <IconCalendar size={22} />,
     fullRouteTo: "/tools/events",
@@ -191,7 +191,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "campaign-performance": {
     slug: "campaign-performance",
     primaryId: "campaign",
-    title: "Performance",
+    title: "Desempenho",
     hue: 150,
     icon: <IconChart size={22} />,
     fullRouteTo: "/tools/campaign-performance",
@@ -204,7 +204,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "campaign-hackathon": {
     slug: "campaign-hackathon",
     primaryId: "campaign",
-    title: "Event request",
+    title: "Solicitação de evento",
     hue: 150,
     icon: <IconTrophy size={22} />,
     fullRouteTo: "/tools/event-intake",
@@ -216,7 +216,7 @@ export const FOCUSED_TOOLS: Record<string, FocusedTool> = {
   "campaign-list-cleaner": {
     slug: "campaign-list-cleaner",
     primaryId: "campaign",
-    title: "List cleaner",
+    title: "Limpeza de listas",
     hue: 150,
     icon: <IconSpark size={22} />,
     fullRouteTo: "/tools/list-cleaner",

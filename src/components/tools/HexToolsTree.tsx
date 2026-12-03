@@ -183,7 +183,7 @@ function withNeighborPositions(
 export const ADD_SATELLITE_ID = "add";
 const ADD_SAT: SatelliteSpec = {
   id: ADD_SATELLITE_ID,
-  label: "Add",
+  label: "Adicionar",
   to: "",
   icon: <IconPlus size={22} />,
 };
@@ -192,7 +192,7 @@ export const PRIMARIES: Primary[] = (() => {
   const defs: Array<Omit<Primary, "satellites"> & { sats: SatelliteSpec[] }> = [
     {
       id: "utm",
-      name: "UTM Builder",
+      name: "Gerador de UTM",
       tier: "Tracking",
       to: "/tools/utm",
       q: -1,
@@ -200,15 +200,15 @@ export const PRIMARIES: Primary[] = (() => {
       hue: 275,
       icon: <IconUtm size={34} />,
       sats: [
-        { id: "name", label: "New UTM", to: "/tools/utm", icon: <IconSpark size={20} /> },
-        { id: "utm-all", label: "All UTMs", to: "/tools/all-utms", icon: <IconScroll size={20} /> },
-        { id: "tax", label: "Naming conventions", to: "/tools/taxonomy", icon: <IconSpark size={20} /> },
+        { id: "name", label: "Nova UTM", to: "/tools/utm", icon: <IconSpark size={20} /> },
+        { id: "utm-all", label: "Todas as UTMs", to: "/tools/all-utms", icon: <IconScroll size={20} /> },
+        { id: "tax", label: "Padrões de nomenclatura", to: "/tools/taxonomy", icon: <IconSpark size={20} /> },
         ADD_SAT,
       ],
     },
     {
       id: "funnel",
-      name: "Funnel",
+      name: "Funil",
       tier: "Analytics",
       to: "/funnel",
       q: 1,
@@ -217,13 +217,13 @@ export const PRIMARIES: Primary[] = (() => {
       icon: <IconFunnel size={34} />,
       sats: [
         { id: "targets", label: "MQL / SQO", to: "/tools/funnel-targets", icon: <IconSpark size={20} /> },
-        { id: "perf2", label: "Performance", to: "/tools/campaign-performance", icon: <IconChart size={20} /> },
+        { id: "perf2", label: "Desempenho", to: "/tools/campaign-performance", icon: <IconChart size={20} /> },
         ADD_SAT,
       ],
     },
     {
       id: "campaign",
-      name: "Campaign-in-a-box",
+      name: "Campanha completa",
       tier: "Workflow",
       to: "/tools/campaign-in-a-box",
       q: -1,
@@ -231,9 +231,9 @@ export const PRIMARIES: Primary[] = (() => {
       hue: 150,
       icon: <IconCampaign size={34} />,
       sats: [
-        { id: "creator", label: "Name Generator", to: "/tools/campaign-creator", icon: <IconCampaign size={20} /> },
-        { id: "import", label: "List Import", to: "/tools/import", icon: <IconImport size={20} /> },
-        { id: "events", label: "Events", to: "/tools/events", icon: <IconCalendar size={20} /> },
+        { id: "creator", label: "Gerador de nomes", to: "/tools/campaign-creator", icon: <IconCampaign size={20} /> },
+        { id: "import", label: "Importar lista", to: "/tools/import", icon: <IconImport size={20} /> },
+        { id: "events", label: "Eventos", to: "/tools/events", icon: <IconCalendar size={20} /> },
         ADD_SAT,
       ],
     },
@@ -521,7 +521,7 @@ export function HexToolsTree({
         <div
           className="mp-htt-stage"
           role="navigation"
-          aria-label="Marketing tools"
+          aria-label="Ferramentas de marketing"
           style={{ width: editMode ? EDIT_STAGE_W : STAGE_W, height: editMode ? EDIT_STAGE_H : STAGE_H }}
           onClick={(e) => {
             // Close focus when the user clicks the empty stage background —
@@ -807,7 +807,7 @@ export function HexToolsTree({
                       }
                       if (!onSatelliteFocus) go(s.to);
                     }}
-                    aria-label={s.id === ADD_SATELLITE_ID ? `Add custom hex to ${activePrimary.name}` : s.label}
+                    aria-label={s.id === ADD_SATELLITE_ID ? `Adicionar hexágono personalizado a ${activePrimary.name}` : s.label}
                   >
                     <span className="mp-htt-sheen" aria-hidden />
                     <span className={`mp-htt-inner${s.id === ADD_SATELLITE_ID ? " mp-htt-add-inner" : ""}`}>
@@ -887,7 +887,7 @@ export function HexToolsTree({
                       }
                       if (!onSatelliteFocus) go(s.to);
                     }}
-                    aria-label={s.id === ADD_SATELLITE_ID ? `Add custom hex to ${focusedPrimary.name}` : s.label}
+                    aria-label={s.id === ADD_SATELLITE_ID ? `Adicionar hexágono personalizado a ${focusedPrimary.name}` : s.label}
                     aria-pressed={isActiveSat || undefined}
                   >
                     <span className="mp-htt-sheen" aria-hidden />

@@ -233,7 +233,7 @@ function LoginPage() {
                   </div>
                   <h2 className="font-display text-2xl tracking-tight">Verifique seu e-mail</h2>
                   <p className="text-sm text-muted-foreground">
-                    We sent a confirmation link to <span className="text-foreground">{pendingConfirm}</span>. Click it to finish signing up.
+                    Enviamos um link de confirmação para <span className="text-foreground">{pendingConfirm}</span>. Clique nele para concluir o cadastro.
                   </p>
                   <div className="flex flex-col items-center gap-2 pt-2">
                     <button

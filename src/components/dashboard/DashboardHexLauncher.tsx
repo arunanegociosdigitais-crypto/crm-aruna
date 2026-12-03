@@ -124,7 +124,7 @@ export function DashboardHexLauncher() {
       <div className="relative z-10 flex items-end justify-between px-1">
         <div>
           <div className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-            Jump in
+            Comece por aqui
           </div>
           <h2 className="mt-1 font-display text-2xl">Ferramentas de marketing</h2>
         </div>
@@ -132,7 +132,7 @@ export function DashboardHexLauncher() {
           to="/tools"
           className="text-xs text-muted-foreground hover:text-foreground"
         >
-          Full command center →
+          Ver todas as ferramentas →
         </Link>
       </div>
 

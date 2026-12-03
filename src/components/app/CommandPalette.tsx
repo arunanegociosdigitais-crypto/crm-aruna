@@ -143,7 +143,7 @@ export function CommandPalette() {
                   })
                 }
               >
-                <IconPlus size={16} /> New campaign
+                <IconPlus size={16} /> Nova campanha
               </CommandItem>
               {workspaces.map((w) => (
                 <CommandItem
@@ -163,7 +163,7 @@ export function CommandPalette() {
         {campaigns.length > 0 && (
           <>
             <CommandSeparator />
-            <CommandGroup heading="Saved campaign names">
+            <CommandGroup heading="Nomes de campanhas salvos">
               {campaigns.map((c) => (
                 <CommandItem
                   key={c.id}

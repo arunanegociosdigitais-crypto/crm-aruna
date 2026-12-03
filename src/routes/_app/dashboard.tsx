@@ -220,13 +220,13 @@ function Dashboard() {
                 ? `Welcome, ${firstName}.`
                 : "Boas-vindas."
               : firstName
-                ? `Welcome back, ${firstName}.`
+                ? `Boas-vindas novamente, ${firstName}.`
                 : "Bem-vindo de volta."}
           </h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             {isFirstVisit
-              ? "Quick tour: load a sample campaign, then poke at the tools below."
-              : "What needs you, how you're pacing, and what's coming up."}
+              ? "Tour rápido: carregue uma campanha de exemplo e explore as ferramentas abaixo."
+              : "Acompanhe prioridades, desempenho e próximos eventos."}
           </p>
         </div>
       </div>
