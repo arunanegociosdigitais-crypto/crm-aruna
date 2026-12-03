@@ -6,6 +6,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrgId } from "@/hooks/use-org";
 import { useAuth } from "@/contexts/AuthContext";
+import { ArunaBotPreferences } from "@/components/app/ArunaBotPreferences";
+import { loadPreferences, type Preferences } from "@/lib/aruna-attendance";
 import { PageHexBadge } from "@/components/app/PageHexBadge";
 
 export const Route = createFileRoute("/_app/whatsapp_/bot-treinamento")({
@@ -22,7 +24,7 @@ const sections = [
 ] as const;
 type Field = typeof sections[number]["key"];
 type Training = Record<Field, string>;
-type StoredTraining = Training & { updated_at: string };
+type StoredTraining = Training & { updated_at: string; preferences: Preferences | null };
 const blank: Training = { instructions: "", knowledge: "", rules: "", examples: "" };
 
 function BotTrainingPage() {
@@ -41,7 +43,7 @@ function BotTrainingPage() {
       if (owner.error || admin.error) throw new Error("Não foi possível verificar as permissões.");
       if (!owner.data && !admin.data) return { allowed: false, training: null };
       const { data, error } = await db.from("aruna_bot_training")
-        .select("instructions,knowledge,rules,examples,updated_at").eq("org_id", orgId!).maybeSingle();
+        .select("instructions,knowledge,rules,examples,updated_at,preferences").eq("org_id", orgId!).maybeSingle();
       if (error) throw new Error("Não foi possível carregar o treinamento.");
       return { allowed: true, training: data as StoredTraining | null };
     },
@@ -68,23 +70,25 @@ function BotTrainingPage() {
 function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: string; initial: StoredTraining | null }) {
   const [draft, setDraft] = useState<Training>(() => initial ? { instructions: initial.instructions, knowledge: initial.knowledge, rules: initial.rules, examples: initial.examples } : { ...blank });
   const [saved, setSaved] = useState<Training>(draft);
+  const [preferences, setPreferences] = useState(() => loadPreferences(initial?.preferences));
+  const [savedPreferences, setSavedPreferences] = useState(preferences);
   const [updatedAt, setUpdatedAt] = useState(initial?.updated_at ?? null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const client = useQueryClient();
-  const dirty = sections.some(s => draft[s.key] !== saved[s.key]);
+  const dirty = sections.some(s => draft[s.key] !== saved[s.key]) || JSON.stringify(preferences) !== JSON.stringify(savedPreferences);
   const filled = sections.filter(s => draft[s.key].trim().length > 0).length;
   async function save() {
     if (!dirty || busy) return;
     setBusy(true); setNotice(null); setFailed(false);
-    const snapshot = { ...draft };
+    const snapshot = { ...draft }; const prefs = structuredClone(preferences);
     try {
-      const { data, error } = await db.from("aruna_bot_training").upsert({ org_id: orgId, ...snapshot, updated_at: new Date().toISOString() }, { onConflict: "org_id" })
-        .select("instructions,knowledge,rules,examples,updated_at").single();
+      const { data, error } = await db.from("aruna_bot_training").upsert({ org_id: orgId, ...snapshot, preferences: prefs, updated_at: new Date().toISOString() }, { onConflict: "org_id" })
+        .select("instructions,knowledge,rules,examples,updated_at,preferences").single();
       if (error || !data) throw new Error("save");
       const row = data as StoredTraining;
-      setSaved(snapshot); setUpdatedAt(row.updated_at);
+      setSaved(snapshot); setSavedPreferences(prefs); setUpdatedAt(row.updated_at);
       client.setQueryData(["aruna-bot-training", orgId, userId], { allowed: true, training: row });
       setNotice("Treinamento salvo com sucesso.");
     } catch { setFailed(true); setNotice("Não foi possível salvar. Suas alterações continuam nesta tela."); }
@@ -113,6 +117,7 @@ function TrainingEditor({ orgId, userId, initial }: { orgId: string; userId: str
         <p className="text-right text-xs text-muted-foreground">{draft[key].length.toLocaleString("pt-BR")} / 50.000 caracteres</p>
       </div>)}
     </div>
+    <ArunaBotPreferences value={preferences} onChange={setPreferences}/>
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-glass-border bg-glass/40 p-4">
       <p className="max-w-xl text-xs text-muted-foreground">O conteúdo é salvo na Central. Nenhuma mensagem é enviada e o bot não é ativado por esta tela.</p>
       <button type="button" disabled={!dirty || busy} onClick={() => void save()} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-50"><Save size={16}/>{busy ? "Salvando…" : "Salvar treinamento"}</button>

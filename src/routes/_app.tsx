@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { Bot, MessageCircle } from "lucide-react";
+import { Bot, MessageCircle, Workflow } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { GradientMesh } from "@/components/ui-custom/GradientMesh";
@@ -390,6 +390,9 @@ function AppShell() {
                       >
                         <Bot size={16} className={loc.pathname === "/whatsapp/bot-treinamento" ? "text-primary" : ""} />
                         {!collapsed && <span>BOT TREINAMENTO</span>}
+                      </Link>
+                      <Link to="/whatsapp/fluxo-atendimento" preload="intent" title="FLUXO ATENDIMENTO" onClick={closeToolsTree} className={`relative flex items-center rounded-lg py-2 text-xs transition-colors ${collapsed ? "justify-center px-0" : "gap-2.5 px-3"} ${loc.pathname === "/whatsapp/fluxo-atendimento" ? "bg-glass/50 text-foreground" : "text-muted-foreground hover:bg-glass/50 hover:text-foreground"}`}>
+                        <Workflow size={16} className={loc.pathname === "/whatsapp/fluxo-atendimento" ? "text-primary" : ""}/>{!collapsed && <span>FLUXO ATENDIMENTO</span>}
                       </Link>
                     </div>
                   )}
