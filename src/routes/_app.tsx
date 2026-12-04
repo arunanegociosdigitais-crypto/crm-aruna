@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { Bot, MessageCircle, Workflow } from "lucide-react";
+import { Bot, MessageCircle, Workflow, Truck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { GradientMesh } from "@/components/ui-custom/GradientMesh";
@@ -42,6 +42,7 @@ import { OnboardingChecklist } from "@/components/app/OnboardingChecklist";
 import { GuidedTour } from "@/components/tour/GuidedTour";
 import { RouteProgressBar } from "@/components/app/RouteProgressBar";
 import { BrandHexLogo } from "@/components/app/BrandHexLogo";
+import { adminSections, mikeSections } from "@/lib/aruna-logistics";
 import { BRAND } from "@/lib/brand";
 
 import { AutosaveStatus } from "@/components/app/AutosaveStatus";
@@ -55,6 +56,8 @@ export const Route = createFileRoute("/_app")({
 const PRIMARY_NAV = [
   { to: "/dashboard", label: "Esta semana", Icon: IconHome },
   { to: "/whatsapp", label: "WhatsApp", Icon: MessageCircle },
+  { to: "/logistica", label: "LOGÍSTICA", Icon: Truck },
+  { to: "/mike-logistica", label: "MIKE [LOGÍSTICA]", Icon: Bot },
   { to: "/campaigns", label: "Campanhas", Icon: IconWorkspace },
   { to: "/leads", label: "Contatos", Icon: IconAudience },
   { to: "/tools", label: "Ferramentas de marketing", Icon: IconCampaign },
@@ -397,6 +400,7 @@ function AppShell() {
                     </div>
                   )}
 
+                  {(n.to === "/logistica" || n.to === "/mike-logistica") && active && !collapsed && <div className="ml-3 mt-1 space-y-0.5 border-l border-glass-border/60 pl-2">{(n.to==="/logistica"?adminSections:mikeSections).map(([id,label])=><Link key={id} to={n.to} search={{section:id}} className="block rounded-lg px-3 py-2 text-xs text-muted-foreground hover:bg-glass/50 hover:text-foreground">{label}</Link>)}</div>}
                   {/* Marketing tools sub-tree (inline under the nav item) */}
                   {isToolsItem && !collapsed && (
                     <AnimatePresence initial={false}>

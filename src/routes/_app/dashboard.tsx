@@ -18,6 +18,7 @@ import { getCachedOnboardedAt } from "@/hooks/use-onboarding-status";
 import { NeedsYouPanel } from "@/components/dashboard/NeedsYouPanel";
 import { ThisWeekPanel } from "@/components/dashboard/ThisWeekPanel";
 import { PacingSnapshot } from "@/components/dashboard/PacingSnapshot";
+import { LogisticsDashboard } from "@/components/logistics/LogisticsPage";
 import { DashboardHexLauncher } from "@/components/dashboard/DashboardHexLauncher";
 import { LoadSampleCTA } from "@/components/templates/LoadSampleCTA";
 
@@ -232,6 +233,7 @@ function Dashboard() {
       </div>
 
 
+      <LogisticsDashboard />
       <DashboardHexLauncher />
 
       <NeedsYouPanel />

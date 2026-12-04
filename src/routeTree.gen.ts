@@ -30,6 +30,8 @@ import { Route as AppIntegrationsRouteImport } from './routes/_app/integrations'
 import { Route as AppFunnelRouteImport } from './routes/_app/funnel'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppWhatsappRouteImport } from './routes/_app/whatsapp'
+import { Route as AppMikeLogisticaRouteImport } from './routes/_app/mike-logistica'
+import { Route as AppLogisticaRouteImport } from './routes/_app/logistica'
 import { Route as AppWhatsappBotTreinamentoRouteImport } from './routes/_app/whatsapp_.bot-treinamento'
 import { Route as AppWhatsappFluxoAtendimentoRouteImport } from './routes/_app/whatsapp_.fluxo-atendimento'
 import { Route as AppConnectorsRouteImport } from './routes/_app/connectors'
@@ -61,6 +63,7 @@ import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/em
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as ApiPublicCronDailyDigestRouteImport } from './routes/api/public/cron/daily-digest'
 import { Route as ApiPublicArunaWhatsappRouteImport } from './routes/api/public/aruna-whatsapp'
+import { Route as ApiPublicArunaLogisticsRouteImport } from './routes/api/public/aruna-logistics'
 import { Route as ApiWebhooksArunaN8nRouteImport } from './routes/api/webhooks/aruna-n8n'
 import { Route as ApiPublicArunaWhatsappPairingRouteImport } from './routes/api/public/aruna-whatsapp-pairing'
 import { Route as ApiPublicArunaTrainingSiteRouteImport } from './routes/api/public/aruna-training-site'
@@ -169,6 +172,16 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
 const AppWhatsappRoute = AppWhatsappRouteImport.update({
   id: '/whatsapp',
   path: '/whatsapp',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMikeLogisticaRoute = AppMikeLogisticaRouteImport.update({
+  id: '/mike-logistica',
+  path: '/mike-logistica',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLogisticaRoute = AppLogisticaRouteImport.update({
+  id: '/logistica',
+  path: '/logistica',
   getParentRoute: () => AppRoute,
 } as any)
 const AppWhatsappBotTreinamentoRoute = AppWhatsappBotTreinamentoRouteImport.update({
@@ -332,6 +345,12 @@ const ApiPublicArunaWhatsappRoute =
     path: '/api/public/aruna-whatsapp',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicArunaLogisticsRoute =
+  ApiPublicArunaLogisticsRouteImport.update({
+    id: '/api/public/aruna-logistics',
+    path: '/api/public/aruna-logistics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiWebhooksArunaN8nRoute =
   ApiWebhooksArunaN8nRouteImport.update({
     id: '/api/webhooks/aruna-n8n',
@@ -374,6 +393,8 @@ export interface FileRoutesByFullPath {
   '/connectors': typeof AppConnectorsRoute
   '/dashboard': typeof AppDashboardRoute
   '/whatsapp': typeof AppWhatsappRoute
+  '/mike-logistica': typeof AppMikeLogisticaRoute
+  '/logistica': typeof AppLogisticaRoute
   '/whatsapp/bot-treinamento': typeof AppWhatsappBotTreinamentoRoute
   '/whatsapp/fluxo-atendimento': typeof AppWhatsappFluxoAtendimentoRoute
   '/funnel': typeof AppFunnelRoute
@@ -411,6 +432,7 @@ export interface FileRoutesByFullPath {
   '/api/public/cron/cluster-retros': typeof ApiPublicCronClusterRetrosRoute
   '/api/public/cron/daily-digest': typeof ApiPublicCronDailyDigestRoute
   '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
+  '/api/public/aruna-logistics': typeof ApiPublicArunaLogisticsRoute
   '/api/webhooks/aruna-n8n': typeof ApiWebhooksArunaN8nRoute
   '/api/public/aruna-whatsapp-pairing': typeof ApiPublicArunaWhatsappPairingRoute
   '/api/public/aruna-training-site': typeof ApiPublicArunaTrainingSiteRoute
@@ -432,6 +454,8 @@ export interface FileRoutesByTo {
   '/connectors': typeof AppConnectorsRoute
   '/dashboard': typeof AppDashboardRoute
   '/whatsapp': typeof AppWhatsappRoute
+  '/mike-logistica': typeof AppMikeLogisticaRoute
+  '/logistica': typeof AppLogisticaRoute
   '/whatsapp/bot-treinamento': typeof AppWhatsappBotTreinamentoRoute
   '/whatsapp/fluxo-atendimento': typeof AppWhatsappFluxoAtendimentoRoute
   '/funnel': typeof AppFunnelRoute
@@ -469,6 +493,7 @@ export interface FileRoutesByTo {
   '/api/public/cron/cluster-retros': typeof ApiPublicCronClusterRetrosRoute
   '/api/public/cron/daily-digest': typeof ApiPublicCronDailyDigestRoute
   '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
+  '/api/public/aruna-logistics': typeof ApiPublicArunaLogisticsRoute
   '/api/webhooks/aruna-n8n': typeof ApiWebhooksArunaN8nRoute
   '/api/public/aruna-whatsapp-pairing': typeof ApiPublicArunaWhatsappPairingRoute
   '/api/public/aruna-training-site': typeof ApiPublicArunaTrainingSiteRoute
@@ -492,6 +517,8 @@ export interface FileRoutesById {
   '/_app/connectors': typeof AppConnectorsRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/whatsapp': typeof AppWhatsappRoute
+  '/_app/mike-logistica': typeof AppMikeLogisticaRoute
+  '/_app/logistica': typeof AppLogisticaRoute
   '/_app/whatsapp_/bot-treinamento': typeof AppWhatsappBotTreinamentoRoute
   '/_app/whatsapp_/fluxo-atendimento': typeof AppWhatsappFluxoAtendimentoRoute
   '/_app/funnel': typeof AppFunnelRoute
@@ -529,6 +556,7 @@ export interface FileRoutesById {
   '/api/public/cron/cluster-retros': typeof ApiPublicCronClusterRetrosRoute
   '/api/public/cron/daily-digest': typeof ApiPublicCronDailyDigestRoute
   '/api/public/aruna-whatsapp': typeof ApiPublicArunaWhatsappRoute
+  '/api/public/aruna-logistics': typeof ApiPublicArunaLogisticsRoute
   '/api/webhooks/aruna-n8n': typeof ApiWebhooksArunaN8nRoute
   '/api/public/aruna-whatsapp-pairing': typeof ApiPublicArunaWhatsappPairingRoute
   '/api/public/aruna-training-site': typeof ApiPublicArunaTrainingSiteRoute
@@ -552,6 +580,8 @@ export interface FileRouteTypes {
     | '/connectors'
     | '/dashboard'
     | '/whatsapp'
+    | '/mike-logistica'
+    | '/logistica'
     | '/whatsapp/bot-treinamento'
     | '/whatsapp/fluxo-atendimento'
     | '/funnel'
@@ -589,6 +619,7 @@ export interface FileRouteTypes {
     | '/api/public/cron/cluster-retros'
     | '/api/public/cron/daily-digest'
     | '/api/public/aruna-whatsapp'
+    | '/api/public/aruna-logistics'
     | '/api/webhooks/aruna-n8n'
     | '/api/public/aruna-whatsapp-pairing'
     | '/api/public/aruna-training-site'
@@ -610,6 +641,8 @@ export interface FileRouteTypes {
     | '/connectors'
     | '/dashboard'
     | '/whatsapp'
+    | '/mike-logistica'
+    | '/logistica'
     | '/whatsapp/bot-treinamento'
     | '/whatsapp/fluxo-atendimento'
     | '/funnel'
@@ -647,6 +680,7 @@ export interface FileRouteTypes {
     | '/api/public/cron/cluster-retros'
     | '/api/public/cron/daily-digest'
     | '/api/public/aruna-whatsapp'
+    | '/api/public/aruna-logistics'
     | '/api/webhooks/aruna-n8n'
     | '/api/public/aruna-whatsapp-pairing'
     | '/api/public/aruna-training-site'
@@ -669,6 +703,8 @@ export interface FileRouteTypes {
     | '/_app/connectors'
     | '/_app/dashboard'
     | '/_app/whatsapp'
+    | '/_app/mike-logistica'
+    | '/_app/logistica'
     | '/_app/whatsapp_/bot-treinamento'
     | '/_app/whatsapp_/fluxo-atendimento'
     | '/_app/funnel'
@@ -706,6 +742,7 @@ export interface FileRouteTypes {
     | '/api/public/cron/cluster-retros'
     | '/api/public/cron/daily-digest'
     | '/api/public/aruna-whatsapp'
+    | '/api/public/aruna-logistics'
     | '/api/webhooks/aruna-n8n'
     | '/api/public/aruna-whatsapp-pairing'
     | '/api/public/aruna-training-site'
@@ -736,6 +773,7 @@ export interface RootRouteChildren {
   ApiPublicCronClusterRetrosRoute: typeof ApiPublicCronClusterRetrosRoute
   ApiPublicCronDailyDigestRoute: typeof ApiPublicCronDailyDigestRoute
   ApiPublicArunaWhatsappRoute: typeof ApiPublicArunaWhatsappRoute
+  ApiPublicArunaLogisticsRoute: typeof ApiPublicArunaLogisticsRoute
   ApiWebhooksArunaN8nRoute: typeof ApiWebhooksArunaN8nRoute
   ApiPublicArunaWhatsappPairingRoute: typeof ApiPublicArunaWhatsappPairingRoute
   ApiPublicArunaTrainingSiteRoute: typeof ApiPublicArunaTrainingSiteRoute
@@ -894,6 +932,20 @@ declare module '@tanstack/react-router' {
       path: '/whatsapp'
       fullPath: '/whatsapp'
       preLoaderRoute: typeof AppWhatsappRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/mike-logistica': {
+      id: '/_app/mike-logistica'
+      path: '/mike-logistica'
+      fullPath: '/mike-logistica'
+      preLoaderRoute: typeof AppMikeLogisticaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/logistica': {
+      id: '/_app/logistica'
+      path: '/logistica'
+      fullPath: '/logistica'
+      preLoaderRoute: typeof AppLogisticaRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/whatsapp_/bot-treinamento': {
@@ -1113,6 +1165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicArunaWhatsappRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/aruna-logistics': {
+      id: '/api/public/aruna-logistics'
+      path: '/api/public/aruna-logistics'
+      fullPath: '/api/public/aruna-logistics'
+      preLoaderRoute: typeof ApiPublicArunaLogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/aruna-n8n': {
       id: '/api/webhooks/aruna-n8n'
       path: '/api/webhooks/aruna-n8n'
@@ -1156,6 +1215,8 @@ interface AppRouteChildren {
   AppConnectorsRoute: typeof AppConnectorsRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppWhatsappRoute: typeof AppWhatsappRoute
+  AppMikeLogisticaRoute: typeof AppMikeLogisticaRoute
+  AppLogisticaRoute: typeof AppLogisticaRoute
   AppWhatsappBotTreinamentoRoute: typeof AppWhatsappBotTreinamentoRoute
   AppWhatsappFluxoAtendimentoRoute: typeof AppWhatsappFluxoAtendimentoRoute
   AppFunnelRoute: typeof AppFunnelRoute
@@ -1189,6 +1250,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppConnectorsRoute: AppConnectorsRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppWhatsappRoute: AppWhatsappRoute,
+  AppMikeLogisticaRoute: AppMikeLogisticaRoute,
+  AppLogisticaRoute: AppLogisticaRoute,
   AppWhatsappBotTreinamentoRoute: AppWhatsappBotTreinamentoRoute,
   AppWhatsappFluxoAtendimentoRoute: AppWhatsappFluxoAtendimentoRoute,
   AppFunnelRoute: AppFunnelRoute,
@@ -1238,6 +1301,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCronClusterRetrosRoute: ApiPublicCronClusterRetrosRoute,
   ApiPublicCronDailyDigestRoute: ApiPublicCronDailyDigestRoute,
   ApiPublicArunaWhatsappRoute: ApiPublicArunaWhatsappRoute,
+  ApiPublicArunaLogisticsRoute: ApiPublicArunaLogisticsRoute,
   ApiWebhooksArunaN8nRoute: ApiWebhooksArunaN8nRoute,
   ApiPublicArunaWhatsappPairingRoute: ApiPublicArunaWhatsappPairingRoute,
   ApiPublicArunaTrainingSiteRoute: ApiPublicArunaTrainingSiteRoute,
