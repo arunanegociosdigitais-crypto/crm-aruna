@@ -5,6 +5,7 @@ import { Activity, Bot, MessageCircle, RefreshCw, Search, ShoppingBag, TriangleA
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrgId } from "@/hooks/use-org";
+import { ArunaN8nLivePanel } from "@/components/app/ArunaN8nLivePanel";
 import { eventKinds, labels, type ArunaEvent } from "@/lib/aruna-whatsapp";
 
 export const Route = createFileRoute("/_app/whatsapp")({
@@ -56,6 +57,7 @@ function WhatsAppCentral() {
       <Link to="/whatsapp/fluxo-atendimento" className="flex items-center gap-2 rounded-xl border border-glass-border bg-glass/50 px-4 py-2 text-sm hover:text-primary"><Workflow size={16}/> FLUXO ATENDIMENTO</Link>
       <button onClick={() => void query.refetch()} disabled={!orgId || query.isFetching} className="flex items-center gap-2 rounded-xl border border-glass-border bg-glass/50 px-4 py-2 text-sm disabled:opacity-50"><RefreshCw size={16} className={query.isFetching ? "animate-spin" : ""} /> Atualizar</button></div>
     </header>
+    <ArunaN8nLivePanel/>
     <div className="flex flex-wrap items-center gap-2 rounded-xl border border-glass-border bg-glass/30 p-3 text-xs text-muted-foreground"><Activity size={16} className={query.isError ? "text-red-400" : "text-emerald-400"} />{!orgId ? "Carregando organização..." : query.isError ? "Banco indisponível ou acesso negado." : query.isPending ? "Consultando eventos..." : rows.length ? "Último evento: " + date(rows[0].received_at) : "Nenhum evento recebido. Conecte o WhatsApp."}<span className="ml-auto">Consulta automática a cada 5 s</span></div>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">{metrics.map(({ label, value, icon: Icon }) => <div key={label} className="rounded-2xl border border-glass-border bg-glass/40 p-4"><Icon size={20} className="text-emerald-400" /><div className="mt-3 text-2xl font-semibold">{query.isError || query.isPending ? "—" : value}</div><div className="text-xs text-muted-foreground">{label}</div></div>)}</div>
     <p className="text-xs text-muted-foreground">Indicadores dos {rows.length} eventos carregados, não do histórico inteiro.</p>
