@@ -66,6 +66,16 @@ const PRIMARY_NAV = [
   { to: "/templates", label: "Modelos", Icon: IconTemplate },
 ] as const;
 
+const UTILITY_NAV = [
+  { to: "/workspaces", label: "Espaços", Icon: IconWorkspace },
+  { to: "/integrations", label: "Integrações", Icon: IconBolt },
+  { to: "/settings", label: "Configurações", Icon: IconSettings },
+  { to: "/whatsapp/bot-treinamento", label: "BOT TREINAMENTO", Icon: Bot },
+  { to: "/whatsapp/fluxo-atendimento", label: "FLUXO ATENDIMENTO", Icon: Workflow },
+] as const;
+
+const APP_NAV = [...PRIMARY_NAV, ...UTILITY_NAV] as const;
+
 type ToolChild = { to: string; label: string; Icon: typeof IconCampaign; search?: Record<string, string> };
 type ToolItem = ToolChild & { id: string; children?: ToolChild[] };
 
@@ -175,16 +185,16 @@ function AppShell() {
   }, []);
 
   const [collapsed, setCollapsed] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    const stored = window.localStorage.getItem("sidebar:collapsed");
+    if (typeof window === "undefined") return true;
+    const stored = window.localStorage.getItem("sidebar:collapsed:v2");
     if (stored === "1") return true;
     if (stored === "0") return false;
-    // First visit: auto-collapse on tablet widths so the hex grid doesn't clip.
-    return window.innerWidth < 1024;
+    // Start with the navigation as a compact quick-access dock.
+    return true;
   });
   useEffect(() => {
     if (typeof window !== "undefined") {
-      window.localStorage.setItem("sidebar:collapsed", collapsed ? "1" : "0");
+      window.localStorage.setItem("sidebar:collapsed:v2", collapsed ? "1" : "0");
     }
   }, [collapsed]);
   // Auto-collapse when the viewport crosses below 1024px (e.g. resize / rotate).
@@ -286,7 +296,7 @@ function AppShell() {
         {/* Sidebar (desktop) — sticky + collapsible */}
         <aside
           data-tour="sidebar"
-          className={`sticky top-0 hidden h-screen shrink-0 self-start overflow-y-auto border-r border-glass-border bg-black/20 backdrop-blur-xl transition-[width] duration-200 md:flex md:flex-col ${
+          className={`sticky top-3 hidden h-[calc(100vh-1.5rem)] shrink-0 self-start overflow-y-auto rounded-[24px] border border-glass-border bg-black/30 shadow-[var(--shadow-glass)] backdrop-blur-2xl transition-[width] duration-200 md:ml-3 md:mt-3 md:flex md:flex-col ${
             collapsed ? "w-16" : "w-64"
           }`}
         >
@@ -488,25 +498,75 @@ function AppShell() {
         {!COMMANDER_ENABLED && <CommandPalette />}
 
         <main className="flex-1 min-w-0 overflow-x-hidden pb-[calc(env(safe-area-inset-bottom)+5rem)] md:pb-0">
+          {/* Horizontal module navigation with the CRM's existing routes and permissions. */}
+          <nav
+            aria-label="Navegação principal"
+            className={`fixed top-3 right-[17rem] z-40 hidden min-w-0 md:flex ${collapsed ? "left-20" : "left-[18rem]"}`}
+          >
+            <div className="flex min-w-0 max-w-[1120px] items-center gap-1 overflow-x-auto rounded-full border border-glass-border bg-black/45 p-1.5 shadow-[var(--shadow-glass)] backdrop-blur-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {APP_NAV.map((item) => {
+                const active = item.to === "/tools"
+                  ? loc.pathname === "/tools" || loc.pathname.startsWith("/tools/")
+                  : loc.pathname.startsWith(item.to);
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    preload="render"
+                    title={item.label}
+                    aria-current={active ? "page" : undefined}
+                    onClick={item.to === "/tools" ? undefined : closeToolsTree}
+                    className={`flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs font-medium transition-colors ${active ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-glass-strong hover:text-foreground"}`}
+                  >
+                    <item.Icon size={15} />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+
           {/* Mobile top bar */}
-          <header className="sticky top-0 z-30 flex items-center justify-between border-b border-glass-border bg-black/50 px-4 py-3 backdrop-blur-xl md:hidden">
-            <Link to="/dashboard" className="flex items-center gap-2 text-foreground">
-              <BrandHexLogo size={26} />
-              <span className="font-display text-base tracking-tight">{BRAND.name}</span>
-            </Link>
-            <div className="flex items-center gap-2">
+          <header className="sticky top-0 z-30 border-b border-glass-border bg-black/60 px-4 py-3 backdrop-blur-xl md:hidden">
+            <div className="flex items-center justify-between gap-3 pr-28">
+              <Link to="/dashboard" className="flex min-w-0 items-center gap-2 text-foreground">
+                <BrandHexLogo size={26} />
+                <span className="truncate font-display text-base tracking-tight">{BRAND.name}</span>
+              </Link>
               <button
                 onClick={() => {
                   const ev = new KeyboardEvent("keydown", { key: "k", metaKey: true });
                   window.dispatchEvent(ev);
                 }}
-                className="inline-flex items-center gap-2 rounded-lg border border-glass-border bg-glass/40 px-2.5 py-1.5 text-xs text-muted-foreground"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-glass-border bg-glass/50 px-3 py-2 text-xs text-muted-foreground"
                 aria-label="Abrir menu de comandos"
               >
                 <IconCommand size={14} />
                 <span>Buscar</span>
               </button>
             </div>
+            <nav
+              aria-label="Navegação dos módulos"
+              className="mt-3 flex min-w-0 gap-1 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {APP_NAV.map((item) => {
+                const active = item.to === "/tools"
+                  ? loc.pathname === "/tools" || loc.pathname.startsWith("/tools/")
+                  : loc.pathname.startsWith(item.to);
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    preload="intent"
+                    title={item.label}
+                    aria-current={active ? "page" : undefined}
+                    className={`shrink-0 rounded-full border px-3 py-2 text-[11px] font-medium transition-colors ${active ? "border-primary/40 bg-primary/20 text-foreground" : "border-glass-border bg-glass/30 text-muted-foreground"}`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
           </header>
           {/* Single user-control mount for both mobile and desktop. Hidden CSS
               duplicates still mount React effects, which previously caused
@@ -524,7 +584,7 @@ function AppShell() {
           </div>
 
           {/* Mobile autosave status sits inline below header */}
-          <div className="sticky top-[57px] z-20 flex justify-end px-4 pt-2 md:hidden">
+          <div className="sticky top-[104px] z-20 flex justify-end px-4 pt-2 md:hidden">
             <AutosaveStatus />
           </div>
           <div
